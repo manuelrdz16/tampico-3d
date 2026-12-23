@@ -14,12 +14,18 @@ export const paneles = {
   hierro: { color: '#23272b', rugosidad: .6, metal: .2 },
   planta: { color: '#5d7c34', rugosidad: 1, metal: 0 },
   talavera: { color: '#d9d4c4', rugosidad: .4, metal: 0 },
+  basalto: { color: '#6f6e6a', rugosidad: .95, metal: 0 },
+  verdeplaza: { color: '#1f5a4a', rugosidad: .6, metal: .1 },
+  pasto: { color: '#6f8c40', rugosidad: 1, metal: 0 },
 };
 export const ficha = {
   name: 'Quiosco de la Plaza de Armas (El Pulpo)', center: [-97.857743, 22.215770], height_m: 16.8,
   height_source: 'https://foodandpleasure.com/lugares-bonitos-de-tampico', author: 'Tampico 3D',
   extra: { altura_tipo: 'estimada', incluye: 'Del piso de la plaza a la bola de la linternilla. Estimación propia por fotogrametría de una foto (margen de 1.5 m); la página enlazada documenta el quiosco pero no publica la altura.' },
 };
+const HUNDE = Number(globalThis.process?.env?.FALDON ?? 0); // m que bajan los faldones bajo y = 0. El estándar y construir.mjs piden la base en y = 0; con FALDON=0.6 salen los faldones
+/** Inclina lo que dibuja fn con el terreno del atlas (plano ajustado a relieve.pmtiles, en metros respecto al centro). La base no se mueve. */
+function conSuelo(m, sube, fn) { const n = {}; for (const k in m.geo) n[k] = m.geo[k].length; fn(); for (const k in m.geo) for (const g of m.geo[k].slice(n[k] || 0)) { const p = g.attributes.position.array; for (let i = 0; i < p.length; i += 3) if (p[i + 1] > .001) p[i + 1] += Math.max(HUNDE ? .02 - HUNDE : 0, sube(p[i], p[i + 2])); } }
 const H0 = .75; // altura de la plataforma sobre la plaza
 
 const polar = (m, n, a0, fn) => { for (let i = 0; i < n; i++) m.en({ ry: a0 + i * 2 * PI / n }, () => fn(i)); };
@@ -27,16 +33,16 @@ const polar = (m, n, a0, fn) => { for (let i = 0; i < n; i++) m.en({ ry: a0 + i 
 function perfil(m, p, shape, esp, x = 0, curvas = 10) { const g = new THREE.ExtrudeGeometry(shape, { depth: esp, bevelEnabled: false, curveSegments: curvas }); g.translate(0, 0, -esp / 2); g.rotateY(-PI / 2); g.translate(x, 0, 0); m.add(g, p, 30); }
 /** Sector de anillo macizo. */
 function anillo(m, p, r0, r1, y, h, a0, a1, n) { const P = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; P.push([sin(a) * r1, cos(a) * r1]); } for (let i = n; i >= 0; i--) { const a = a0 + (a1 - a0) * i / n; P.push([sin(a) * r0, cos(a) * r0]); } m.prisma(p, P, y, h); }
-function remate(m, p, x, y, z, s, L) { m.torno(p, x, y, z, (L ? [[.34, 0], [.34, .1], [.16, .2], [.13, .42], [.26, .56], [.33, .7], [.3, .8], [.14, .95], [.09, 1.08], [.001, 1.3]] : [[.3, 0], [.13, .3], [.32, .7], [.001, 1.3]]).map(([r, h]) => [r * s, h * s]), L ? 12 : 6, 50); }
-const balaustre = (m, x, y, z, h, L) => m.torno('rosa', x, y, z, L ? [[.1, 0], [.1, .05 * h], [.05, .12 * h], [.115, .32 * h], [.1, .42 * h], [.045, .68 * h], [.05, .8 * h], [.09, .88 * h], [.09, h]] : [[.07, 0], [.11, .35 * h], [.05, .7 * h], [.08, h]], L ? 8 : 4, L ? 60 : 130);
+function remate(m, p, x, y, z, s, L) { m.torno(p, x, y, z, (L ? [[.34, 0], [.34, .1], [.15, .22], [.13, .42], [.33, .68], [.3, .8], [.1, 1.02], [.001, 1.3]] : [[.3, 0], [.13, .3], [.32, .7], [.001, 1.3]]).map(([r, h]) => [r * s, h * s]), L ? 8 : 6, 50); }
+const balaustre = (m, x, y, z, h, L) => m.torno('rosa', x, y, z, L ? [[.1, 0], [.05, .1 * h], [.118, .34 * h], [.045, .68 * h], [.05, .8 * h], [.09, .9 * h], [.09, h]] : [[.07, 0], [.11, .35 * h], [.05, .7 * h], [.08, h]], L ? 6 : 4, L ? 80 : 130);
 
 function plataforma(m, L) {
-  const n = L ? 72 : 40;
+  const n = L ? 56 : 40;
   [[10.6, 0, .27], [10.0, .27, .24], [9.4, .51, .24]].forEach(([r, y, h]) => { m.torno('rosaclaro', 0, 0, 0, [[r, y], [r, y + h - .06]], n, 20); m.torno('rosaclaro', 0, 0, 0, [[r, y + h - .06], [r + .04, y + h - .05], [r + .04, y + h], [6, y + h]], n, 20); });
   for (const e of [0, PI]) for (const s of [-1, 1]) m.en({ ry: e + s * 27 * G }, () => { m.caja('rosa', 0, 0, 9.95, .85, .84, 1.75); m.caja('rosaclaro', 0, .84, 9.95, .98, .1, 1.9); });
 }
 function tribuna(m, L) {
-  const R = 6.35, y0 = H0, yp = H0 + 1.97, n = L ? 72 : 40, w = .78, f = Math.asin(w / R), P = [];
+  const R = 6.35, y0 = H0, yp = H0 + 1.97, n = L ? 56 : 40, w = .78, f = Math.asin(w / R), P = [];
   for (let i = 0; i <= n; i++) { const a = PI + f + (2 * PI - 2 * f) * i / n; P.push([sin(a) * R, cos(a) * R]); } P.push([w, -3.95], [-w, -3.95]); P.reverse();
   m.prisma('rosa', P, y0, yp - y0);
   const A = PI + .125, B = 3 * PI - .125, aro = (p, r1, y, h, r0 = 6.0) => anillo(m, p, r0, r1, y, h, A, B, n);
@@ -44,9 +50,9 @@ function tribuna(m, L) {
   // banca corrida, cortada por la puerta y la escalera
   for (const [a, b] of [[.2, PI - .24], [PI + .24, 2 * PI - .2]]) { anillo(m, 'rosaoscuro', 6.3, 6.72, y0, .6, a + .01, b - .01, n / 2); anillo(m, 'rosaclaro', 6.3, 7.05, y0 + .6, .15, a, b, n / 2); if (L) anillo(m, 'rosa', 6.3, 6.5, y0 + .75, .22, a, b, n / 2); }
   // respiraderos en flor, uno por cara
-  polar(m, 8, 0, i => { if (i === 0 || i === 4) return; m.en({ y: y0 + 1.28, z: R }, () => { const k = L ? 48 : 16, s = new THREE.Shape(); for (let j = 0; j <= k; j++) { const a = j * 2 * PI / k, r = .27 * (1 + .22 * abs(cos(4 * a))); s[j ? 'lineTo' : 'moveTo'](cos(a) * r, sin(a) * r); } const g = new THREE.ExtrudeGeometry(s, { depth: .07, bevelEnabled: false }); m.add(g.clone().scale(1.28, 1.28, 1), 'rosaoscuro'); g.translate(0, 0, .035); m.add(g, 'hierro'); if (L) for (let j = 0; j < 8; j++) m.en({ rz: j * PI / 4 }, () => m.caja('rosaoscuro', 0, .06, .1, .035, .24, .04));  }); });
+  polar(m, 8, 0, i => { if (i === 0 || i === 4) return; m.en({ y: y0 + 1.28, z: R }, () => { const k = L ? 32 : 16, s = new THREE.Shape(); for (let j = 0; j <= k; j++) { const a = j * 2 * PI / k, r = .27 * (1 + .22 * abs(cos(4 * a))); s[j ? 'lineTo' : 'moveTo'](cos(a) * r, sin(a) * r); } const g = new THREE.ExtrudeGeometry(s, { depth: .07, bevelEnabled: false }); m.add(g.clone().scale(1.28, 1.28, 1), 'rosaoscuro'); g.translate(0, 0, .035); m.add(g, 'hierro'); if (L) for (let j = 0; j < 8; j++) m.en({ rz: j * PI / 4 }, () => m.caja('rosaoscuro', 0, .06, .1, .035, .24, .04));  }); });
   // barandal de balaustres
-  const yb = yp + .08; aro('rosaclaro', 6.42, yb + .74, .13, 6.12); const N = L ? 112 : 64; for (let i = 0; i < N; i++) { const a = PI + .17 + (2 * PI - .34) * (i + .5) / N; if (abs(((a / (PI / 4) - .5) % 1 + 1.5) % 1 - .5) < .035) continue; balaustre(m, sin(a) * 6.27, yb, cos(a) * 6.27, .75, L); }
+  const yb = yp + .08; aro('rosaclaro', 6.42, yb + .74, .13, 6.12); const N = L ? 102 : 64; for (let i = 0; i < N; i++) { const a = PI + .17 + (2 * PI - .34) * (i + .5) / N; if (abs(((a / (PI / 4) - .5) % 1 + 1.5) % 1 - .5) < .035) continue; balaustre(m, sin(a) * 6.27, yb, cos(a) * 6.27, .75, L); }
   polar(m, 8, PI / 8, () => { m.caja('rosa', 0, yb, 6.27, .42, .76, .34); m.caja('rosaclaro', 0, yb + .8, 6.27, .5, .14, .44); remate(m, 'rosa', 0, yb + .94, 6.27, .62, L); });
   // escalera hacia el palacio con portada
   m.en({ ry: PI }, () => {
@@ -68,14 +74,14 @@ function tentaculo(m, L) {
   m.caja('rosa', 0, y + 3.45, R, .9, .1, .9); m.caja('rosaclaro', 0, y + 3.55, R, 1.0, .12, 1.0); m.caja('rosaclaro', 0, y + 3.67, R, 1.14, .16, 1.14);
   if (L) for (let k = 0; k < 4; k++) m.en({ z: R, ry: k * PI / 2 }, () => { m.caja('rosaclaro', 0, y + 2.95, .4, .3, .3, .07); m.torno('rosaclaro', 0, y + 2.78, .42, [[.001, 0], [.09, .12], [.05, .22]], 8); });
   // volutas talladas al pie, a los dos costados
-  for (const s of [-1, 1]) { if (L) { m.en({ x: s * .4, y, z: R, ry: s > 0 ? 0 : PI }, () => { const S = new THREE.Shape(); S.moveTo(0, .02); S.lineTo(.62, .02); S.bezierCurveTo(.86, .05, .86, .48, .56, .5); S.bezierCurveTo(.3, .52, .34, .72, .3, .95); S.bezierCurveTo(.4, 1.1, .36, 1.35, .22, 1.45); S.bezierCurveTo(.12, 1.6, .24, 1.8, .2, 1.98); S.bezierCurveTo(.18, 2.16, .06, 2.16, 0, 2.16); S.lineTo(0, .02); const g = new THREE.ExtrudeGeometry(S, { depth: .4, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 1, curveSegments: 7 }); g.translate(0, 0, -.2); m.add(g, 'rosa', 40); for (const [px, py, pr] of [[.56, .27, .16], [.2, 1.22, .1], [.12, 1.98, .08]]) for (const f of [-1, 1]) { const c = new THREE.TorusGeometry(pr, .035, 5, 14); c.translate(px, py, f * .24); m.add(c, 'rosaclaro'); } for (let i = 0; i < 4; i++) { const c = new THREE.SphereGeometry(.09, 8, 6); c.translate(.23 - i * .02, 1.0 + i * .3, 0); m.add(c, 'rosaclaro', 60); } }); }
+  for (const s of [-1, 1]) { if (L) { m.en({ x: s * .4, y, z: R, ry: s > 0 ? 0 : PI }, () => { const S = new THREE.Shape(); S.moveTo(0, .02); S.lineTo(.62, .02); S.bezierCurveTo(.86, .05, .86, .48, .56, .5); S.bezierCurveTo(.3, .52, .34, .72, .3, .95); S.bezierCurveTo(.4, 1.1, .36, 1.35, .22, 1.45); S.bezierCurveTo(.12, 1.6, .24, 1.8, .2, 1.98); S.bezierCurveTo(.18, 2.16, .06, 2.16, 0, 2.16); S.lineTo(0, .02); const g = new THREE.ExtrudeGeometry(S, { depth: .4, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 1, curveSegments: 4 }); g.translate(0, 0, -.2); m.add(g, 'rosa', 40); for (const [px, py, pr] of [[.56, .27, .16], [.2, 1.22, .1]].concat(L ? [] : [[.12, 1.98, .08]])) for (const f of [-1, 1]) { const c = new THREE.TorusGeometry(pr, .035, 3, 9); c.translate(px, py, f * .24); m.add(c, 'rosaclaro', 80); } for (let i = 0; i < 4; i++) { const c = new THREE.SphereGeometry(.09, 5, 3); c.translate(.23 - i * .02, 1.0 + i * .3, 0); m.add(c, 'rosaclaro', 60); } }); }
     else { m.caja('rosa', s * .52, y, R, .6, .5, .42); m.caja('rosa', s * .44, y + .5, R, .3, 1.6, .38); } }
   // voluta de disco
-  const cz = R + .06, cy = y + 4.78, g = new THREE.CylinderGeometry(1, 1, .84, L ? 40 : 20); g.rotateZ(PI / 2); g.scale(1, 1.0, .93); g.translate(0, cy, cz); m.add(g, 'rosa');
-  if (L) for (const s of [-1, 1]) { const t = new THREE.TorusGeometry(.9, .035, 5, 40); t.rotateY(PI / 2); t.scale(1, 1, .93); t.translate(s * .42, cy, cz); m.add(t, 'rosaclaro'); }
+  const cz = R + .06, cy = y + 4.78, g = new THREE.CylinderGeometry(1, 1, .84, L ? 30 : 20); g.rotateZ(PI / 2); g.scale(1, 1.0, .93); g.translate(0, cy, cz); m.add(g, 'rosa');
+  if (L) for (const s of [-1, 1]) { const t = new THREE.TorusGeometry(.9, .035, 3, 20); t.rotateY(PI / 2); t.scale(1, 1, .93); t.translate(s * .42, cy, cz); m.add(t, 'rosaclaro'); }
   m.caja('rosaclaro', 0, cy + .9, cz, .5, .16, .5); remate(m, 'rosa', 0, cy + 1.05, cz, .72, L);
   // tentáculo: S acostada
-  const eje = new THREE.CatmullRomCurve3([[8.0, 4.7, 1.55], [7.35, 4.42, 1.12], [6.75, 4.5, .98], [6.15, 4.98, .95], [5.6, 5.75, .95], [5.1, 6.5, .95], [4.55, 7.03, .98], [3.95, 7.2, 1.0], [3.5, 7.2, 1.0]].map(([r, h]) => V3(r, h + y, 0)), false, 'centripetal'), n = L ? 30 : 12, A = [], B = [];
+  const eje = new THREE.CatmullRomCurve3([[8.0, 4.7, 1.55], [7.35, 4.42, 1.12], [6.75, 4.5, .98], [6.15, 4.98, .95], [5.6, 5.75, .95], [5.1, 6.5, .95], [4.55, 7.03, .98], [3.95, 7.2, 1.0], [3.5, 7.2, 1.0]].map(([r, h]) => V3(r, h + y, 0)), false, 'centripetal'), n = L ? 22 : 12, A = [], B = [];
   const an = [1.5, 1.12, .98, .95, .95, .95, .98, 1.0, 1.0]; for (let i = 0; i <= n; i++) { const p = eje.getPoint(i / n), t = eje.getTangent(i / n), u = i / n * 8, j = min(7, Math.floor(u)), w = (an[j] + (an[j + 1] - an[j]) * (u - j)) / 2; A.push([p.x - t.y * w, p.y + t.x * w]); B.push([p.x + t.y * w, p.y - t.x * w]); }
   perfil(m, 'rosa', new THREE.Shape([...A, ...B.reverse()].map(q => new THREE.Vector2(...q))), .7);
 }
@@ -93,12 +99,12 @@ function templete(m, L) {
     arco(-.98, 0, -.74, .62, .16); pts.push([-.66, .66]); arco(-.66, .66, -.44, 1.16, .2); pts.push([-.36, 1.2]); arco(-.36, 1.2, 0, 1.62, .22); const M = pts.map(([a, b]) => [-a, b]).reverse(); const T = [...pts, ...M.slice(1)];
     // contorno del panel con el arco abierto por abajo
     const C = [[-w, 0], ...T, [w, 0], [w, h], [-w, h]].map(([a, b]) => new THREE.Vector2(a, y + b)); m.en({ z: ap + .14 }, () => m.placa('rosa', new THREE.Shape(C), .34));
-    if (L) { const cu = new THREE.CatmullRomCurve3(T.map(([a, b]) => V3(a * 1.05, y + b + .06, ap + .16)), false, 'catmullrom', .1); m.add(new THREE.TubeGeometry(cu, 40, .05, 5), 'rosaclaro', 50); for (const s of [-1, 1]) for (const [px, py, pr] of [[.96, .95, .13], [.72, 1.5, .11], [.38, 1.88, .09]]) { const t = new THREE.TorusGeometry(pr, .035, 5, 12); t.translate(s * px, y + py, ap + .16); m.add(t, 'rosaclaro'); m.add(new THREE.SphereGeometry(.05, 6, 5).translate(s * px, y + py, ap + .16), 'rosaclaro', 60); } }
+    if (L) { const cu = new THREE.CatmullRomCurve3(T.map(([a, b]) => V3(a * 1.05, y + b + .06, ap + .16)), false, 'catmullrom', .1); m.add(new THREE.TubeGeometry(cu, 26, .05, 4), 'rosaclaro', 80); for (const s of [-1, 1]) for (const [px, py, pr] of [[.96, .95, .13], [.72, 1.5, .11]]) { const t = new THREE.TorusGeometry(pr, .035, 3, 8); t.translate(s * px, y + py, ap + .16); m.add(t, 'rosaclaro', 80); m.add(new THREE.SphereGeometry(.05, 5, 3).translate(s * px, y + py, ap + .16), 'rosaclaro', 60); } }
     m.caja('rosaclaro', 0, y + 1.6, ap + .16, .34, .5, .2);
   });
   // alero volado, con intradós cónico y canto moldurado
-  const n = L ? 64 : 32, yb = H0 + 8.6; m.torno('rosa', 0, 0, 0, [[.05, yb + .05], [3.4, yb + .05], [3.75, yb], [5.05, yb + .32]], n, 20); m.torno('rosaoscuro', 0, 0, 0, [[5.05, yb + .32], [5.24, yb + .32], [5.31, yb + .42], [5.31, yb + .55], [5.36, yb + .58], [5.36, yb + .66], [5.2, yb + .7], [3.6, yb + .88]], n, 20);
-  if (L) for (let i = 0; i < 96; i++) { const a = i * 2 * PI / 96; m.caja('rosaclaro', sin(a) * 5.32, yb + .44, cos(a) * 5.32, .13, .1, .1, a); }
+  const n = L ? 48 : 32, yb = H0 + 8.6; m.torno('rosa', 0, 0, 0, [[.001, yb + .05], [3.4, yb + .05], [3.75, yb], [5.05, yb + .32]], n, 20); m.torno('rosaoscuro', 0, 0, 0, [[5.05, yb + .32], [5.24, yb + .32], [5.31, yb + .42], [5.31, yb + .55], [5.36, yb + .58], [5.36, yb + .66], [5.2, yb + .7], [3.6, yb + .88]], n, 20);
+  if (L) for (let i = 0; i < 80; i++) { const a = i * 2 * PI / 80; m.en({ ry: a }, () => { const P = [[-.07, yb + .43, 5.38], [.07, yb + .43, 5.38], [.07, yb + .55, 5.38], [-.07, yb + .55, 5.38]], Q = P.map(([x, y]) => [x, y, 5.28]), A = [], c = (a, b, d, e) => A.push(...a, ...b, ...d, ...a, ...d, ...e); c(...P); c(Q[0], Q[1], P[1], P[0]); c(Q[0], P[0], P[3], Q[3]); c(P[1], Q[1], Q[2], P[2]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(A, 3)); m.add(g, 'rosaclaro', 1); }); }
   // anillo de la cúpula con ressaltos y pináculos
   const ya = H0 + 9.38; m.torno('rosa', 0, 0, 0, [[3.7, ya - .15], [3.7, ya + .1], [3.52, ya + .16], [3.52, ya + .5], [3.64, ya + .56], [3.64, ya + .68], [3.2, ya + .8]], n, 20); m.torno('rosaclaro', 0, 0, 0, [[3.68, ya + .57], [3.72, ya + .6], [3.72, ya + .67], [3.6, ya + .7]], n, 20);
   polar(m, 8, PI / 8, () => { m.caja('rosa', 0, ya - .1, 3.6, .72, .72, .42); m.caja('rosaclaro', 0, ya + .6, 3.6, .84, .12, .54); remate(m, 'rosa', 0, ya + .72, 3.62, .72, L); m.caja('rosaclaro', 0, H0 + 9.2, 4.98, .5, .3, .34); });
@@ -112,7 +118,7 @@ function cupula(m, L, y) { // ocho gajos de azulejo, alternando azul plateado y 
     if (L) { const T = { azul: [], dorado: [], junta: [] }; const NU = 21; for (let i = 0; i < NU; i++) { const u0 = i / NU, an = cos((u0 + .5 / NU) * 1.36), NA = max(2, Math.round(13 * an)); for (let j = 0; j < NA; j++) { const e = .07, q = (di, dj) => P(u0 + (di ? 1 - e : e) / NU, a0 + .045 + (PI / 4 - .09) * (j + (dj ? 1 - e : e)) / NA, .032); quad(T[g % 2 && i % 2 && j % 2 ? 'azul' : pr], q(0, 0), q(0, 1), q(1, 1), q(1, 0)); } } for (const k in T) if (T[k].length) cara(k, T[k], 1); } }
   for (let i = 0; i < 8; i++) { const a = (i + .5) * PI / 4, A = [], n = L ? 16 : 8, w = f => .2 * (1 - f * .45); for (let k = 0; k < n; k++) { const q = (u, s, e) => { const p = P(u, a, e), t = s * w(u); return [p[0] + cos(a) * t, p[1], p[2] - sin(a) * t]; }, u = k / n, v = (k + 1) / n; quad(A, q(u, -1, .12), q(u, 1, .12), q(v, 1, .12), q(v, -1, .12)); quad(A, q(u, 1, .12), q(u, 1, -.1), q(v, 1, -.1), q(v, 1, .12)); quad(A, q(u, -1, -.1), q(u, -1, .12), q(v, -1, .12), q(v, -1, -.1)); } cara('rosa', A, 40); }
   // linternilla
-  const t = H0 + 13.2, n = L ? 32 : 14; m.torno('rosa', 0, 0, 0, [[.9, t], [.96, t + .12], [.86, t + .26], [.9, t + .4], [.97, t + .5], [.95, t + .62], [.7, t + .7]], n, 40);
+  const t = H0 + 13.2, n = L ? 20 : 14; m.torno('rosa', 0, 0, 0, [[.9, t], [.96, t + .12], [.86, t + .26], [.9, t + .4], [.97, t + .5], [.95, t + .62], [.7, t + .7]], n, 40);
   m.cil('rosaoscuro', 0, t + .6, 0, .3, .26, 1.3, 8); polar(m, 8, PI / 8, () => { m.caja('rosa', 0, t + .66, .56, .17, 1.22, .17); m.en({ y: t + .66, z: .66 }, () => { const S = new THREE.Shape(); S.moveTo(-.02, 0); S.lineTo(.2, 0); S.bezierCurveTo(.26, .22, .1, .3, .1, .55); S.lineTo(.04, .9); S.lineTo(-.02, .9); S.lineTo(-.02, 0); perfil(m, 'rosaclaro', S, .13, 0, L ? 6 : 2); }); });
   m.torno('rosa', 0, 0, 0, [[.3, t + 1.8], [.68, t + 1.82], [.68, t + 1.92], [.8, t + 1.98], [.82, t + 2.1], [.74, t + 2.14], [.68, t + 2.2], [.5, t + 2.38], [.2, t + 2.5], [.1, t + 2.54]], n, 35);
   m.torno('rosaclaro', 0, 0, 0, [[.14, t + 2.5], [.07, t + 2.58], [.17, t + 2.68], [.16, t + 2.74], [.06, t + 2.79], [.001, t + 2.85]], L ? 12 : 6, 60);
@@ -129,4 +135,43 @@ function podar(m, fn) {
     const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.Float32BufferAttribute(A, 3)); r.setAttribute('normal', new THREE.Float32BufferAttribute(B, 3)); return r; }).filter(g => g.attributes.position.count);
 }
 
-export function construir(m, nivel) { const L = nivel; podar(m, () => m.en({ ry: 63 * G }, () => { plataforma(m, L); tribuna(m, L); polar(m, 8, PI / 8, () => tentaculo(m, L)); templete(m, L); })); }
+// ---------- plaza alrededor (solo nivel cercano) ----------
+const plano = (m, p, pts, y) => { const s = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))); s.rotateX(-PI / 2); s.translate(0, y, 0); m.add(s, p); };
+const azar = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/** Banca de hierro colado verde: listones, respaldo calado con medallón y patas en voluta (foto 03). Frente hacia +Z. */
+function banca(m, x, y, z, ry) {
+  const V = 'verdeplaza', aro = (X, Y, Z, a, b, t = .022, n = 10) => { const g = new THREE.TorusGeometry(1, t / min(a, b), 3, n); g.scale(a, b, min(a, b)); g.translate(X, Y, Z); m.add(g, V, 80); };
+  m.en({ x, y, z, ry }, () => { for (let i = 0; i < 4; i++) m.caja(V, 0, .43, .22 - i * .13, 1.76, .03, .1);
+    for (const s of [-1, 1]) { const X = s * .88, B = (a, b, r = .022) => m.barra(V, [X, ...a], [X, ...b], r, 4); B([.44, .28], [.2, .2]); B([.2, .2], [0, .34]); B([.44, -.2], [.18, -.14]); B([.18, -.14], [0, -.36]); B([.44, -.2], [.86, -.34]); B([.44, .28], [.64, .3]); B([.64, .3], [.68, -.26]); B([.22, .18], [.22, -.14], .016); const g = new THREE.TorusGeometry(.1, .02, 3, 9); g.rotateY(PI / 2); g.translate(X, .55, .1); m.add(g, V, 80); }
+    m.en({ y: .46, z: -.22, rx: -.3 }, () => { m.barra(V, [-.88, .02, 0], [.88, .02, 0], .018, 4); for (const s of [-1, 1]) { aro(s * .68, .2, 0, .17, .17); aro(s * .36, .22, 0, .15, .19); aro(s * .68, .2, 0, .08, .08, .018, 7); aro(s * .36, .22, 0, .07, .1, .018, 7); m.barra(V, [s * .88, .38, 0], [s * .5, .44, 0], .02, 4); m.barra(V, [s * .5, .44, 0], [s * .24, .56, 0], .02, 4); } const d = new THREE.CylinderGeometry(.2, .2, .03, 12); d.rotateX(PI / 2); d.scale(1, 1.25, 1); d.translate(0, .3, 0); m.add(d, V); aro(0, .3, .02, .21, .26, .024, 12); m.barra(V, [-.24, .56, 0], [.24, .56, 0], .02, 4); aro(0, .6, 0, .1, .07, .018, 7); }); });
+}
+/** Farol negro de dos linternas sobre dado claro (foto 03). */
+function farol(m, x, z, ry) {
+  const H = 'hierro'; m.en({ x, z, ry }, () => { m.caja('talavera', 0, -HUNDE, 0, .62, HUNDE + .38, .62); const y = .38; m.torno(H, 0, y, 0, [[.23, 0], [.23, .1], [.15, .22], [.13, .8], [.16, .86], [.075, .96], [.06, 3.5], [.09, 3.58], [.045, 3.7], [.03, 3.95], [.001, 4.05]], 8, 40);
+    m.barra(H, [-.52, y + 3.42, 0], [.52, y + 3.42, 0], .03, 5); for (const s of [-1, 1]) { m.barra(H, [s * .08, y + 3.05, 0], [s * .42, y + 3.4, 0], .02, 4); const X = s * .52, Y = y + 3.5; m.torno(H, X, Y, 0, [[.03, -.14], [.08, -.04], [.14, .02]], 6, 40); m.torno('talavera', X, Y + .02, 0, [[.13, 0], [.21, .4]], 6, 20); for (let i = 0; i < 6; i++) { const a = i * PI / 3; m.barra(H, [X + sin(a) * .135, Y + .02, cos(a) * .135], [X + sin(a) * .215, Y + .42, cos(a) * .215], .013, 3); } m.torno(H, X, Y + .41, 0, [[.245, 0], [.21, .07], [.08, .18], [.05, .26], [.001, .34]], 6, 40); } });
+}
+function plaza(m) {
+  const R = 18.4, A = azar(9), rad = (r, a) => [sin(a) * r, cos(a) * r], y = .06, n = 64;
+  // piso de piedra oscura con juntas a escuadra y piezas más claras
+  m.torno('basalto', 0, 0, 0, [[R, -HUNDE], [R, y], [10.4, y]], n, 20);
+  const T = 1.2, tira = (a, b, t, largoX) => { if (b - a < .3) return; const w = .011; plano(m, 'hierro', largoX ? [[a, t - w], [a, t + w], [b, t + w], [b, t - w]] : [[t - w, a], [t - w, b], [t + w, b], [t + w, a]], y + .012); };
+  for (let i = -15; i <= 15; i++) for (const X of [true, false]) { const t = (i + .5) * T, o = Math.sqrt(max(0, R * R - t * t)) - .05, q = abs(t) < 10.6 ? Math.sqrt(10.6 * 10.6 - t * t) : 0; if (o < .5) continue; if (q) { tira(-o, -q, t, X); tira(q, o, t, X); } else tira(-o, o, t, X); }
+  for (let i = 0; i < 60; i++) { const a = A() * 2 * PI, r = 11.6 + A() * 5.8, gx = Math.round(sin(a) * r / T) * T, gz = Math.round(cos(a) * r / T) * T, h = Math.hypot(gx, gz); if (h < 11.6 || h > R - .9) continue; plano(m, 'junta', [[gx - .56, gz - .56], [gx - .56, gz + .56], [gx + .56, gz + .56], [gx + .56, gz - .56]], y + .008); }
+  // jardineras entre los ocho andadores: murete claro con repisa verde, pasto y arbustos
+  const C = [0, 45, 90, 139, 180, 231, 272, 309, 360].map(g => g * G), W = [3.9, 1.7, 1.7, 1.7, 3.9, 1.7, 1.7, 1.7, 3.9], ri = 13.9, h = .42;
+  for (let k = 0; k < 8; k++) {
+    const e = (r, d = 0) => [C[k] + Math.asin((W[k] + d) / r), C[k + 1] - Math.asin((W[k + 1] + d) / r)], [a0, a1] = e(ri), [b0, b1] = e(R + .02), nn = 5, arcoI = Array.from({ length: nn + 1 }, (_, i) => rad(ri, a0 + (a1 - a0) * i / nn)), sube = (Q, p, y0, y1) => { const P = []; for (let i = 0; i + 1 < Q.length; i++) { const [a, b] = [Q[i], Q[i + 1]], u = [a[0], y0, a[1]], v = [b[0], y0, b[1]], w = [b[0], y1, b[1]], t = [a[0], y1, a[1]]; P.push(...v, ...u, ...t, ...v, ...t, ...w); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); m.add(g, p, 25); };
+    const borde = [rad(R + .02, b0), ...arcoI, rad(R + .02, b1)], [c0, c1] = e(ri + .34, .34), [d0, d1] = e(R + .02, .34), dentro = [rad(R + .02, d0), ...Array.from({ length: nn + 1 }, (_, i) => rad(ri + .34, c0 + (c1 - c0) * i / nn)), rad(R + .02, d1)];
+    sube(borde, 'talavera', y, h); const salida = borde.map(([x, z], i) => { const f = i === 0 || i === borde.length - 1 ? 1 : (ri - .05) / ri; return [x * f, z * f]; }); sube(salida, 'verdeplaza', h, h + .09);
+    for (let i = 0; i + 1 < borde.length; i++) plano(m, 'verdeplaza', [salida[i], dentro[i], dentro[i + 1], salida[i + 1]].reverse().reverse(), h + .09);
+    const fin = Array.from({ length: 5 }, (_, i) => rad(R + .02, d1 + (d0 - d1) * i / 4)); plano(m, 'pasto', [...dentro, ...fin.slice(1, 4)], h + .04); sube([...fin].reverse().map(q => q).reverse(), 'pasto', -HUNDE, h + .04);
+    const na = Math.max(3, Math.round((d1 - d0) * 8.4)); for (let i = 0; i < na; i++) { const a = c0 + (c1 - c0) * (i + .5) / na, r = 15.6 + A() * 1.5, s = .45 + A() * .4, [x, z] = rad(r, a); const g = new THREE.IcosahedronGeometry(s, 1); g.scale(1, .8 + A() * .3, 1); g.rotateY(A() * 6); g.translate(x, h + s * .62, z); { const q = g.attributes.position.array, o = []; for (let j = 0; j < q.length; j += 9) if (max(q[j + 1], q[j + 4], q[j + 7]) > h) for (let k = 0; k < 9; k++) o.push(q[j + k]); g.setAttribute('position', new THREE.Float32BufferAttribute(o, 3)); } m.add(g, A() < .2 ? 'dorado' : 'planta', 25); if (A() < .6) { const [X, Z] = rad(r - .7, a + .05); for (let j = 0; j < 6; j++) { const q = j * PI / 3; const c = cos(q), d = sin(q), g = new THREE.BufferGeometry(), B = [[X - d * .06, h, Z + c * .06], [X + d * .06, h, Z - c * .06], [X + c * .38, h + .6, Z + d * .38]]; g.setAttribute('position', new THREE.Float32BufferAttribute([...B[0], ...B[1], ...B[2], ...B[1], ...B[0], ...B[2]], 3)); m.add(g, A() < .3 ? 'rosa' : 'planta', 1); } } }
+  }
+  // bancas y faroles junto a los andadores anchos
+  for (const e of [0, PI]) for (const s of [-1, 1]) { const x = s * 3.35; m.en({ ry: e }, () => { banca(m, x, y, 16.2, s > 0 ? -PI / 2 : PI / 2); }); }
+  for (const g of [45, 139, 231, 309]) for (const s of [1]) { const a = g * G + s * Math.asin(2.15 / 14.4), [x, z] = rad(13.45, a); farol(m, x, z, a); }
+  // astabandera del lado del palacio
+  m.en({ ry: PI }, () => m.en({ z: 14.9 }, () => { for (const [r, a, b] of [[2.7, -HUNDE, .2], [1.75, .2, .36], [1.0, .36, .56]]) m.torno('talavera', 0, 0, 0, [[r, a], [r, b], [.001, b]], 32, 20); for (const s of [-1, 1]) { const a0 = s > 0 ? PI - .95 : PI + .12, a1 = a0 + .83; anillo(m, 'talavera', 2.15, 2.6, .2, .5, a0, a1, 8); for (let i = 0; i < 5; i++) { const a = a0 + (i + .5) * .166, g = new THREE.IcosahedronGeometry(.17, 0); g.translate(sin(a) * 2.38, .78, cos(a) * 2.38); m.add(g, i % 2 ? 'rosa' : 'planta', 20); } } m.torno('talavera', 0, .56, 0, [[.16, 0], [.16, .25], [.075, .32], [.06, 6], [.04, 11.4]], 8, 40); m.add(new THREE.SphereGeometry(.09, 8, 6).translate(0, 12.02, 0), 'dorado', 60); }));
+}
+
+export function construir(m, nivel) { const L = nivel; podar(m, () => m.en({ ry: 63 * G }, () => { plataforma(m, L); tribuna(m, L); polar(m, 8, PI / 8, () => tentaculo(m, L)); templete(m, L); if (L) { conSuelo(m, (x, z) => -.02575 * x + .02326 * z + .021, () => plaza(m)); if (HUNDE) m.torno('rosaclaro', 0, 0, 0, [[10.64, -HUNDE], [10.64, .1]], 56, 20); } })); }

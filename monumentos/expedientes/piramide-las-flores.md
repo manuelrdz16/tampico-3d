@@ -34,3 +34,13 @@
 - 02.jpg: misma vista desde la reja. https://mxc.com.mx/2022/08/25/piramide-de-las-flores-el-misterio-de-los-huastecos-en-tampico/
 - 03.jpg: vista oblicua con la armadura azul. https://www.milenio.com/cultura/piramide-flores-tampico-cultura-huasteca-tamaulipas
 - 90-satelital.jpg: planta del techo rojo (Google Maps, solo para verificar).
+
+## Detalle de diciembre
+Solo cambia lod1.
+- Foto 03: letrero de la zona con postes verdes y su texto, cédula inclinada, crotones junto a las columnas, juntas del adoquín.
+- Foto 01: fotografías enmarcadas en las bardas, capitel acampanado de las columnas, enredadera en la columna del suroeste, puerta negra entre pilares altos, grava suelta al pie.
+- Museo de sitio: no tiene. Lo dice el listado abierto del INAH (https://datos.inah.gob.mx/datos-abiertos/zonas-arqueologicas), por eso no se modeló.
+- Cédulas en español e inglés, sanitarios y corredor alrededor: https://www.guiaturisticamexico.com/atractivo.php?id_blog=00112 . No se halló dónde están los sanitarios y no se pusieron.
+- El piso del foso sube a 18 cm en lod1 para que el relieve no lo tape.
+- Inferido: lugar exacto de cédulas, fotos y plantas; contenido de las fotos (manchas grises); bajantes; tamaño del adoquín.
+- Sin confirmar: el patio sale gris y blanco en la satelital y de adoquín rojizo en la foto 03; se dejó el adoquín. La foto 01 muestra escalones en el andador sur que no se modelaron.

@@ -46,12 +46,12 @@ function edificios({ clave, bytes, S, x0, z0, lejos }) {
   };
   const quad = (I, a, b, c, d) => { I.cabe(6); const i = I.a; let n = I.n; i[n++] = a; i[n++] = b; i[n++] = c; i[n++] = a; i[n++] = c; i[n++] = d; I.n = n; };
   for (let f = 0; f < capa.length; f++) {
-    const e = capa.feature(f), p = e.properties; if (e.type !== 3) continue; const h = Math.max(2.4, +p.h || 3), b = +p.b || 0, id = +(p.i ?? e.id ?? f), us = +p.u || 0, fu = +p.f || 3, an = +p.a || 0;
+    const e = capa.feature(f), p = e.properties; if (e.type !== 3 || +p.i === 150265) continue; /* anexo ya incluido en el modelo del estadio */ const h = Math.max(2.4, +p.h || 3), b = +p.b || 0, id = +(p.i ?? e.id ?? f), us = +p.u || 0, fu = +p.f || 3, an = +p.a || 0;
     for (const [k, poli] of poligonos(e.loadGeometry()).entries()) {
       const ext = poli[0], A = Math.abs(area(ext)) * m2u, s = azar(id * 7 + k * 131 + 11), s2 = azar(id * 13 + 5), s3 = azar(id * 29 + 17); let cx = 0, cz = 0, ax = 1e9, az = 1e9, bx = -1e9, bz = -1e9;
       for (const q of ext) { cx += q.x; cz += q.y; if (q.x < ax) ax = q.x; if (q.x > bx) bx = q.x; if (q.y < az) az = q.y; if (q.y > bz) bz = q.y; } cx /= ext.length; cz /= ext.length;
       if (cx < 0 || cz < 0 || cx >= X || cz >= X) continue; // lo dibuja la tesela vecina, que también lo trae completo
-      const wx = x0 + cx * m, wz = z0 + cz * m, centro = Math.hypot(wx, wz - 150) < 850, t = tipoFachada(us, h, A, s2, centro);
+      const wx = x0 + cx * m, wz = z0 + cz * m; if (Math.abs(wx - 401) < 8 && (Math.abs(wz + 2134.4) < 4 || Math.abs(wz + 2175.3) < 4)) continue; /* celosía y rampa del METRO: van en su modelo */ const centro = Math.hypot(wx, wz - 150) < 850, t = tipoFachada(us, h, A, s2, centro);
       const muro = t === 2 ? NAVES[s * NAVES.length | 0] : us === 9 ? [238, 238, 233] : t === 4 ? hex(s < .5 ? 0xb9c9cf : 0xd6d8d4) : MUROS[s * MUROS.length | 0];
       let techo = t === 2 ? LAMINA[s3 * LAMINA.length | 0] : us === 9 ? [240, 240, 236] : TECHOS[s3 * TECHOS.length | 0];
       if (p.c != null) { const c = hex(+p.c), q = A > 400 ? .8 : .45; techo = techo.map((v, i) => v * (1 - q) + c[i] * q); }
@@ -107,6 +107,22 @@ function faroles({ claves }) {
     for (const r of O) { let s = 20; for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!a[2] || !b[2]) continue; while (s < L) { const x = a[0] + (b[0] - a[0]) * s / L, z = a[1] + (b[1] - a[1]) * s / L; s += 55; let v = 0; for (let u = -1; u < 2; u++) for (let w = -1; w < 2; w++) if (celda.has((Math.floor(x / 70) + u) * 4096 + Math.floor(z / 70) + w)) v++; if (v > 1) p.push(x, z); } s -= L; } } }
   return { p: Float32Array.from(p) };
 }
+// ---------- Datos para manejar: calles, orillas, muelles y muros cercanos
+const CLASE = { motorway: 0, trunk: 0, motorway_link: 0, trunk_link: 0, primary: 1, primary_link: 1, secondary: 2, secondary_link: 2, tertiary: 2, tertiary_link: 2, residential: 3, living_street: 3, unclassified: 3, unknown: 3, service: 3, road: 3, pedestrian: 4, track: 4 }, cuerpos = new Map();
+function vias({ clave, bytes, S, x0, z0 }) {
+  const T = new VectorTile(new Pbf(new Uint8Array(bytes))).layers, P = [], C = [], F = [], N = [], nombres = [], ind = new Map(), O = [], M = [], cu = [];
+  if (T.calles) { const m = S / T.calles.extent; for (let f = 0; f < T.calles.length; f++) { const e = T.calles.feature(f), c = CLASE[e.properties.clase]; if (c === undefined || e.type !== 2) continue; const n = e.properties.nombre ?? ''; if (!ind.has(n)) { ind.set(n, nombres.length); nombres.push(n); } for (const l of e.loadGeometry()) for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i]; if (a.x === b.x && a.y === b.y) continue; P.push(a.x * m + x0, a.y * m + z0, b.x * m + x0, b.y * m + z0); C.push(c); F.push(e.properties.puente ? 1 : 0); N.push(ind.get(n)); } } }
+  if (T.agua) { const X = T.agua.extent, m = S / X, fuera = (a, b) => a === b && (a < 0 || a > X); for (let f = 0; f < T.agua.length; f++) { const e = T.agua.feature(f); if (e.type !== 3 || e.properties.tipo === 'estanque') continue; const g = e.loadGeometry(); cu.push({ n: e.properties.nombre ?? '', t: e.properties.tipo, g: g.map(r => r.flatMap(p => [p.x * m + x0, p.y * m + z0])) }); for (const r of g) for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i]; if (fuera(a.x, b.x) || fuera(a.y, b.y)) continue; O.push(a.x * m + x0, a.y * m + z0, b.x * m + x0, b.y * m + z0); } } }
+  if (T.obras) { const m = S / T.obras.extent; for (let f = 0; f < T.obras.length; f++) { const e = T.obras.feature(f); if (!/muelle|rompeolas/.test(e.properties.tipo)) continue; for (const l of e.loadGeometry()) for (let i = 1; i < l.length; i++) M.push(l[i - 1].x * m + x0, l[i - 1].y * m + z0, l[i].x * m + x0, l[i].y * m + z0); } }
+  cuerpos.set(clave, cu); return { p: Float32Array.from(P), c: Uint8Array.from(C), f: Uint8Array.from(F), n: Uint16Array.from(N), nombres, orillas: Float32Array.from(O), muelles: Float32Array.from(M) };
+}
+/** Muros de edificios a menos de r metros: segmentos [ax, az, bx, bz] */
+function muros({ x, z, r }) {
+  const s = []; for (const g of guardadas.values()) { const n = g.dato.length / 2, lx = x - g.x0, lz = z - g.z0; if (lx < -r - 60 || lz < -r - 60 || lx > g.m * 8192 + r + 60 || lz > g.m * 8192 + r + 60) continue; for (let i = 0; i < n; i++) { if (g.caja[i * 4] > lx + r || g.caja[i * 4 + 1] > lz + r || g.caja[i * 4 + 2] < lx - r || g.caja[i * 4 + 3] < lz - r) continue; const a = g.ini[i], b = g.ini[i + 1]; for (let j = a, k = b - 1; j < b; k = j++) { const ax = g.coord[k * 2] * g.m, az = g.coord[k * 2 + 1] * g.m, bx = g.coord[j * 2] * g.m, bz = g.coord[j * 2 + 1] * g.m; if (Math.max(ax, bx) < lx - r || Math.min(ax, bx) > lx + r || Math.max(az, bz) < lz - r || Math.min(az, bz) > lz + r) continue; s.push(ax + g.x0, az + g.z0, bx + g.x0, bz + g.z0); } } }
+  return { s: Float32Array.from(s) };
+}
+/** Nombre del cuerpo de agua en un punto */
+function cuerpo({ x, z }) { let r = null; for (const cu of cuerpos.values()) for (const c of cu) { let d = false; for (const g of c.g) for (let i = 0, j = g.length - 2; i < g.length; j = i, i += 2) if (g[i + 1] > z !== g[j + 1] > z && x < (g[j] - g[i]) * (z - g[i + 1]) / (g[j + 1] - g[i + 1]) + g[i]) d = !d; if (d && (!r || c.n)) r = { nombre: c.n, tipo: c.t }; } return r ?? { nombre: '', tipo: null }; }
 // Rayo contra prismas: primero la caja, luego la huella
 function tocar({ o, d, claves }) {
   let mejor = Infinity, r = null;
@@ -128,7 +144,7 @@ function tocar({ o, d, claves }) {
 }
 
 self.onmessage = ({ data: m }) => {
-  let r; try { r = m.tipo === 'edificios' ? edificios(m) : m.tipo === 'agua' ? agua(m) : m.tipo === 'faroles' ? faroles(m) : m.tipo === 'tocar' ? tocar(m) : m.tipo === 'soltar' ? void guardadas.delete(m.clave) : null; } catch (e) { r = { error: String(e?.stack ?? e) }; }
+  let r; try { r = m.tipo === 'edificios' ? edificios(m) : m.tipo === 'agua' ? agua(m) : m.tipo === 'faroles' ? faroles(m) : m.tipo === 'tocar' ? tocar(m) : m.tipo === 'vias' ? vias(m) : m.tipo === 'muros' ? muros(m) : m.tipo === 'cuerpo' ? cuerpo(m) : m.tipo === 'soltar' ? void guardadas.delete(m.clave) : null; } catch (e) { r = { error: String(e?.stack ?? e) }; }
   if (m.n == null) return; const t = []; if (r) for (const v of Object.values(r)) if (ArrayBuffer.isView(v)) t.push(v.buffer);
   self.postMessage({ n: m.n, r }, t);
 };

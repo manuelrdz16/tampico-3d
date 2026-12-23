@@ -4,6 +4,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, 
 import { Document, NodeIO } from '@gltf-transform/core'; import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions'; import { meshopt } from '@gltf-transform/functions'; import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 import Ajv from 'ajv/dist/2020.js'; import { Modelo } from './kit.mjs';
 import { Color } from 'three';
+process.env.FALDON ??= '0.6'; process.env.FONDO ??= '-1.5'; // faldones de lod1: el visor los entierra en el terreno inclinado
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), SAL = path.join(AQUI, '..', 'web', 'public', 'monumentos');
 await MeshoptEncoder.ready; await MeshoptDecoder.ready;
 export const io = () => new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
@@ -23,7 +24,7 @@ export async function construir(id) {
     const bin = await io().writeBinary(doc); fs.writeFileSync(path.join(sal, `lod${nivel}.glb`), bin);
     const leido = await io().readBinary(bin); for (const p of leido.getRoot().listMeshes()[0].listPrimitives()) { const a = p.getAttribute('_PANEL'); if (!a || !p.getAttribute('NORMAL') || a.getNormalized() || ![5121, 5123, 5125].includes(a.getComponentType())) throw new Error(id + ': atributos fuera del estándar'); }
     inf['lod' + nivel] = { bytes: bin.length, triangulos: tri, base: +y0.toFixed(3), alto: +y1.toFixed(2) };
-    if (Math.abs(y0) > .02) throw new Error(`${id} lod${nivel}: la base está en y=${y0}`);
+    if (y0 > .02 || y0 < (nivel ? -1.6 : -.02)) throw new Error(`${id} lod${nivel}: la base está en y=${y0}`);
     if (nivel === 0 && bin.length >= 300000) throw new Error(`${id}: lod0 pesa ${bin.length}`);
     if (Math.abs(y1 - mod.ficha.height_m) > Math.max(.3, mod.ficha.height_m * .01)) throw new Error(`${id} lod${nivel}: mide ${y1.toFixed(2)} y la ficha dice ${mod.ficha.height_m}`);
   }

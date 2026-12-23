@@ -3,6 +3,8 @@
 // por resección de las fotos 01 y 02 del expediente contra esa huella (error estimado: +-3 m en planta, +-4 m en la torre).
 // y=0 es la calle; la explanada y el piso del vestíbulo quedan en y=4.
 import { THREE } from '../kit.mjs';
+import { terreno, tris, cortina, barandal, mata, vara, bolardo, fondo, FONDO } from '../palacio-municipal/entorno.mjs';
+import { limpia } from '../edificio-la-luz/modelo.mjs';
 
 export const paneles = {
   piedra: { color: '#E1DCD5', rugosidad: .8 },
@@ -14,6 +16,9 @@ export const paneles = {
   techo_curvo: { color: '#DED6C4', rugosidad: .6 },
   piso: { color: '#A9A6A2', rugosidad: .95 },
   sombra: { color: '#34363A', rugosidad: .9 },
+  junta: { color: '#ACA29D', rugosidad: .9 },
+  luz: { color: '#F4EFDD', rugosidad: .35 },
+  follaje: { color: '#5F7D3E', rugosidad: .95 },
 };
 const PLAZA = 4, CUERPO = PLAZA + 16, VESTIBULO = PLAZA + 20, SALA = PLAZA + 27.2, TORRE = PLAZA + 34.8;
 export const ficha = {
@@ -22,7 +27,20 @@ export const ficha = {
   extra: { altura_tipo: 'estimada', incluye: 'De la calle a la arista norte de la torre escénica: 4 m de plataforma más 34.8 m de edificio. No hay altura publicada; la fuente documenta el edificio (28,000 m2), no su altura. Estimación propia de Tampico 3D por resección de dos fotografías sobre la huella de OpenStreetMap, margen de +-4 m.' },
 };
 
+/** Giro del marco local y desnivel del terreno (m) en ese marco. */
+export const GIRO = 10 * Math.PI / 180;
+export const suelo = terreno(-80, 20, -60, 20, [[-.99, -.97, -.62, -.01, .13, .51, .68, .29, -.22], [-.64, .06, .51, 1, 1.01, .91, .82, .41, -.15], [-.96, .23, 1.28, .95, .46, .33, .48, .35, -.14], [-.81, .38, 1.12, .54, 0, -.13, .09, .19, -.16], [-.6, .58, .89, .42, .04, -.1, -.01, .05, -.16], [-.39, .7, .68, .4, .2, .1, .06, .01, -.11], [-.18, .68, .58, .41, .3, .23, .17, .11, .04], [.03, .69, .61, .52, .45, .39, .32, .26, .2]]);
+
 /* ---- utilidades locales ---- */
+/** Despiece de placas de piedra: juntas delgadas sobre un muro que sigue el camino, sin cruzar vanos. */
+function juntas(m, cam, s0, s1, y0, y1, vanos, losa = 1.1) {
+  const P = [], w = .017, f = .03, libre = (s, a, b) => !vanos.some(v => s > v.s0 - .05 && s < v.s1 + .05 && b > v.y0 - .02 && a < v.y1 + .02);
+  const cinta2 = (A, B, n) => { const [a, b, c, d] = [A[0], B[0], B[1], A[1]], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], k = (u[1] * v[2] - u[2] * v[1]) * n[0] + (u[0] * v[1] - u[1] * v[0]) * n[1]; if (k > 0) P.push(a, b, c, a, c, d); else P.push(c, b, a, d, c, a); };
+  const Y = []; for (let k = 0; y0 + k * 2 < y1; k++) for (const e of [0, .375, .75, 1.375]) if (y0 + k * 2 + e < y1) Y.push(+(y0 + k * 2 + e).toFixed(3)); Y.push(y1);
+  for (let i = 0; i < Y.length - 1; i++) { const a = Y[i], b = Y[i + 1]; for (let s = s0 + .3; s < s1 - .2; s += losa) if (libre(s, a, b)) { const p = cam.en(s - w, f), q = cam.en(s + w, f); cinta2([[p.p[0], a, p.p[1]], [p.p[0], b, p.p[1]]], [[q.p[0], a, q.p[1]], [q.p[0], b, q.p[1]]], p.n); }
+    if (i % 4 === 1 || i % 4 === 3) { const C = [s0 + .02, s1 - .02, ...cam.s.filter(s => s > s0 + .1 && s < s1 - .1), ...vanos.filter(v => a > v.y0 - .02 && a < v.y1 + .02).flatMap(v => [v.s0, v.s1])].filter(s => s >= s0 && s <= s1).sort((x, y) => x - y); for (let k = 0; k < C.length - 1; k++) { const u = C[k] + .001, v = C[k + 1] - .001; if (v - u < .05 || !libre((u + v) / 2, a, a)) continue; const p = cam.en(u, f), q = cam.en(v, f); cinta2([[p.p[0], a - w, p.p[1]], [p.p[0], a + w, p.p[1]]], [[q.p[0], a - w, q.p[1]], [q.p[0], a + w, q.p[1]]], p.n); } } }
+  tris(m, 'junta', P, 1);
+}
 const tri = (m, panel, P, pliegue) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P.flat(), 3)); m.add(g, panel, pliegue); };
 /** Paredes de una huella [u,v] horaria vista desde arriba (o antihoraria, se corrige), con tapas opcionales. */
 function anillo(m, panel, hu, y0, y1, abajo = false, arriba = false) {
@@ -61,7 +79,7 @@ function ventana(m, cam, v, nivel, cols, filas, marco = 'blanco') {
 
 export function construir(m, nivel) {
   const D = nivel === 1;
-  m.en({ ry: 10 * Math.PI / 180 }, () => {            // ejes del edificio: u al este-noreste, v al sur-sureste
+  m.en({ ry: GIRO }, () => {            // ejes del edificio: u al este-noreste, v al sur-sureste
     /* ---- huella ---- */
     const S1 = [44.7, 35.4], B = [7.1, 40.2], C = [-29.5, 41.3], arc = [], n = D ? 28 : 12, cu = -29.5, cv = 14.2;
     for (let i = 1; i <= n; i++) { const a = i / n * Math.PI / 2; arc.push([cu - 27.9 * Math.sin(a), cv + 27.1 * Math.cos(a)]); }
@@ -76,6 +94,7 @@ export function construir(m, nivel) {
     VO.push({ s0: so[3] + 9.5, s1: so[3] + 22.1, y0: PLAZA + .4, y1: PLAZA + 10.2, f: .7, c: D ? 6 : 3, r: 4 });
     if (D) for (const y of [6.2, 10.6]) for (let i = 0; i < 5; i++) VO.push({ s0: 3 + i * 3.1, s1: 4 + i * 3.1, y0: PLAZA + y, y1: PLAZA + y + 1, f: .3, c: 1, r: 1 });
     cuerpo(m, oriente, [[21.7, 8], [-10, 8], [-10, -13], [-25.2, -14.8], [-24.3, -43.5]], PLAZA, CUERPO, VO, baja, 'azotea', nivel);
+    if (D) juntas(m, oriente, .3, oriente.L - .05, PLAZA, CUERPO, VO);
     VO.forEach(v => ventana(m, oriente, v, v.r === 1 ? 0 : nivel, v.c, v.r, 'blanco'));
 
     /* ---- 2. cuerpo del vestíbulo, 20 m, con la esquina curva ---- */
@@ -87,6 +106,7 @@ export function construir(m, nivel) {
     VP.push({ s0: sC + 19.5, s1: sC + 21.7, y0: PLAZA + 12.6, y1: PLAZA + 15, f: .6, c: 1, r: 1 });
     VP.push({ s0: sC + 29, s1: sC + 30.6, y0: PLAZA + 12.6, y1: PLAZA + 14.6, f: .6, c: 1, r: 1 });
     cuerpo(m, pon, [[-10, -13], [-10, 8], [21.7, 8]], PLAZA, VESTIBULO, VP, baja, 'azotea', nivel);
+    if (D) juntas(m, pon, .05, pon.L - .3, PLAZA, VESTIBULO, VP);
     VP.slice(1).forEach(v => ventana(m, pon, v, nivel, v.c, v.r));
     // vestíbulo: fondo blanco, pilastras y dos hileras de vidrio
     const vit = [[-11, 4.6], [7.4, 14.4], [17.2, 31.8]], fn = -1.5;
@@ -95,6 +115,7 @@ export function construir(m, nivel) {
     for (let i = 0; i < ll.length; i += 2) if (ll[i + 1] - ll[i] > .1) cinta(m, 'blanco', pon, ll[i], ll[i + 1], fn, -.35, hueco.y0 + .03, hueco.y1 - .03);
     cinta(m, 'blanco', pon, hueco.s0 + .03, hueco.s1 - .03, fn, -.42, PLAZA + 4.75, PLAZA + 6.6);
     for (const [a, b] of vit) { ventana(m, pon, { s0: dB(a), s1: dB(b), y0: PLAZA + 6.65, y1: PLAZA + 13.2, f: 1.36 }, nivel, D ? Math.round((b - a) / 1.7) : Math.round((b - a) / 4), 3); ventana(m, pon, { s0: dB(a), s1: dB(b), y0: PLAZA + .4, y1: PLAZA + 4.7, f: 1.36 }, nivel, D ? Math.round((b - a) / 1.5) : Math.round((b - a) / 3.5), D ? 2 : 1); }
+    if (D) for (const [a, b] of vit) { const n = Math.max(1, Math.round((b - a) / 4.5)); for (let i = 0; i < n; i++) { const c = dB(a + (b - a) * (i + .5) / n); for (const q of [-1, 1]) { cinta(m, 'blanco', pon, c + q * 1.02 - .06, c + q * 1.02 + .06, -1.12, -.98, PLAZA + .4, PLAZA + 2.95); cinta(m, 'sombra', pon, c + q * .13 - .025, c + q * .13 + .025, -1.0, -.92, PLAZA + 1.0, PLAZA + 1.75); } cinta(m, 'blanco', pon, c - .03, c + .03, -1.12, -1.0, PLAZA + .4, PLAZA + 2.9); cinta(m, 'blanco', pon, c - 1.08, c + 1.08, -1.12, -.98, PLAZA + 2.9, PLAZA + 3.05); } } // puertas de dos hojas
     // marquesina: losa blanca de borde curvo que se afila en las puntas, sobre mástiles que la atraviesan
     const mq = [], a0 = -13.4, a1 = 34.8, k = D ? 24 : 10; for (let i = 0; i <= k; i++) { const t = i / k; mq.push(pon.en(dB(a0 + (a1 - a0) * t), .6 + 3.6 * Math.sin(Math.PI * t) ** .6).p); }
     const mi = pon.tramo(dB(a0), dB(a1), -.3).reverse(); anillo(m, 'blanco', [...mq, ...mi], PLAZA + 5.45, PLAZA + 5.95, true, true);
@@ -132,6 +153,8 @@ export function construir(m, nivel) {
     m.caja('piedra', 21.48, CUERPO - .02, 23.1, .4, VESTIBULO - CUERPO + .52, 30);
     for (const [u, v, a, h, f, y] of [[30, 5, 4, .9, 1.6, CUERPO], [24, -14, 2.4, 1.3, 2, CUERPO], [2, -34, 5, 1.6, 3, CUERPO], [-14, -36, 3, 1.4, 3, CUERPO], [19, 18, 1.8, .8, 4, VESTIBULO], [-40, 14, 4, 1.2, 3, VESTIBULO], [-34, 24, 3, 1, 3, VESTIBULO], [6, 12, 2, 1.2, 2, SALA - .45]]) if (D || a > 2.9) m.caja('blanco', u, y, v, a, h, f);
 
+    if (D) for (const u of [2.5, 5.6]) { m.cil('sombra', u, SALA - .45, 22, 1, 1, 1.5, 12); m.cil('sombra', u, SALA + 1.05, 22, 1, .25, .3, 12); } // tinacos junto al techo claro (foto 02)
+
     /* ---- pabellón suroeste con pérgola curva ---- */
     m.en({ x: -53.2, y: PLAZA, z: 27.5, ry: -49 * Math.PI / 180 }, () => {   // eje local -x: hacia el suroeste
       const base = new Camino([[4, 5], [-9, 5], ...Array.from({ length: D ? 9 : 5 }, (_, i, A) => { const a = i / 4 * (D ? .5 : 1) * Math.PI / 2; return [-9 - 2.6 * Math.sin(2 * a), 5 - 10 * (i / (D ? 8 : 4))]; }), [4, -5]], -1);
@@ -140,6 +163,7 @@ export function construir(m, nivel) {
       cinta(m, 'blanco', base, 0, base.L, .02, .28, 5.05, 5.42);
       const per = base; cinta(m, 'blanco', per, 2, per.L - .5, 2.4, 2.65, 5.95, 6.2); if (D) cinta(m, 'blanco', per, 2, per.L - .5, 1.3, 1.42, 5.98, 6.14);
       const N = D ? 14 : 7; for (let i = 0; i < N; i++) { const s = 2.2 + (per.L - 3) * i / (N - 1), a = per.en(s, -.1).p, b = per.en(s, 2.6).p; m.barra('blanco', [a[0], 5.5, a[1]], [b[0], 6.05, b[1]], D ? .07 : .1, D ? 6 : 4); }
+      if (D) for (const s of [6.5, 13, 20, 27]) if (s < per.L) { const c = per.en(s, 1.9).p; for (const [d, f] of [[-1.5, 2.5], [1.5, 2.5], [0, .1]]) { const q = per.en(Math.min(per.L - .1, Math.max(.1, s + d)), f).p; m.barra('blanco', [c[0], 5.2, c[1]], [q[0], 6.02, q[1]], .06, 5); } } // cartelas de cada mástil
       for (const s of [6.5, 13, 20, 27]) if (s < per.L) { const p = per.en(s, 1.9).p; m.cil('blanco', p[0], 0, p[1], .2, .2, 8, D ? 12 : 7); m.cil('blanco', p[0], 8, p[1], .2, .02, .6, D ? 12 : 7); }
     });
 
@@ -154,10 +178,12 @@ export function construir(m, nivel) {
     const np = 24, hp = PLAZA / np, ancho = 19, vc = 47.5; let u = 48; for (let i = 0; i < np - 1; i++) { const h = PLAZA - hp * (i + 1), f = (i % 8 === 7) ? 1.5 : .32; m.caja(i % 8 < 1 ? 'piedra' : 'piso', u + f / 2, 0, vc, f, h, ancho); u += f; }
     for (const v of [vc - ancho / 2 - .02, vc + ancho / 2 + .52]) m.en({ z: v }, () => m.placa('blanco', [[48, 0], [u + .4, 0], [u + .4, .9], [48, PLAZA + .9]], .5));
     // pretil de la explanada y del patio
-    for (const [a, b] of [[[-66, 64], [48, 64]], [[48, 64], [48, 57.6]], [[-66, 0], [-66, 64]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), N = Math.round(L / (D ? 2 : 6)); m.barra('blanco', [a[0], PLAZA + 1, a[1]], [b[0], PLAZA + 1, b[1]], .05, D ? 6 : 4); if (D) m.barra('blanco', [a[0], PLAZA + .55, a[1]], [b[0], PLAZA + .55, b[1]], .025, 4); for (let i = 0; i <= N; i++) { const t = i / N; m.caja('blanco', a[0] + (b[0] - a[0]) * t, PLAZA, a[1] + (b[1] - a[1]) * t, .08, 1, .08); } }
+    if (D) for (const c of [[[-66, 0], [-66, 64], [48, 64], [48, 57.6]]]) barandal(m, 'blanco', c, () => PLAZA, { barras: [1.05, .86, .67, .48, .29], paso: 2.4, r: .04, rp: .045 });
+    if (!D) for (const [a, b] of [[[-66, 64], [48, 64]], [[48, 64], [48, 57.6]], [[-66, 0], [-66, 64]]]) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), N = Math.round(L / (D ? 2 : 6)); m.barra('blanco', [a[0], PLAZA + 1, a[1]], [b[0], PLAZA + 1, b[1]], .05, D ? 6 : 4); if (D) m.barra('blanco', [a[0], PLAZA + .55, a[1]], [b[0], PLAZA + .55, b[1]], .025, 4); for (let i = 0; i <= N; i++) { const t = i / N; m.caja('blanco', a[0] + (b[0] - a[0]) * t, PLAZA, a[1] + (b[1] - a[1]) * t, .08, 1, .08); } }
     m.caja('blanco', 49.3, PLAZA - .02, -18.4, .4, 1.1, 53.4); m.caja('blanco', 34.6, PLAZA - .02, -45.1, 29.4, 1.1, .4);
     // postes de la explanada
     for (let i = 0; i < 8; i++) m.cil('blanco', -52 + i * 13, PLAZA, 63, .09, .06, 5.2, D ? 8 : 5);
+    if (D) entorno(m, u);
     // acceso vehicular bajo el patio
     m.caja('sombra', 49.47, .02, -1.2, .16, 3.2, 15); m.caja('piedra', 49.6, 3.3, -1.2, .6, .5, 16.4); for (const v of [-6.4, -1.2, 4]) m.caja('blanco', 49.65, 0, v, .5, 3.3, .6);
 
@@ -168,6 +194,23 @@ export function construir(m, nivel) {
 
     /* ---- patio de servicio: escalones y muros de borde ---- */
     if (D) for (let i = 0; i < 6; i++) m.caja('piso', 34.6, PLAZA, -44.6 + i * .45, 26, .17 * (6 - i), .45);
-    m.caja('sombra', 19.95 + .06, PLAZA + .02, -20, .2, 4.2, 5); m.caja('blanco', 20.1, PLAZA + 4.25, -20, .7, .3, 5.8);
+    m.caja('sombra', 19.95 + .06, PLAZA + .02, -20, .2, 5.2, 3.5); m.caja('blanco', 20.1, PLAZA + 5.25, -20, .7, .3, 4.3); // portón de escenografía, 3.50 x 5.20 m (ficha SIC del teatro)
+    if (D) cortina(m, 'blanco', plat, () => .02, () => -1.4, 60);
   });
+  fondo(m, D ? FONDO : 0); limpia(m);
+}
+/** Luminarias, pasamanos, jardineras, bocas del estacionamiento y anexo del patio: solo en el nivel cercano. */
+function entorno(m, pie) {
+  const lum = (x, z) => { m.cil('luz', x, PLAZA + 5.2, z, .13, .16, .34, 8); m.cil('blanco', x, PLAZA + 5.54, z, .2, .08, .08, 8); m.cil('blanco', x, PLAZA, z, .17, .13, .3, 8); };
+  for (let i = 0; i < 8; i++) lum(-52 + i * 13, 63); for (const z of [50, 36, 22]) { m.cil('blanco', -65, PLAZA, z, .09, .06, 5.2, 8); lum(-65, z); }
+  for (const [x, z] of [[-27, 44.2], [-12, 45.6], [10.6, 44.6]]) bolardo(m, 'blanco', x, PLAZA, z, .16, .95);
+  // pasamanos de la escalinata y jardineras a los lados
+  for (const z of [44.3, 50.7]) { vara(m, 'blanco', [48, PLAZA + .9, z], [pie + .3, .95, z], .035, 6); vara(m, 'blanco', [48, PLAZA + .5, z], [pie + .3, .55, z], .02, 4); for (let k = 0; k <= 6; k++) { const t = k / 6, x = 48 + (pie + .3 - 48) * t, y = PLAZA * (1 - t); vara(m, 'blanco', [x, y - .1, z], [x, y + .9 + .05 * t, z], .03, 4); } }
+  m.prisma('blanco', [[48.6, 33.4], [54, 33.2], [55, 37.3], [48.6, 37.3]], -1.2, 1.75); m.prisma('blanco', [[48.6, 57.7], [55, 57.7], [55, 61.8], [48.6, 61.8]], -1.2, 1.75);
+  for (const [x, z, r, h, g] of [[49.9, 35.4, 1.5, 2.3, 0], [51.6, 35.9, 1.6, 1.9, 1], [53.2, 35.2, 1.3, 1.5, 2], [50.6, 34.3, 1.2, 2.6, 3], [50.4, 59.8, 1.5, 1.6, .5], [52.4, 59.6, 1.7, 1.4, 1.7], [53.9, 60, 1, 1.1, 2.4]]) mata(m, 'follaje', x, .5, z, r, h, g);
+  // bocas del estacionamiento en el paramento sur (foto 01)
+  for (const [x, w] of [[-57, 5.6], [24, 8]]) { m.caja('sombra', x, .05, 64, w, 2.7, .12); m.caja('blanco', x, 2.75, 64.05, w + .9, .35, .5); for (const q of [-1, 1]) m.caja('blanco', x + q * (w / 2 + .22), -1.2, 64.05, .45, 3.95, .5); }
+  // anexo bajo al norte del patio, con dos portones grises (fotos 01 y 02)
+  const y1 = PLAZA + 4.6; m.caja('piedra', 36, -1.4, -49.7, 25, y1 + 1.4, 8.6); m.caja('blanco', 36, y1, -49.7, 25.3, .3, 8.9); m.caja('azotea', 36, y1 + .3, -49.7, 24.4, .04, 8); for (const x of [30.5, 41]) { m.caja('sombra', x, PLAZA + .05, -45.36, 4.5, 3.75, .06); m.caja('junta', x, PLAZA + .05, -45.32, 4.3, 3.6, .06); for (let k = 1; k < 6; k++) m.caja('azotea', x, PLAZA + .05 + k * .6, -45.28, 4.3, .035, .04); }
+  for (const x of [26, 46]) m.caja('sombra', x, PLAZA + .05, -45.36, 1.1, 2.3, .08);
 }

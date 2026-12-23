@@ -40,3 +40,12 @@
 - 03.jpg: costado sur y andenes. https://mexlist.com/estaciones/tampico02.html
 - 04.jpg: conjunto con vías, estación a la izquierda y Aduana a la derecha. https://twopos.mx/3460/9766
 - 90-satelital.jpg: planta (Google Maps, solo para verificar).
+
+## Detalle de diciembre
+Todo en lod1. En lod0 solo cambiaron el color de alero y repisas (rojo teja), el de canecillos (claro) y los faroles.
+- Faroles grandes de linterna clara, repisas y alero rojos, canecillos claros, bajantes blancas, cortinas, columnillas y reja al fondo del zaguán, zócalo de piedra irregular: foto 02.
+- Se corrigieron las bocas de las tejas, que salían como picos.
+- Banqueta con guarnición amarilla, jardineras de cordón amarillo con postes y malla, paso al centro: foto 02. Sus medidas se sacaron por proporción de esa foto.
+- Dos vías con durmientes, sobre el trazo de OpenStreetMap (Overture): fotos 03 y 04. Primeros 15 m del andén techado (el real sigue unos 150 m) y un poste de madera: foto 03.
+- Inferido: ancho del andén y su piso, banqueta del costado sur, altura del poste, tamaño de la mampostería.
+- Fuera: el letrero "F.F.C.C. NACIONALES DE MEXICO" (foto 01, hacia 1935; no se confirmó que siga), los aires acondicionados y el tótem municipal de la foto 02, el segundo andén (en su lugar Overture trae una construcción chica) y los árboles.

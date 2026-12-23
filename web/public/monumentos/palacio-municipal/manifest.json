@@ -7,7 +7,7 @@
     -97.858328,
     22.216012
   ],
-  "height_m": 17.3,
+  "height_m": 21.2,
   "height_source": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
   "author": "Tampico 3D",
   "license": "CC-BY-4.0",
@@ -29,6 +29,10 @@
     "5": "escalinata",
     "6": "hierro",
     "7": "bronce",
-    "8": "azotea"
+    "8": "azotea",
+    "9": "banqueta",
+    "10": "amarillo",
+    "11": "luz",
+    "12": "bandera"
   }
 }

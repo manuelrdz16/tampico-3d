@@ -40,3 +40,16 @@
 - 04.jpg: acercamiento del costado norte (cuenta de arcos). https://noticiasdetampico.mx/aduana-maritima-un-tesoro-historico-de-tampico
 - 05.jpg: frontal de la fachada. https://www.mexicodesconocido.com.mx/la-aduana-maritima-de-tampico-tamaulipas.html
 - 06.jpg: costado norte completo desde las vías, 25 arcos y frontón. La página la rotula por error como estación de ferrocarril: https://programadestinosmexico.com/playas/antigua-estacion-de-ferrocarriles-tampico.html
+
+## Detalle de diciembre
+Solo en lod1. lod0 no cambió.
+- Barandal del corredor rehecho: tableros cuadrados con aspa y rombo, franja alta de barrotes (fotos 01 y 02; antes llevaba aros).
+- Puerta central: clave con roleos, abanico de herrería con aros y rosetón claro, y un arbotante de globo a cada lado (fotos 01 y 02).
+- Hiladas de ladrillo de otro tono en planta baja y frontones; ménsulas bajo el alero de los costados (foto 06).
+- Andén: macetones blancos con cícadas, pasamanos negro en L frente a la puerta, reflectores, faroles negros con globo, poste verde azulado sobre base roja escalonada y reja baja en el extremo sur (fotos 01 y 02).
+- Orilla del andén norte rayada en blanco y negro sobre barda clara, con dados de concreto y plantas (fotos 03 y 04).
+- Explanada de concreto rojo estampado, 9 m frente al andén (fotos 01 y 02).
+- Se corrigió peso: de 81 007 a menos de 60 000 triángulos.
+- Inferido: dibujo exacto del rosetón; altura del poste (9.6 m); número de dados; largo de la reja; lugar de los reflectores. El color y la limpieza son los de las fotos, anteriores a la restauración que terminó en septiembre de 2026; no hallé fotos posteriores que pudiera abrir.
+- No se modelaron el letrero del recinto portuario, los señalamientos, el puente peatonal ni la torre de luz.
+- Piso y pendiente: el relieve del atlas sube y baja hasta unos 0.6 m alrededor. El modelo trae faldones de 0.6 m bajo y=0, apagados, porque construir.mjs exige la base en y=0. Se prenden con la variable de entorno FALDON=0.6 cuando ese límite se afloje.

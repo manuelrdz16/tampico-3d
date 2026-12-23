@@ -61,7 +61,7 @@ uniform sampler2D tReflejo; uniform mat4 uMatReflejo; uniform vec4 uRef; // x ac
 uniform vec4 uMalla;
 #endif
 #ifdef ESTELAS
-uniform vec4 uBarco[2]; uniform vec4 uBarcoB[2]; // xz, rumbo unitario | rapidez, eslora, manga, activo
+uniform vec4 uBarco[2]; uniform vec4 uBarcoB[2]; uniform vec2 uCurva; // xz, rumbo unitario | rapidez, eslora, manga, fuerza | curvatura del trayecto
 #endif
 #ifdef LLUVIA
 uniform float uLluvia;
@@ -226,14 +226,15 @@ void main(){
   if(espObs>.01){ float k=texture(tRuido,p/9.3-vel*uCorr.x*.4).g; esp+=smoothstep(.95-.75*min(espObs,1.),1.2-.6*min(espObs,1.),k+.12)*min(1.,.3+uViento.z*.05+rap)*.85; }
 
   #ifdef ESTELAS
-  for(int i=0;i<2;i++){ vec4 b=uBarco[i],bb=uBarcoB[i]; if(bb.w<.5)continue;
-    vec2 r=p-b.xy; float x=-dot(r,b.zw)+bb.y*.42, y=dot(r,vec2(-b.w,b.z)), ay=abs(y); if(x<=0.||x>2600.)continue;
+  for(int i=0;i<2;i++){ vec4 b=uBarco[i],bb=uBarcoB[i]; if(bb.w<.01)continue;
+    vec2 r=p-b.xy; float x=-dot(r,b.zw), y=dot(r,vec2(-b.w,b.z)), kc=i==0?uCurva.x:uCurva.y; if(abs(kc)>1e-4){ float R=1./abs(kc), sg=sign(kc), an=atan(x,R-y*sg); y=(R-length(vec2(x,R-y*sg)))*sg; x=an*R; b.zw=b.zw*cos(an)-vec2(-b.w,b.z)*sin(an)*sg; } // la estela sigue la curva que trae el barco
+    x+=bb.y*.42; float ay=abs(y); if(x<=0.||x>2600.)continue;
     float k0=9.81/(bb.x*bb.x), ta=ay/max(x,.5), q=1.-8.*ta*ta, dec=exp(-x/900.)*bb.w; 
-    if(q>0.){ float rq=sqrt(q), ampK=.34*bb.x*bb.x/9.81*inversesqrt(1.+k0*x)*smoothstep(0.,.05,q)*(1.+1.4*exp(-q*9.));
+    if(q>0.){ float rq=sqrt(q), ampK=.34*bb.x*min(bb.x,5.)/9.81*min(1.,5./bb.x)*min(1.,sqrt(bb.y/30.))*inversesqrt(1.+k0*x)*smoothstep(0.,.05,q)*(1.+1.4*exp(-q*9.));
       for(int j=0;j<2;j++){ float t=j==0?(1.-rq)/max(4.*ta,1e-3):(1.+rq)/max(4.*ta,1e-3); if(t>5.)continue; float c=inversesqrt(1.+t*t), sn=t*c, kk=k0/(c*c), ph=kk*(x*c+ay*sn);
         float fi=exp(-cuad(kk*px*.45)), aa=ampK*(j==0?.55:1.)*exp(-kk*.35)*dec; vec2 dir=-b.zw*c+vec2(-b.w,b.z)*sn*sign(y); float g=-aa*kk*sin(ph+.785); s+=dir*g*fi; alt+=aa*cos(ph+.785)*fi; var+=.5*cuad(aa*kk)*(1.-fi*fi); } }
     float wm=bb.z*(.42+.11*sqrt(x/bb.z)), nu=exp(-cuad(y/wm)), vj=exp(-x/(bb.y*2.6)); vec4 k1=texture(tRuido,vec2(x*.16-uT*.4,y)/43.), k2=texture(tRuido,vec2(x*.5,y*1.3)/17.3);
-    float mz=k1.b*.55+k2.g*.35+k2.b*.25; esp+=nu*smoothstep(.70-.45*vj,1.0-.35*vj,mz)*min(1.,vj*1.5+.12)*.85; s*=1.-.6*nu*exp(-x/700.); cap*=1.-.6*nu*exp(-x/700.); }
+    float mz=k1.b*.55+k2.g*.35+k2.b*.25; esp+=nu*smoothstep(.70-.45*vj,1.0-.35*vj,mz)*min(1.,vj*1.5+.12)*.85*bb.w; s*=1.-.6*nu*exp(-x/700.); cap*=1.-.6*nu*exp(-x/700.); }
   #endif
   #ifdef LLUVIA
   if(uLluvia>.01){ float fl_=1.-smoothstep(.04,.35,px); if(fl_>0.) for(int j=0;j<3;j++){ vec2 q=p*(1.6+float(j)*.55)+float(j)*17.3, c=floor(q), f=fract(q); vec2 hh=fract(sin(vec2(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3))))*43758.5453);

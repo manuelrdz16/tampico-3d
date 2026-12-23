@@ -1,0 +1,57 @@
+{
+  "id": "faro-ciudad-madero",
+  "datos": [
+    {
+      "t": "Escalera",
+      "v": "De caracol, con 209 escalones",
+      "fuente": "https://elmirador.sct.gob.mx/los-suenos-del-mar/antiguos-faros-de-mexico",
+      "sitio": "El Mirador, SCT"
+    },
+    {
+      "t": "Peso",
+      "v": "140 toneladas",
+      "fuente": "https://elmirador.sct.gob.mx/los-suenos-del-mar/antiguos-faros-de-mexico",
+      "sitio": "El Mirador, SCT"
+    },
+    {
+      "t": "Base",
+      "v": "Hexágono de 8.2 metros por lado, sobre pilotes",
+      "fuente": "https://reportenoreste.com/2021/02/05/faro-de-la-barra-en-cd-madero-cumple-138-anos",
+      "sitio": "Reporte Noreste"
+    },
+    {
+      "t": "Señal",
+      "v": "Tres destellos blancos cada 6 segundos",
+      "fuente": "https://www.ibiblio.org/lighthouse/mxtm.htm",
+      "sitio": "Lighthouse Directory"
+    },
+    {
+      "t": "Rareza",
+      "v": "Es el único ejemplar que queda de su diseño",
+      "fuente": "https://www.ibiblio.org/lighthouse/mxtm.htm",
+      "sitio": "Lighthouse Directory"
+    }
+  ],
+  "mira": [
+    {
+      "v": "Siete tramos de columnas de fierro, amarrados con travesaños y tirantes",
+      "fuente": "https://elmirador.sct.gob.mx/los-suenos-del-mar/antiguos-faros-de-mexico",
+      "sitio": "El Mirador, SCT"
+    },
+    {
+      "v": "El cilindro del centro guarda la escalera que sube al cuarto de servicio y a la luz",
+      "fuente": "https://elmirador.sct.gob.mx/los-suenos-del-mar/antiguos-faros-de-mexico",
+      "sitio": "El Mirador, SCT"
+    },
+    {
+      "v": "Una torre calada de seis lados, toda pintada de blanco, con linterna y balcón",
+      "fuente": "https://www.ibiblio.org/lighthouse/mxtm.htm",
+      "sitio": "Lighthouse Directory"
+    }
+  ],
+  "historia": {
+    "v": "En 1875 un grupo de comerciantes pidió al gobierno un faro nuevo para La Barra. La torre se construyó en 1879 en Pittsburgh, bajo la inspección del ingeniero J. Ramón de Ibarrola. Como el terreno era de arena, los puros cimientos costaron 16,500 pesos.",
+    "fuente": "https://reportenoreste.com/2021/02/05/faro-de-la-barra-en-cd-madero-cumple-138-anos",
+    "sitio": "Reporte Noreste"
+  }
+}

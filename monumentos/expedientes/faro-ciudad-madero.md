@@ -38,3 +38,12 @@
 
 ## Nota sobre Playa Miramar
 - Descartado barco museo: no hallé ninguno documentado. Existe el Monumento a los Marinos Caídos (-97.786913, 22.263900 en Overture places), junto al malecón, sin medidas publicadas: https://escapadas.mexicodesconocido.com.mx/actividades/relajate-en-playa-miramar
+
+## Detalle de diciembre
+Solo cambia lod1.
+- Foto 01 (2023): linterna abierta entre montantes, tirantes de cada pata al tubo central, escurrimientos de óxido bajo las costuras.
+- Foto 02 (postal de 1910): remate y juntas del zócalo.
+- Foto 03 (1984): caseta de losa plana volada, con columnas, entre la torre y la calle Primera del Vigía. Medida por perspectiva: unos 10 a 13 m de largo y 3 m de alto, a unos 11 m del centro.
+- Óptica: la fuente dice "faro de segundo orden" (https://reportenoreste.com/2021/02/05/faro-de-la-barra-en-cd-madero-cumple-138-anos). La forma del lente es inferida y no se sabe si el actual es ese.
+- Inferido: escalones y plancha de concreto, placas y anclas de las patas, puerta y ventanas de la caseta, posición de cada mancha de óxido.
+- Sin confirmar: que la caseta siga en pie. En la satelital los árboles tapan ese lugar. La barda de celosía de 1984 iba sobre la calle, a unos 21 m; no se modeló por quedar fuera del radio.

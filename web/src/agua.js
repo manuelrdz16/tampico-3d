@@ -38,7 +38,7 @@ export class Agua {
       uBbox: v(new THREE.Vector4(-1, -1, 1, 1)), uHayCampo: v(0), uAmp: v(new Float32Array(27)), uGiroA: v(giro(BANDAS[0])), uGiroB: v(giro(BANDAS[1])), uGiroC: v(giro(BANDAS[2])),
       uViento: v(new THREE.Vector4()), uRomp: v(new THREE.Vector4()), uCorr: v(new THREE.Vector4()), uRacha: v(new THREE.Vector2()), uLuzDir: v(new THREE.Vector3(0.3, 0.8, 0.5).normalize()), uLuzColor: v(new THREE.Color(3, 2.8, 2.5)), uAlto: v(new THREE.Color('#5b93c7')), uHoriz: v(new THREE.Color('#cfe0ea')),
       uResplandor: v(new THREE.Color(0, 0, 0)), uAureola: v(new THREE.Vector4()), uNiebla: v(new THREE.Vector4(1, 1, 1, 0)), uOpacidad: v(1), uNoche: v(0), uSesgo: v(0), uT: v(0), uObst: v([]), uNObst: v(0), uEsc: v(Array.from({ length: 4 }, () => new THREE.Vector4())), uNEsc: v(0), uAnchoEsc: v(7), uNubes: v(new THREE.Vector4(1, 0, 0, 0)), uNubeColor: v(new THREE.Color(1, 1, 1)), uSolCielo: v(new THREE.Vector3(0, 1, 0)),
-      uMatReflejo: v(new THREE.Matrix4()), uRef: v(new THREE.Vector4()), uMalla: v(new THREE.Vector4()), uSigLuces: v(0.1), uLluvia: v(0), uBarco: v([new THREE.Vector4(), new THREE.Vector4()]), uBarcoB: v([new THREE.Vector4(), new THREE.Vector4()]),
+      uMatReflejo: v(new THREE.Matrix4()), uRef: v(new THREE.Vector4()), uMalla: v(new THREE.Vector4()), uSigLuces: v(0.1), uLluvia: v(0), uBarco: v([new THREE.Vector4(), new THREE.Vector4()]), uBarcoB: v([new THREE.Vector4(), new THREE.Vector4()]), uCurva: v(new THREE.Vector2()),
     };
     this.texturas = { campo: texturas.campo ?? null, flujo: texturas.flujo ?? punto(128, 128, 0, 255), color: texturas.color ?? punto(104, 108, 82, 255), lluvias: texturas.colorLluvias ?? null }; this.meta = texturas.meta ?? {};
     this.alcanceMax = this.meta.alcance_max_m ?? this.meta.campo?.f_tope_m ?? this.meta.f_tope_m ?? this.meta.fetch_max_m ?? 100000;
@@ -145,7 +145,7 @@ export class Agua {
   /** Luces cuyo reflejo se dibuja de noche: [{x, y, z, color, intensidad}] (intensidad en candelas relativas, 60 = farola). */
   fijarLuces(lista = []) { this._listaLuces = lista; this.luces?.fijar(lista); return this; }
   /** Hasta dos barcos con estela de Kelvin: [{x, z, rumbo (grados), rapidez m/s, eslora, manga}]. Lista vacía = apagado. */
-  fijarBarcos(lista = []) { const hay = lista.length > 0; for (let i = 0; i < 2; i++) { const b = lista[i]; if (!b) { this.U.uBarcoB.value[i].set(1, 1, 1, 0); continue; } const r = b.rumbo * Math.PI / 180; this.U.uBarco.value[i].set(b.x, b.z, Math.sin(r), -Math.cos(r)); this.U.uBarcoB.value[i].set(Math.max(0.8, b.rapidez), b.eslora ?? 30, b.manga ?? 7, 1); } if (hay !== this._extras.estelas) { this._extras.estelas = hay; this._materiales(); } return this; }
+  fijarBarcos(lista = []) { const hay = lista.length > 0; for (let i = 0; i < 2; i++) { const b = lista[i]; if (!b) { this.U.uBarcoB.value[i].set(1, 1, 1, 0); continue; } const r = b.rumbo * Math.PI / 180; this.U.uBarco.value[i].set(b.x, b.z, Math.sin(r), -Math.cos(r)); this.U.uBarcoB.value[i].set(Math.max(0.8, b.rapidez), b.eslora ?? 30, b.manga ?? 7, b.fuerza ?? 1); this.U.uCurva.value.setComponent(i, b.curva ?? 0); } if (hay !== this._extras.estelas) { this._extras.estelas = hay; this._materiales(); } return this; }
   fijarLluvia(k = 0) { this.U.uLluvia.value = k; const hay = k > 0; if (hay !== this._extras.lluvia) { this._extras.lluvia = hay; this._materiales(); } return this; }
 
   // ---------- por cuadro

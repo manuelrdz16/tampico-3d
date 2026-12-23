@@ -29,6 +29,9 @@
     "5": "azotea",
     "6": "techo_curvo",
     "7": "piso",
-    "8": "sombra"
+    "8": "sombra",
+    "9": "junta",
+    "10": "luz",
+    "11": "follaje"
   }
 }

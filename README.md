@@ -3,7 +3,8 @@
 Atlas abierto en 3D de Tampico, Ciudad Madero, el sur de Altamira y la orilla norte de Veracruz, hecho para [México 3D](https://github.com/CoyStan/mexico-3d).
 
 - 266,731 edificios, con el origen de cada altura a la vista
-- 12 monumentos modelados a mano, con giro de 360 grados
+- 12 monumentos modelados a mano con su entorno inmediato, giro de 360 grados, vista de cerca y datos con fuente
+- Modo Manejar: auto por las calles y el Puente Tampico, y lancha por ríos, lagunas y mar, al tacto o con teclado
 - 10 capas de datos, buscador, recorrido, hora y fecha del sol
 - Río, lagunas y mar con olas, corriente, reflejos y tres situaciones de viento
 

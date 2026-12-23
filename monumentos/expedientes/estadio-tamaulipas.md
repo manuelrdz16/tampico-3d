@@ -33,3 +33,13 @@
 - foto 01.jpg: dron de noche desde el sureste, LA MEJOR para el conjunto. https://www.youtube.com/watch?v=A1AGh-zscHY
 - 02.jpg: tribuna poniente desde la grada oriente, de día. https://www.milenio.com/temas/segunda-division-de-mexico
 - 90-satelital.jpg: planta (Google Maps, solo para verificar).
+
+## Detalle de diciembre
+- Todo el modelo (lod0 y lod1) sube 1.7 m con un desplante de concreto hasta y=0. Motivo: el relieve del atlas es más bajo en el centro de la cancha que en sus orillas (hasta 1.7 m) y tapaba el césped. height_m pasa de 34 a 35.7 por eso; la altura del estadio no cambió.
+- Lo de afuera se apoya en el relieve leído cada 10 grados alrededor del muro.
+- Foto 01: anexos azules de techo blanco pegados al muro, bloque y paños del muro, reflectores, pantalla sobre la cabecera norte, cerca del estacionamiento, barda blanca con vanos al noreste, portones, andador.
+- Satelital (solo para ubicar): largo y lugar de los cinco anexos, pasillo claro a media grada, trazo de cerca y barda (+-3 m).
+- El anexo suroriente envuelve la huella Overture que el atlas ya dibuja ahí (5.5 m de alto).
+- Inferido: puertas y ventanas de los anexos, alto de cada uno, tablero eléctrico de las torres, color de los asientos por bloque.
+- Contradicción: Wikipedia pone la pantalla de 2019 en la cabecera sur; en la foto 01 la que está encendida es la norte. Se dejó la de la foto.
+- Los anuncios siguen lisos, sin marcas.

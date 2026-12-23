@@ -1,0 +1,57 @@
+{
+ "id": "edificio-la-luz",
+ "datos": [
+  {
+   "t": "Primera dueña",
+   "v": "Compañía Eléctrica de Luz, Fuerza y Tracción, de capital británico",
+   "fuente": "https://tampico.gob.mx/edificio-de-la-luz",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Armazón",
+   "v": "Comprado en Inglaterra a la London Wolver Hampton Company",
+   "fuente": "https://zaloamati.azc.uam.mx/server/api/core/bitstreams/aefa803d-80c1-4511-abed-7f5409a81687/content",
+   "sitio": "UAM Azcapotzalco"
+  },
+  {
+   "t": "Terreno",
+   "v": "Ganado al río Tamesí",
+   "fuente": "https://tampico.gob.mx/edificio-de-la-luz",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Otra fecha",
+   "v": "El municipio lo ubica al principiar los años 1920",
+   "fuente": "https://tampico.gob.mx/edificio-de-la-luz",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Uso actual",
+   "v": "Oficinas del Sistema de Administración Tributaria",
+   "fuente": "https://tampico.gob.mx/edificio-de-la-luz",
+   "sitio": "Gobierno de Tampico"
+  }
+ ],
+ "mira": [
+  {
+   "v": "Forma semicircular y ventanas que el municipio compara con el Coliseo de Roma",
+   "fuente": "https://tampico.gob.mx/edificio-de-la-luz",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "v": "Los portales de la planta baja: a finales de los 80 eran locales comerciales",
+   "fuente": "https://www.milenio.com/politica/comunidad/edificio-luz-tampico-103-anos-historia",
+   "sitio": "Milenio"
+  },
+  {
+   "v": "Tuvo cinco niveles al inicio; en los noventa se le agregó uno más",
+   "fuente": "https://www.milenio.com/politica/comunidad/edificio-luz-tampico-103-anos-historia",
+   "sitio": "Milenio"
+  }
+ ],
+ "historia": {
+  "v": "La compañía compró los tranvías de mulas y la planta de luz, y luego operó tranvías eléctricos. Más tarde el edificio tuvo oficinas del IMSS, comercios y una estación de radio. En los noventa pasó a la Secretaría de Hacienda.",
+  "fuente": "https://www.milenio.com/politica/comunidad/edificio-luz-tampico-103-anos-historia",
+  "sitio": "Milenio"
+ }
+}

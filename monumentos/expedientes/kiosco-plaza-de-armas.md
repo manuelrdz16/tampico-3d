@@ -35,3 +35,15 @@
 - foto 01.jpg: de cerca, gran angular (deforma), con persona como escala. https://commons.wikimedia.org/wiki/File:Kiosko_Monumental_Tampico,_Plaza_de_Armas.jpg
 - 02.jpg: vista elevada desde el palacio, conjunto de la plaza y catedral. https://www.milenio.com/politica/comunidad/plaza-de-armas-de-tampico-en-defensa-de-la-patria
 - 03.jpg: frente, LA MEJOR para proporciones; atrás el Palacio Municipal. https://escapadas.mexicodesconocido.com.mx/actividades/recorre-el-centro-historico/
+
+## Detalle de diciembre
+Solo en lod1, salvo un hoyo de 5 cm en el cielo del templete que se cerró en los dos niveles.
+- Plaza alrededor, radio 18.4 m: piso de piedra oscura con juntas a escuadra y algunas piezas claras (fotos 01 y 03), ocho andadores con el rumbo que traen en OSM y ocho jardineras de murete claro con repisa verde, pasto y arbustos (fotos 02 y 03).
+- Cuatro bancas verdes de hierro colado con respaldo calado, medallón y patas en voluta (foto 03).
+- Cuatro faroles negros de dos linternas sobre dado claro (foto 03).
+- Astabandera blanca con base circular escalonada y dos muretes curvos con flores, del lado del palacio (foto 02).
+- El piso de basalto y el cambio de jardines los menciona la tesis https://zaloamati.azc.uam.mx/server/api/core/bitstreams/aefa803d-80c1-4511-abed-7f5409a81687/content
+- Se corrigió peso: de 89 207 a menos de 60 000 triángulos.
+- Inferido: especie, lugar y tamaño de los arbustos; número de bancas y faroles y su lugar exacto; altura del asta (12 m, a ojo contra la cúpula en la foto 02); borde exterior de las jardineras, cortado a 18.4 m aunque en la realidad siguen.
+- No se modelaron las palmas reales (el atlas ya pone los árboles del mapa satelital), ni los puestos y sombrillas. La UAEM habla de columnas salomónicas en el interior: no se ven en las fotos y no se agregaron. La misma fuente dice seis gajos y seis columnas; en las fotos son ocho.
+- Piso y pendiente: el relieve del atlas sube y baja hasta unos 0.6 m alrededor. El modelo trae faldones de 0.6 m bajo y=0, apagados, porque construir.mjs exige la base en y=0. Se prenden con la variable de entorno FALDON=0.6 cuando ese límite se afloje.

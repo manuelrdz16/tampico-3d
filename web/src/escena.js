@@ -42,7 +42,7 @@ export class Escena {
     this.escena.fog.density = CIELO.uNiebla.value = 1 / (15000 + 1.9 * this.dist);
   }
   sombras() {
-    const n = this.calidad(), s = this.sol.shadow, d = this.dist, r = THREE.MathUtils.clamp(d * .72, 260, 1900), paso = r > 1200 ? 160 : r > 600 ? 80 : 40, R = Math.ceil(r / paso) * paso, cx = Math.round(this.cerca.x / paso) * paso, cz = Math.round(this.cerca.z / paso) * paso, clave = `${R}/${cx}/${cz}`;
+    const n = this.calidad(), s = this.sol.shadow, d = Math.max(this.dist, this.distMin ?? 0), r = THREE.MathUtils.clamp(d * .72, 260, 1900), paso = r > 1200 ? 160 : r > 600 ? 80 : 40, R = Math.ceil(r / paso) * paso, cx = Math.round(this.cerca.x / paso) * paso, cz = Math.round(this.cerca.z / paso) * paso, clave = `${R}/${cx}/${cz}`;
     if (d > 7000) { if (this.sol.castShadow) { this.sol.castShadow = false; this.receptor.visible = false; } return; }
     if (!this.sol.castShadow) { this.sol.castShadow = this.receptor.visible = true; this.sombraSucia = true; }
     if (clave !== this.sombraClave) { this.sombraClave = clave; this.sombraSucia = true; const y0 = this.relieve.altura(cx, cz), p = this.receptor.geometry.attributes.position, N = this.receptor.userData.N, L = R * 2.05; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { const k = i * (N + 1) + j; p.array[k * 3 + 1] = Math.max(0, this.relieve.altura(cx + p.array[k * 3] * L, cz + p.array[k * 3 + 2] * L)) + .15; } p.needsUpdate = true; this.receptor.matrix.makeScale(L, 1, L).setPosition(cx, 0, cz); this.receptor.matrixWorld.copy(this.receptor.matrix); this.centroSombra = [cx, y0, cz, R]; }
@@ -58,7 +58,8 @@ export class Escena {
     const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight; r.resetState(); if (w !== this.w || h !== this.h) { this.w = w; this.h = h; r.setViewport(0, 0, w, h); }
     this.camaraDesde(o); this.enfocar(); this.sombras(); CIELO.uT.value = t; for (const f of this.antes) f(t, this);
     gl.depthRange(0, 1); r.info.reset();
-    if (this.agua?.visible) { this.enReflejo = true; for (const f of this.fondo) f.visible = false; const v = this.receptor.visible; this.receptor.visible = false; this.antesReflejo?.(true); try { this.agua.reloj = this.tAgua ?? t; this.agua.reflejo(r, this.escena, this.camara, this.reflejables); } catch (e) { if (!this.avisoReflejo) { this.avisoReflejo = true; console.error('reflejo', e); } } for (const f of this.fondo) f.visible = true; this.receptor.visible = v; this.antesReflejo?.(false); this.enReflejo = false; r.setRenderTarget(null); gl.depthRange(0, 1); }
+    if (this.agua?.visible && !this.sinReflejo) { this.enReflejo = true; for (const f of this.fondo) f.visible = false; const v = this.receptor.visible; this.receptor.visible = false; this.antesReflejo?.(true); try { this.agua.reloj = this.tAgua ?? t; this.agua.reflejo(r, this.escena, this.camara, this.reflejables); } catch (e) { if (!this.avisoReflejo) { this.avisoReflejo = true; console.error('reflejo', e); } } for (const f of this.fondo) f.visible = true; this.receptor.visible = v; this.antesReflejo?.(false); this.enReflejo = false; r.setRenderTarget(null); gl.depthRange(0, 1); }
+    else if (this.agua?.visible) { this.agua.reloj = this.tAgua ?? t; this.agua.quieto?.(this.camara); r.setRenderTarget(null); }
     r.render(this.escena, this.camara); gl.depthRange(this.rango[0], this.rango[1]); this.estadisticas.triangulos = r.info.render.triangles; this.estadisticas.llamadas = r.info.render.calls; r.resetState();
   }
   /** Segunda capa, encima de los nombres del mapa, solo para los rótulos de monumentos */

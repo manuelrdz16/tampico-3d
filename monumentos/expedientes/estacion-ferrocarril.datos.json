@@ -1,0 +1,52 @@
+{
+ "id": "estacion-ferrocarril",
+ "datos": [
+  {
+   "t": "Arquitecto",
+   "v": "Carlos Greenham, proyecto de 1934",
+   "fuente": "https://sic.cultura.gob.mx/ficha.php?table=fnme&table_id=255",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "t": "Ruta",
+   "v": "Chicalote, San Luis, Tampico (línea L)",
+   "fuente": "https://sic.cultura.gob.mx/ficha.php?table=fnme&table_id=255",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "t": "Destinos",
+   "v": "Monterrey, San Luis Potosí y Magozal",
+   "fuente": "https://www.milenio.com/politica/comunidad/estacion-ferrocarril-lista-oferta-turistica-tampico",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Costo",
+   "v": "Más de medio millón de pesos de la época",
+   "fuente": "https://www.milenio.com/politica/comunidad/estacion-ferrocarril-lista-oferta-turistica-tampico",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Registro INAH",
+   "v": "280380010130",
+   "fuente": "https://sic.cultura.gob.mx/ficha.php?table=fnme&table_id=255",
+   "sitio": "SIC, Secretaría de Cultura"
+  }
+ ],
+ "mira": [
+  {
+   "v": "Los faroles de pared, las tejas y la herrería, de tipo californiano",
+   "fuente": "https://www.milenio.com/politica/comunidad/estacion-ferrocarril-lista-oferta-turistica-tampico",
+   "sitio": "Milenio"
+  },
+  {
+   "v": "El andén techado hacia el oriente; el conjunto tuvo 3 andenes y 6 vías",
+   "fuente": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_Tampico",
+   "sitio": "Wikipedia"
+  }
+ ],
+ "historia": {
+  "v": "La primera estación abrió el 17 de abril de 1890. Milenio atribuye su pérdida a un incendio y otras fuentes al huracán de 1933. Mientras se levantaba la nueva, los trenes llegaban y salían de una casita de madera.",
+  "fuente": "https://www.milenio.com/politica/comunidad/estacion-ferrocarril-lista-oferta-turistica-tampico",
+  "sitio": "Milenio"
+ }
+}

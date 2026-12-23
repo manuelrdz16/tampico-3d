@@ -36,3 +36,15 @@
 - 02.jpg: desde el noroeste, con la columna del águila. https://www.mexicoenfotos.com/estados/tamaulipas/tampico/edificio-la-luz-MX12182403355784
 - 03.jpg: desde el noreste, esquina con calle Aduana. https://www.mexicoenfotos.com/estados/tamaulipas/tampico/edificio-la-luz-MX12182403368955
 - 90-satelital.jpg: planta de la plaza (Google Maps, solo para verificar).
+
+## Detalle de diciembre
+Solo en lod1. lod0 no cambió.
+- Claves de los arcos: ménsula en cuña con roleo, rosetón y hoja (foto 02).
+- Portones verdes con tableros, clavos y puntas claras; escudo gris con volutas y cinta en cola de pez sobre cada uno; placas blancas sin texto a los lados (foto 01).
+- Pórtico: trabe intermedia, vidriera alta y puntas en las rejas (fotos 01 y 02).
+- Sillares de otro tono en los pisos altos (fotos 01 y 02).
+- Banqueta de 2.6 m en la curva y en la calle Aduana, con guarnición y postes bajos de concreto (foto 01), y cuatro faroles verdes de tres globos (fotos 01 y 03).
+- Inferido: dibujo fino de escudos y claves; separación de los postes y lugar de los faroles; ancho de la banqueta (se dejó corta para no tapar la calle Aduana, cuyo eje pasa a unos 6.5 m según OSM); la banqueta de la calle Aduana, que no se ve en las fotos. La fachada de esa calle sigue inferida, como ya decía este expediente.
+- No se modelaron las palmas de la banqueta, la columna del águila ni la antena de la azotea.
+- Arquitecto: el libro de Edward R. Burian, The Architecture and Cities of Northern Mexico (University of Texas Press, 2015, p. 47), lo atribuye a Abel Navarro, 1923-1924. Solo pude leerlo en una copia no oficial, así que no va en los datos públicos. El inventario de la UANL (http://eprints.uanl.mx/13554/1/libro_La_arquitectura_posrevolucionaria.pdf, p. 191) lo fecha 1918-1924 y no nombra autor.
+- Piso y pendiente: el relieve del atlas sube y baja hasta unos 0.6 m alrededor. El modelo trae faldones de 0.6 m bajo y=0, apagados, porque construir.mjs exige la base en y=0. Se prenden con la variable de entorno FALDON=0.6 cuando ese límite se afloje.

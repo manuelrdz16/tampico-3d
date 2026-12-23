@@ -1,0 +1,57 @@
+{
+ "id": "catedral",
+ "datos": [
+  {
+   "t": "Primer proyecto",
+   "v": "Lorenzo de la Hidalga, arquitecto español",
+   "fuente": "https://www.milenio.com/estados/catedral-tampico-construida-gracias-bonanza-petroleo",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Reconstrucción",
+   "v": "Desde 1922, a cargo del ingeniero Ezequiel Ordóñez",
+   "fuente": "https://tampico.gob.mx/catedral-de-la-inmaculada-concepcion-de-tampico",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Consagración",
+   "v": "12 de noviembre de 1931",
+   "fuente": "https://www.diocesistampico.org/catedraldelainmaculadaconcepcion",
+   "sitio": "Diócesis de Tampico"
+  },
+  {
+   "t": "Cantera rosa",
+   "v": "Recubrió la fachada hacia los años 60",
+   "fuente": "https://www.milenio.com/estados/catedral-tampico-construida-gracias-bonanza-petroleo",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Planta",
+   "v": "Cruz latina, con tres naves",
+   "fuente": "https://tampico.gob.mx/catedral-de-la-inmaculada-concepcion-de-tampico",
+   "sitio": "Gobierno de Tampico"
+  }
+ ],
+ "mira": [
+  {
+   "v": "El reloj de la torre oriente: se colocó en 1888, donado por un residente español",
+   "fuente": "https://tampico.gob.mx/catedral-de-la-inmaculada-concepcion-de-tampico",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "v": "Mosaico del frontón: Cristo Pantocrátor de 1968, hecho con vidrio y lámina de oro",
+   "fuente": "https://amp.milenio.com/comunidad/buscan-restaurar-mosaico-catedral-tampico-oro",
+   "sitio": "Milenio"
+  },
+  {
+   "v": "Un nicho con una escultura en la base de cada torre",
+   "fuente": "https://es.wikipedia.org/wiki/Catedral_de_Tampico",
+   "sitio": "Wikipedia"
+  }
+ ],
+ "historia": {
+  "v": "Empezó en 1825 como una construcción sencilla de madera. En los años 60 el arquitecto Gochicoa rediseñó las torres para que fueran gemelas y agregó el mosaico de Cristo en el frontón.",
+  "fuente": "https://www.diocesistampico.org/catedraldelainmaculadaconcepcion",
+  "sitio": "Diócesis de Tampico"
+ }
+}

@@ -38,3 +38,13 @@
 - 03.jpg: noche, esquina curva suroeste (gran angular). https://www.flickr.com/photos/49280347@N05/4880301828
 - 90-satelital.jpg: planta (Google Maps, solo para verificar).
 - Cuidado: varias páginas ilustran el METRO con fotos de Expo Tampico (vidrio azul bajo arco blanco). Ese no es.
+
+## Detalle de diciembre
+Solo en lod1, salvo el portón de escenografía, que se corrigió en los dos niveles.
+- Despiece de placas de piedra en el frente, la curva y el oriente; barandal de cinco barras; cartelas de los mástiles; bolardos junto al muro: foto 03.
+- Luminarias en los postes de la explanada: fotos 01 y 03. Jardineras a los lados de la escalinata y tinacos en la azotea: fotos 01 y 02.
+- Bocas del estacionamiento en el paramento sur: foto 01. Anexo bajo al norte del patio, con dos portones grises: fotos 01 y 02.
+- Portón de escenografía de 3.50 x 5.20 m, medida de la ficha SIC del teatro (https://sic.cultura.gob.mx/ficha.php?table=teatro&table_id=303). La ficha lo pone al lado izquierdo del escenario; que sea el del patio oriente es deducción.
+- Inferido: tamaño de cada placa (1.1 m), puertas del vestíbulo, pasamanos de la escalinata, medidas del anexo y de las bocas, forma de las luminarias.
+- Fuera por el radio: glorieta con fuente (a unos 100 m), pasarela a Expo Tampico y rampa oriente.
+- Ojo: las huellas de Overture `5a37c0bb` (celosía) y `895414d5` (rampa) siguen en la ciudad como edificios; la primera se encima con el modelo y conviene ocultarla.

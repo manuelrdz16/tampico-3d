@@ -7,7 +7,7 @@
     -97.850854,
     22.279994
   ],
-  "height_m": 34,
+  "height_m": 35.7,
   "height_source": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
   "author": "Tampico 3D",
   "license": "CC-BY-4.0",
@@ -28,6 +28,7 @@
     "4": "concreto",
     "5": "cesped",
     "6": "torre",
-    "7": "sombra"
+    "7": "sombra",
+    "8": "pavimento"
   }
 }

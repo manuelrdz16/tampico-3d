@@ -1,0 +1,51 @@
+{
+ "id": "kiosco-plaza-de-armas",
+ "datos": [
+  {
+   "t": "Diseño",
+   "v": "Ing. Oliverio Sedeño y Arq. Roberto de la Garza Gutiérrez",
+   "fuente": "https://foodandpleasure.com/lugares-bonitos-de-tampico",
+   "sitio": "Food and Pleasure"
+  },
+  {
+   "t": "Maestro de obras",
+   "v": "Moisés Pérez",
+   "fuente": "https://zaloamati.azc.uam.mx/server/api/core/bitstreams/aefa803d-80c1-4511-abed-7f5409a81687/content",
+   "sitio": "UAM Azcapotzalco"
+  },
+  {
+   "t": "Material",
+   "v": "Concreto armado y granito artificial rosa; otras fuentes dicen cantera",
+   "fuente": "https://4cnews.mx/2023/11/21/el-kiosko-de-tampico-una-joya-arquitectonica-con-gran-historia",
+   "sitio": "4C News"
+  },
+  {
+   "t": "Lo inauguró",
+   "v": "El alcalde Fernando San Pedro Salem",
+   "fuente": "https://www.elhorizonte.mx/tamaulipas/conoce-la-historia-del-emblematico-pulpo-rosa-en-tampico/4003309113",
+   "sitio": "El Horizonte"
+  }
+ ],
+ "mira": [
+  {
+   "v": "Cúpula de gajos con azulejos azules y amarillos, y una linternilla arriba",
+   "fuente": "http://riaa.uaem.mx/xmlui/bitstream/handle/20.500.12055/2962/BAMRRG04.pdf?isAllowed=y&sequence=1",
+   "sitio": "UAEM"
+  },
+  {
+   "v": "Cada brazo sale de un pilar, forma una voluta y llega a la base de la cúpula",
+   "fuente": "http://riaa.uaem.mx/xmlui/bitstream/handle/20.500.12055/2962/BAMRRG04.pdf?isAllowed=y&sequence=1",
+   "sitio": "UAEM"
+  },
+  {
+   "v": "Respiraderos del basamento hueco, donde hubo una planta eléctrica",
+   "fuente": "http://riaa.uaem.mx/xmlui/bitstream/handle/20.500.12055/2962/BAMRRG04.pdf?isAllowed=y&sequence=1",
+   "sitio": "UAEM"
+  }
+ ],
+ "historia": {
+  "v": "En 1955, cuando el huracán Hilda inundó la zona, sirvió de refugio y comedor para damnificados. Una versión dice que los arcos no imitan un pulpo, sino la clave de fa de las partituras.",
+  "fuente": "https://www.elhorizonte.mx/tamaulipas/conoce-la-historia-del-emblematico-pulpo-rosa-en-tampico/4003309113",
+  "sitio": "El Horizonte"
+ }
+}

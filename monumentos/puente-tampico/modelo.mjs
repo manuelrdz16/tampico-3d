@@ -16,6 +16,9 @@ export const paneles = {
   luminarias: { color: '#C3C6C8', rugosidad: .5, metal: .3 },
   senalamiento: { color: '#E9E8E2', rugosidad: .8 },
   luces: { color: '#C8261F', rugosidad: .4, emisivo: '#5a0c08' },
+  concreto_junta: { color: '#AFA493', rugosidad: .92 },
+  rojo: { color: '#B5281F', rugosidad: .7 },
+  madera: { color: '#8A7460', rugosidad: .95 },
 };
 
 const TH = .6279997, R = 1145.92, S1 = -418.5, LC = 306, C = Math.cos(TH), S = Math.sin(TH);
@@ -73,26 +76,58 @@ export function construir(m, nivel) {
     barrer(m, 'concreto_claro', f(7.6, 7.86, 0, .8), T);
     if (!fino) barrer(m, 'barandal', f(8.85, 9.12, -.05, 1.15), T);
     else { barrer(m, 'barandal', f(8.83, 9.12, -.05, .42), T); barrer(m, 'barandal', f(8.92, 9.03, .68, .77), T); barrer(m, 'barandal', f(8.9, 9.05, 1.03, 1.15), T);
-      for (let s = RN + 1; s < RS; s += 2.5) { const p = P(s, 8.975 * g, .4); m.caja('barandal', ...p, .13, .66, .13, -eje(s).a); }
+      for (let s = RN + 1; s < RS; s += 2.2) tubo(m, 'barandal', P(s, 8.975 * g, .4), .12, .12, .66, -eje(s).a);
+      barrer(m, 'concreto_claro', f(9.05, 9.22, -.36, -.05), E); // cornisa clara bajo el barandal
       barrer(m, 'concreto_claro', f(7.86, 8.83, 0, .2), T); }
     // Rayas: orillas continuas y separación de carriles
     for (let s = INI + 4; s < FIN - 6; s += 12) raya(m, s, s + 5, 4.3 * g, .15);
     if (fino) for (const u of [1.35, 7.3]) for (let i = 0; i + 1 < T.length; i++) raya(m, T[i], T[i + 1], u * g, .13);
   }
   barrer(m, 'concreto_claro', rect(-.78, .78, 0, .35), T);
-  if (fino) for (const s of [...APOYOS.slice(0, 12), ...APOYOS.slice(12)]) for (const g of [-1, 1]) { const a = P(s, 4.3 * g, .07); m.caja('tirantes', ...a, .3, .05, 6.4, -eje(s).a); } // juntas
+  if (fino) { // juntas de calzada: peine oscuro entre dos cantoneras de acero, sobre cada apoyo
+    for (const s of APOYOS) for (const g of [-1, 1]) { tira(m, 'tirantes', s - .17, s + .17, 1.1 * g, 7.55 * g, .12); for (const d of [-.3, .18]) tira(m, 'luminarias', s + d, s + d + .12, 1.1 * g, 7.55 * g, .12); }
+    // vibradores: filas de trazos blancos en los carriles que bajan hacia Tampico (fotos 02 y 03), cada vez más juntos
+    for (let k = 0, s = -194; k < 30; k++, s += 4.2 + k * .16) for (let q = 0; q < 4; q++) tira(m, 'senalamiento', s, s + .5, -1.7 - q * 1.45, -2.65 - q * 1.45, .115);
+    // junta donde el cajón pasa de concreto a acero: 293.5 m centrales (tesis UAEMéx)
+    for (const s of [-146.75, 146.75]) barrer(m, 'luminarias', [[-9.12, -.6], [-4.75, -.92], [-3.36, -3.07], [3.36, -3.07], [4.75, -.92], [9.12, -.6], [9.12, -.36], [-9.12, -.36]], [s - .25, s + .25]);
+  }
 
   // Pilas de los viaductos: huecas, 6.40 x 2.40 m
   APOYOS.forEach(s => { const e = eje(s), y = rasante(s) - 3, ry = -e.a, est = s === INI || s === FIN; if (est) return m.caja('concreto', e.x, 0, e.z, 1.6, y + 2.3, 18.1, ry);
     m.caja('concreto', e.x, 0, e.z, 2.4, y - .35, 6.4, ry);
-    if (fino) { for (const g of [-1, 1]) m.caja('concreto_claro', e.x - Math.sin(e.a) * 2.3 * g, y - .4, e.z + Math.cos(e.a) * 2.3 * g, 1.3, .42, 1.1, ry); } else m.caja('concreto', e.x, y - .36, e.z, 1.6, .4, 5.4, ry); });
+    if (fino) { for (const g of [-1, 1]) m.caja('concreto_claro', e.x - Math.sin(e.a) * 2.3 * g, y - .4, e.z + Math.cos(e.a) * 2.3 * g, 1.3, .42, 1.1, ry); for (let h = y - 4.6; h > 3; h -= 5) tubo(m, 'concreto_junta', [e.x, h, e.z], 2.5, 6.5, .13, ry); m.caja('concreto_junta', e.x, y - .75, e.z, 2.56, .42, 6.56, ry); } else m.caja('concreto', e.x, y - .36, e.z, 1.6, .4, 5.4, ry); });
 
   for (const s of [-180, 180]) pilon(m, s, fino);
 
-  if (fino) { // luminarias en ambos bordes, cada 26 m (separación estimada en foto)
-    for (let s = -910; s <= 640; s += 26) for (const g of [-1, 1]) { const b = P(s, 8.6 * g, .1), t = P(s, 8.6 * g, 9), c = P(s, 7.1 * g, 9.25), d = P(s, 6.4 * g, 9.25); if (Math.abs(Math.abs(s) - 180) < 3) continue;
-      m.barra('luminarias', b, t, .12, 6, .07); m.barra('luminarias', t, c, .05, 5); m.barra('luminarias', c, d, .14, 6, .1); m.caja('concreto_claro', b[0], b[1], b[2], .45, .35, .45, -eje(s).a); }
+  if (fino) { // luminarias en ambos bordes, por pares cada 29 m: dos separaciones de tirante en la foto 02
+    for (let s = -905; s <= 640; s += 29) for (const g of [-1, 1]) { if (Math.abs(Math.abs(s) - 180) < 4) continue; const a = -eje(s).a, b = P(s, 8.6 * g, .2), f = (u, v) => P(s, u * g, v);
+      m.caja('concreto_claro', ...b, .5, .3, .5, a); m.barra('luminarias', f(8.6, .5), f(8.6, 9.3), .13, 6, .08); m.caja('luminarias', ...f(8.15, 9.12), .1, .1, .9, a); m.caja('luminarias', ...f(7.4, 9.05), .34, .16, .8, a); m.caja('senalamiento', ...f(7.4, 8.98), .24, .07, .6, a);
+      if (s < -420 && s > -880 && g > 0) for (let k = 0; k < 4; k++) m.en({ x: f(8.6, 0)[0], y: f(8.6, .72 + k * .34)[1], z: f(8.6, 0)[2], ry: a }, () => { m.caja('senalamiento', 0, 0, 0, .3, .17, .3); m.caja('tirantes', 0, .17, 0, .3, .17, .3); }); } // franjas al pie en la curva (foto 04)
+    // señales redondas en los postes de la curva, de cara a quien sale de Tampico (foto 04): 80 km/h y no parar
+    for (const [s, tipo] of [[-731, 80], [-644, 0], [-557, 80]]) { const e = eje(s), c = P(s, 8.52, 3); m.en({ x: c[0], y: c[1], z: c[2], ry: -Math.PI / 2 - e.a }, () => m.en({ z: .2 }, () => senal(m, tipo))); }
+    { const c = P(110, 8.62, .5); m.caja('senalamiento', ...c, .75, 1.15, .5, -eje(110).a); } // gabinete blanco junto al pilón sur (foto 03)
+    muelle(m, 42.5, 172, 198); muelle(m, 17.5, 172, 186);
   }
+}
+/** Prisma recto sin tapas: balaustres, aros. */
+function tubo(m, panel, [x, y, z], ancho, fondo, alto, ry) { const a = ancho / 2, f = fondo / 2, q = [[-a, f], [a, f], [a, -f], [-a, -f]], V = []; for (let i = 0; i < 4; i++) { const p = q[i], n = q[(i + 1) % 4]; V.push(p[0], 0, p[1], n[0], 0, n[1], n[0], alto, n[1], p[0], 0, p[1], n[0], alto, n[1], p[0], alto, p[1]); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.rotateY(ry); g.translate(x, y, z); m.add(g, panel); }
+/** Rectángulo plano sobre la calzada. */
+function tira(m, panel, s0, s1, u0, u1, v) { const [a, b] = u0 < u1 ? [u0, u1] : [u1, u0], A = P(s0, a, v), B = P(s0, b, v), D = P(s1, a, v), F = P(s1, b, v), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...A, ...B, ...F, ...A, ...F, ...D], 3)); m.add(g, panel); }
+/** Trazos de letra sobre una retícula de 4 x 6. */
+const LETRAS = { M: [[0, 0, 0, 6], [0, 6, 2, 2.6], [2, 2.6, 4, 6], [4, 6, 4, 0]], X: [[0, 0, 4, 6], [0, 6, 4, 0]], I: [[2, 0, 2, 6]], N: [[0, 0, 0, 6], [0, 6, 4, 0], [4, 0, 4, 6]], O: [[0, 0, 0, 6], [0, 6, 4, 6], [4, 6, 4, 0], [4, 0, 0, 0]], P: [[0, 0, 0, 6], [0, 6, 4, 6], [4, 6, 4, 3], [4, 3, 0, 3]], A: [[0, 0, 2, 6], [2, 6, 4, 0], [.8, 2.2, 3.2, 2.2]], R: [[0, 0, 0, 6], [0, 6, 4, 6], [4, 6, 4, 3], [4, 3, 0, 3], [1.6, 3, 4, 0]], 8: [[0, 0, 0, 6], [0, 6, 4, 6], [4, 6, 4, 0], [4, 0, 0, 0], [0, 3, 4, 3]], 0: [[0, 0, 0, 6], [0, 6, 4, 6], [4, 6, 4, 0], [4, 0, 0, 0]] };
+function letrero(m, panel, texto, x, y, h, z, w = .16) { const k = h / 6, paso = 5.6 * k, x0 = x - (texto.length * paso - 1.6 * k) / 2; [...texto].forEach((c, i) => (LETRAS[c] ?? []).forEach(([a, b, d, e]) => { const L = Math.hypot(d - a, e - b) * k, g = new THREE.PlaneGeometry(L + h * w, h * w); g.rotateZ(Math.atan2(e - b, d - a)); g.translate(x0 + i * paso + (a + d) / 2 * k, y + (b + e) / 2 * k, z); m.add(g, panel); })); }
+/** Tablero blanco de 1 m con aro rojo. El frente mira a +Z. */
+function senal(m, tipo) {
+  m.caja('senalamiento', 0, 0, 0, 1.1, 1.1, .06); m.caja('senalamiento', 0, -.42, 0, 1.1, .34, .06); m.caja('luminarias', 0, .2, -.09, .5, .08, .12); m.caja('luminarias', 0, .8, -.09, .5, .08, .12);
+  const g = new THREE.RingGeometry(.36, .46, 24); g.translate(0, .55, .09); m.add(g, 'rojo');
+  if (tipo) letrero(m, 'tirantes', String(tipo), 0, .37, .36, .09, .17), letrero(m, 'tirantes', 'MAXIMA', 0, -.32, .14, .09, .18);
+  else { letrero(m, 'tirantes', 'NO PARAR', 0, -.32, .14, .09, .18); for (const r of [-1, 1]) { const b = new THREE.PlaneGeometry(.8, .09); b.rotateZ(r * Math.PI / 4); b.translate(0, .55, .09); m.add(b, 'rojo'); } }
+}
+/** Muelle viejo de dos pasarelas con travesaños, en la orilla de Veracruz (fotos 02 y 03; el de 42 m también en la satelital). */
+function muelle(m, u, s0, s1) {
+  const e = eje(180), L = s1 - s0, c = P((s0 + s1) / 2, u, 0);
+  m.en({ x: c[0], z: c[2], ry: -e.a }, () => { for (const z of [-2.3, 2.3]) { m.caja('madera', 0, 1.45, z, L, .3, 1.9); for (let x = -L / 2 + .6; x < L / 2; x += 4.2) for (const d of [-.7, .7]) m.cil('madera', x, 0, z + d, .17, .17, 1.45, 6); }
+    m.caja('madera', -L / 2 + .7, 1.2, 0, 1.4, .5, 6.6); for (let x = -L / 2 + 2.6; x < L / 2; x += 1.5) m.caja('madera', x, 1.4, 0, .35, .22, 2.9); });
 }
 function raya(m, a, b, u, w) { const v = .11, A = P(a, u - w / 2, v), B = P(a, u + w / 2, v), D = P(b, u - w / 2, v), F = P(b, u + w / 2, v), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...A, ...B, ...F, ...A, ...F, ...D], 3)); m.add(g, 'senalamiento'); }
 
@@ -103,12 +138,15 @@ function pilon(m, s, fino) {
     const placa = (panel, c, d, y) => m.en({ y, z: d / 2 }, () => m.placa(panel, c, d));
     // Zócalo elíptico
     const n = fino ? 48 : 24, el = (a, b) => [...Array(n)].map((_, i) => [a * Math.cos(i / n * 2 * Math.PI), b * Math.sin(i / n * 2 * Math.PI)]);
-    m.prisma('concreto', el(10.2, 7), 0, fino ? YP - .6 : YP); if (fino) m.prisma('concreto_claro', el(10.45, 7.25), YP - .6, .6);
+    m.prisma('concreto', el(10.2, 7), 0, fino ? YP - .6 : YP); if (fino) m.prisma('concreto_claro', el(10.45, 7.25), YP - .6, .6), m.prisma('concreto_junta', el(9.9, 6.7), YP, .06), m.prisma('concreto_claro', el(10.4, 7.2), YP, .95, [el(9.95, 6.75)]); // brocal que rodea la plataforma (foto 02)
+    if (fino) m.caja('concreto_claro', 0, YP, 0, 12.36, 4.9, D1 + .12); // franja clara al pie de las piernas (fotos 01 y 02)
     // Piernas bajas: arrancan casi verticales y se abren hasta el codo, a los lados del tablero
     const fuera = suave([[6.1, 0], [6.1, 6], [6.15, 12], [7, 20], [8.35, 26], [9.7, 32], [10.85, 38], [EX, K]], fino ? 22 : 9), dentro = suave([[.12, 0], [.9, 6], [2.1, 12], [3.7, 20], [5.2, 26], [6.7, 32], [8, 38], [IN, K]], fino ? 22 : 9);
     for (const g of [-1, 1]) { const c = [...fuera, ...dentro.slice().reverse()].map(p => [p[0] * g, p[1]]); placa('concreto', g > 0 ? c : c.reverse(), D1, YP); }
     // Fuste central hueco que carga el cajón
     m.caja('concreto', 0, YP, 0, 8.5, rasante(s) - 3 - .5 - YP, 2.7); m.caja('concreto', 0, rasante(s) - 3.52, 0, 5.6, .55, 2.2);
+    if (fino) { const yd = rasante(s); for (const g of [-1, 1]) m.caja('concreto', 6.95 * g, yd - 1.95, 0, 5.3, 1.05, 1.7); // ménsulas que atan el tablero a las piernas (fotos 01, 03 y 04)
+      for (let y = 10; y < yd - 5 - YP; y += 5) { tubo(m, 'concreto_junta', [0, YP + y, 0], 8.6, 2.8, .14, 0); } }
     // Piernas altas (V invertida) y mástil, una sola pieza
     const f = (y, a, b, ya, yb) => a + (b - a) * (y - ya) / (yb - ya), yR = K + 3.2, xe = y => f(y, EX, MA + .12, K, 83), xi = y => f(y, IN, .35, K, 74.2);
     for (const g of [-1, 1]) { const c = [[xi(K) * g, K], [xe(K) * g, K], [xe(yR) * g, yR], [xi(yR) * g, yR]]; placa('concreto_claro', g > 0 ? c : c.reverse(), D2 + .02, YP); }
@@ -116,6 +154,9 @@ function pilon(m, s, fino) {
     for (const [x, z] of [[-.8, -1.5], [.8, 1.5]]) m.cil('luces', x, YP + TOP, z, .22, .18, LUZ, fino ? 10 : 6);
     if (fino) { for (const x of [-1, 1]) m.caja('luminarias', x * 1.08, YP + TOP, 0, .05, .3, 3.7); for (const z of [-1, 1]) m.caja('luminarias', 0, YP + TOP, z * 1.85, 2.2, .3, .05);
       for (const g of [-1, 1]) { m.en({ x: g * xi(50.5), y: YP + 50.5, rz: g * .29 }, () => m.caja('tirantes', 0, 0, 0, .14, 1.9, .8)); m.caja('tirantes', g * (xe(66) + .02), YP + 66, 0, .14, .9, .7); }
+      for (let y = 5; y < HP - 4; y += 5) { if (y > 40 && y < 49) continue; const alto = y > 48, u = v => { const L = alto ? null : fuera, D = dentro; if (alto) return y > 82 ? [0, MA + .02] : [y > 73 ? 0 : xi(y), xe(y)]; const w = R => { for (let i = 0; i + 1 < R.length; i++) if (R[i + 1][1] >= y) return R[i][0] + (R[i + 1][0] - R[i][0]) * (y - R[i][1]) / (R[i + 1][1] - R[i][1]); return R.at(-1)[0]; }; return [w(D), w(L)]; }, [a, b] = u(), F = (alto ? D2 : D1) + .1; // líneas de colado
+        if (y > 82) tubo(m, 'concreto_junta', [0, YP + y, 0], 2 * b + .06, F, .12, 0); else for (const g of [-1, 1]) tubo(m, 'concreto_junta', [g * (a + b) / 2, YP + y, 0], b - a + .1, F, .12, 0); }
+      for (const g of [-1, 1]) { m.barra('luminarias', [g * EX, YP + K - 1, .6], [g * (EX + 1.3), YP + K + .3, .6], .06, 5); m.barra('luminarias', [g * EX, YP + K + .3, .6], [g * (EX + 1.35), YP + K + .3, .6], .06, 5); m.caja('luminarias', g * (EX + 1.35), YP + K + .3, .6, .4, .3, .4); } // soporte metálico en el codo (foto 03)
       m.caja('tirantes', 0, YP + 77, D2 / 2, .5, .9, .1); m.caja('tirantes', 0, YP + 77, -D2 / 2, .5, .9, .1);
       }
   });
@@ -126,6 +167,8 @@ function pilon(m, s, fino) {
     m.barra('tirantes', A, B, r, fino ? 8 : 4);
     const en = t => A.map((v, k) => v + (B[k] - v) * t), L = Math.hypot(...A.map((v, k) => B[k] - v));
     m.barra('barandal', en(1 - 5 / L), B, fino ? .2 : .26, fino ? 10 : 5);
-    if (fino) { m.barra('tirantes', A, en(3.4 / L), .17, 8); m.barra('concreto', en(-.35 / L), en(.45 / L), .42, 8, .3); m.barra('luminarias', en(1 - 5.15 / L), en(1 - 4.95 / L), .23, 10); m.caja('concreto_claro', B[0], B[1] - .1, B[2], 1.5, .45, .9, -eje(sd).a); }
+    if (fino) { m.barra('tirantes', A, en(3.4 / L), .17, 8); m.barra('concreto_claro', en(-.35 / L), en(.45 / L), .42, 8, .3); m.barra('luminarias', en(1 - 5.15 / L), en(1 - 4.95 / L), .23, 10); m.barra('tirantes', en(1 - 5.6 / L), en(1 - 5.15 / L), .2, 8, .15); // vaina ámbar, brida y collarín
+      const q0 = P(sd + sz * 1.05, 0, .3), ry = -eje(sd).a; m.caja('concreto_claro', ...q0, 2.7, .62, 1.3, ry); m.caja('luminarias', ...P(sd + sz * 1.05, 0, .9), 2.2, .06, .9, ry); // dado del anclaje en el camellón (foto 02)
+      if (!rio) m.caja('concreto_junta', ...P(sd + sz * .9, 0, -3.6), 2.3, .7, 1.9, ry); } // el tirante cruza el cajón y ancla abajo (foto 01)
   }
 }

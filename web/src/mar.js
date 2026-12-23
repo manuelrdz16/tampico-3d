@@ -27,6 +27,8 @@ export class Mar {
     const f = this.faroles; f.visible = noche > .3; f.material.opacity = Math.min(1, noche * 1.3); if (!f.visible || !this.agua || this.alumbrando) return; const cl = (this.deseadas ?? []).filter(t => t.z === 14 && t.ve && this.t.get(t.clave)?.puesta).map(t => t.clave), k = cl.join(); if (k === this.claveFaroles) return; this.claveFaroles = k; this.alumbrando = true;
     try { const r = await pedir({ tipo: 'faroles', claves: cl }), l = [...PUENTE]; for (let i = 0; i < r.p.length; i += 2) l.push({ x: r.p[i], y: 7, z: r.p[i + 1], color: '#ffb45e', intensidad: 60 }); l.sort((a, b) => Math.hypot(a.x - foco.x, a.z - foco.z) - Math.hypot(b.x - foco.x, b.z - foco.z)); this.agua.fijarLuces(l.slice(0, 160)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(l.flatMap(q => [q.x, q.y, q.z]), 3)); f.geometry.dispose(); f.geometry = g; this.alCambiar(); } catch (e) { console.warn('faroles', e); } this.alumbrando = false;
   }
+  /** Lancha en marcha: su estela. null la quita. */
+  barco(b) { const a = this.agua; if (!a) return; const m = a.mat; a.fijarBarcos(b ? [b] : []); if (a.mat !== m) this.asomar(); }
   fijar(o) { this.estado = { ...this.estado, ...o }; this.agua?.fijar(o); }
   oculta(si) { this.apagada = si; if (this.agua) { this.visible = !si; this.grupo.visible = !si; } }
   actualizar(foco, dist, visible) {
@@ -43,6 +45,7 @@ export class Mar {
   }
   /** ¿Se ve agua en pantalla? */
   enPantalla() { if (!this.visible || !this.deseadas) return false; return this.deseadas.some(t => t.ve && this.t.get(t.clave)?.puesta); }
+  quieto(camara) { this.agua.actualizar(this.reloj, camara); }
   reflejo(r, escena, camara, objetos) { this.agua.actualizar(this.reloj, camara); this.agua.prepararReflejo(r, escena, camara, objetos); }
   actualizarCuadro() { }
   siguiente() { return this.agua && this.visible ? this.agua.siguienteCuadro() : Infinity; }

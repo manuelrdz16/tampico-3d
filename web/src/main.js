@@ -34,7 +34,7 @@ const fuentes = Promise.race([Promise.all(['600 16px "Atlas Texto"', '700 16px "
 
 async function arrancar() {
   await fuentes; const M = .06;
-  const mapa = window.mapa = new Mapa({ container: 'mapa', style: crearEstilo(estado), center: [vlon, vlat], zoom: vz, pitch: vp, bearing: vb, minZoom: 9.6, maxZoom: 19.2, maxPitch: 80, maxBounds: [[LIMITES[0] - M, LIMITES[1] - M], [LIMITES[2] + M * 1.6, LIMITES[3] + M]], canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' }, attributionControl: false, pixelRatio: Math.min(devicePixelRatio || 1, niveles().dpr), fadeDuration: 200, cancelPendingTileRequestsWhileZooming: false, renderWorldCopies: false, dragRotate: true, localIdeographFontFamily: false });
+  const mapa = window.mapa = new Mapa({ container: 'mapa', style: crearEstilo(estado), center: [vlon, vlat], zoom: vz, pitch: vp, bearing: vb, minZoom: 9.6, maxZoom: 21.4, maxPitch: 80, maxBounds: [[LIMITES[0] - M, LIMITES[1] - M], [LIMITES[2] + M * 1.6, LIMITES[3] + M]], canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' }, attributionControl: false, pixelRatio: Math.min(devicePixelRatio || 1, niveles().dpr), fadeDuration: 200, cancelPendingTileRequestsWhileZooming: false, renderWorldCopies: false, dragRotate: true, localIdeographFontFamily: false });
   mapa.on('error', e => console.warn('mapa', e.error?.message ?? e)); mapa.touchZoomRotate.enableRotation(); mapa.keyboard.enable();
   mapa.addImage('alfiler', alfiler());
   const relieve = new Relieve(), edificios = new Edificios(niveles), monumentos = new Monumentos({ relieve }), arboles = new Arboles({ calidad: niveles, relieve, edificios }), mar = new Mar({ calidad: () => estado.calidad, niveles });
@@ -45,9 +45,9 @@ async function arrancar() {
   const ensuciar = () => { sucio = true; repintar(); }; edificios.alCambiar = e => { escena.sombraSucia ||= e.z === 14; if (e.z === 14) arboles.ultima = null; ensuciar(); }; monumentos.alCambiar = () => { escena.sombraSucia = true; ensuciar(); }; mar.alCambiar = ensuciar; arboles.alCambiar = ensuciar; relieve.oyentes.push(() => { arboles.t.clear(); arboles.ultima = null; escena.sombraClave = ''; ensuciar(); });
 
   // Antes de cada cuadro: qué teselas, árboles y rótulos tocan. Solo se recalcula si la cámara se movió.
-  const ult = { x: 0, z: 0, d: 0, b: 0, p: 0 }, reloj = { value: 0 }; let densidad = 0;
+  let manejo = null; const ult = { x: 0, z: 0, d: 0, b: 0, p: 0 }, reloj = { value: 0 }; let densidad = 0;
   escena.antes.push(t => {
-    const c = escena.cerca, d = escena.dist, b = mapa.getBearing(), p = mapa.getPitch(), F = Math.hypot(c.x - ult.x, c.z - ult.z) > d * .03 || Math.abs(d / ult.d - 1) > .04 || Math.abs(b - ult.b) > 3 || Math.abs(p - ult.p) > 2;
+    const c = escena.cerca, d = Math.max(escena.dist, escena.distMin ?? 0), b = mapa.getBearing(), p = mapa.getPitch(), F = Math.hypot(c.x - ult.x, c.z - ult.z) > d * .03 || Math.abs(d / ult.d - 1) > .04 || Math.abs(b - ult.b) > (manejo?.activo ? 7 : 3) || Math.abs(p - ult.p) > 2;
     if (F || sucio) { sucio = false; Object.assign(ult, { x: c.x, z: c.z, d, b, p }); edificios.actualizar(c, d, escena.visible); mar.actualizar(c, d, escena.visible); mar.alumbrar(escena.luz.noche, c); } if (arboles.actualizar(c, escena.camara, d)) escena.sombraSucia = true;
     if (!quieto.matches) { mar.reloj = arboles.reloj.value = t; } else mar.reloj ??= 10; escena.tAgua = quieto.matches ? 10 : t;
     if (Math.abs(densidad - escena.escena.fog.density) > densidad * .02) { densidad = escena.escena.fog.density; mar.fijar({ niebla: { color: escena.luz.hor, densidad } }); }
@@ -69,7 +69,7 @@ async function arrancar() {
   function marcar(e) {
     const c = e.contorno, n = c.length / 2, P = [], I = [], y0 = e.base - .5, y1 = e.base + e.altura + .15; for (let i = 0; i < n; i++) P.push(c[i * 2], y0, c[i * 2 + 1], c[i * 2], y1, c[i * 2 + 1]); for (let i = 0; i < n; i++) { const a = i * 2, b = (i + 1) % n * 2; I.push(a, b, b + 1, a, b + 1, a + 1); } for (const t of e.tapa) I.push(t * 2 + 1); marcado.geometry.dispose(); const g = marcado.geometry = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); marcado.visible = true; repintar();
   }
-  mapa.on('click', async ev => { const { o, d } = escena.rayo(ev.point.x, ev.point.y), m = monumentos.tocar(ev.point.x, ev.point.y, o, d), e = m?.t === 0 ? null : await edificios.tocar(o.toArray(), d.toArray()); soltar(); if (m && !(e && e.t < m.t)) { ui.irMonumento(m.e.id); } else if (e) { marcar(e); ui.mostrarEdificio(e); } else ui.cerrarFicha(); });
+  mapa.on('click', async ev => { if (manejo?.activo) return; const { o, d } = escena.rayo(ev.point.x, ev.point.y), m = monumentos.tocar(ev.point.x, ev.point.y, o, d), e = m?.t === 0 ? null : await edificios.tocar(o.toArray(), d.toArray()); soltar(); if (m && !(e && e.t < m.t)) { ui.irMonumento(m.e.id); } else if (e) { marcar(e); ui.mostrarEdificio(e); } else ui.cerrarFicha(); });
 
   const giro = new Giro({ mapa, fps: () => niveles().fps }), SIN = { top: 0, bottom: 0, left: 0, right: 0 };
   const volar = ([lon, lat, zoom, pitch, bearing], ms, padding = SIN) => { giro.detener(); const o = { center: [lon, lat], zoom, pitch, bearing, padding }; quieto.matches ? mapa.jumpTo(o) : mapa.flyTo({ ...o, duration: ms, maxDuration: 9000, curve: 1.3, essential: true }); };
@@ -82,13 +82,15 @@ async function arrancar() {
     viento(v) { estado.viento = v; mar.fijar({ viento: v }); repintar(); },
     satelite(si) { estado.satelite = si; if (mapa.getLayer('satelite')) mapa.setLayoutProperty('satelite', 'visibility', si ? 'visible' : 'none'); calles(); repintar(); },
     calidad(c) { estado.calidad = c; guardar(c); mapa.setPixelRatio(Math.min(devicePixelRatio || 1, niveles().dpr)); mar.fijarCalidad(c); mar.fijar(estadoAgua()); arboles.armar(); escena.sombraSucia = true; sucio = true; repintar(); },
+    /** tipo: auto | lancha. desde: [lon, lat, rumbo] o null para empezar donde está la vista. Contesta un texto si no se pudo. */
+    async manejar(tipo, desde = null) { giro.detener(); mapa.stop(); soltar(); if (!manejo) { const { Manejo } = await import('./conducir/index.js'); manejo ??= new Manejo({ mapa, escena, relieve, mar, monumentos, api, alSalir: () => { sucio = true; ui.alSalirDeManejar(); repintar(); } }); window.atlas.manejo = manejo; } return manejo.entrar(tipo, desde); },
     pinchar(l) { mapa.getSource('lugares').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { n: l.n }, geometry: { type: 'Point', coordinates: [l.lon, l.lat] } }] }); },
     elegir(id) { monumentos.elegido = id; repintar(); },
     enlace() { const u = new URL(location.href.split(/[?#]/)[0]), c = mapa.getCenter(), p = u.searchParams; p.set('vista', [c.lng.toFixed(5), c.lat.toFixed(5), mapa.getZoom().toFixed(2), mapa.getPitch().toFixed(0), mapa.getBearing().toFixed(0)].join(',')); p.set('hora', estado.hora.toFixed(1)); if (estado.capa !== 'ciudad') p.set('capa', estado.capa); if (estado.viento !== 'brisa') p.set('viento', estado.viento); if (estado.satelite) p.set('satelite', '1'); return u.href.replaceAll('%2C', ','); },
   };
   const ui = crearInterfaz(api); await ui.capa(estado.capa); if (estado.satelite) api.satelite(true);
   window.atlas = { escena, edificios, monumentos, arboles, mar, relieve, estado, api, ui, THREE, aLocal, aLonLat };
-  const t0 = performance.now(), mira = setInterval(() => { const ok = edificios.lista && monumentos.listos && mar.listo && mapa.areTilesLoaded() && escena.cuadros > 3; if (ok || performance.now() - t0 > 30000) { if (ok && !mar.fallo && mapa.getLayer('agua')) mapa.setPaintProperty('agua', 'fill-color', ['match', ['get', 'tipo'], 'mar', '#e0cb9f', 'laguna', '#6f9896', 'canal', '#62807f', '#66878a']); /* bajo el mar 3D va arena: la orilla no deja ver una franja azul */ ui.cargado(); if (ok) { window.listo = true; clearInterval(mira); repintar(); } } else repintar(); }, 250);
+  const t0 = performance.now(), mira = setInterval(() => { const ok = edificios.lista && monumentos.listos && mar.listo && mapa.areTilesLoaded() && escena.cuadros > 3; if (ok || performance.now() - t0 > 30000) { if (ok && !mar.fallo && mapa.getLayer('agua')) mapa.setPaintProperty('agua', 'fill-color', ['match', ['get', 'tipo'], 'mar', '#e0cb9f', 'laguna', '#6f9896', 'canal', '#62807f', '#66878a']); /* bajo el mar 3D va arena: la orilla no deja ver una franja azul */ ui.cargado(); if (ok) { window.listo = true; clearInterval(mira); repintar(); if (['auto', 'lancha'].includes(q.get('modo'))) ui.manejar(q.get('modo'), null); } } else repintar(); }, 250);
 }
 function alfiler() { const c = document.createElement('canvas'); c.width = 56; c.height = 72; const g = c.getContext('2d'); g.fillStyle = '#e4572e'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(28, 68); g.bezierCurveTo(6, 42, 4, 34, 4, 27); g.arc(28, 27, 24, Math.PI, 0); g.bezierCurveTo(52, 34, 50, 42, 28, 68); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(28, 27, 9, 0, 7); g.fill(); return g.getImageData(0, 0, 56, 72); }
 arrancar().catch(e => { console.error('arranque', e); const a = document.querySelector('.carga'); if (a) a.innerHTML = '<span>No se pudo abrir el mapa. Revisa que tu navegador tenga WebGL 2.</span>'; });

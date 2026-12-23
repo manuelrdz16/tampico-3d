@@ -1,0 +1,52 @@
+{
+  "id": "estadio-tamaulipas",
+  "datos": [
+    {
+      "t": "Lugares",
+      "v": "19,668; al abrir eran 30,000, sin butacas",
+      "fuente": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
+      "sitio": "Wikipedia"
+    },
+    {
+      "t": "Constructora",
+      "v": "ARVA",
+      "fuente": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
+      "sitio": "Wikipedia"
+    },
+    {
+      "t": "Obra",
+      "v": "15 meses, de enero de 1965 a abril de 1966",
+      "fuente": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
+      "sitio": "Wikipedia"
+    },
+    {
+      "t": "Cancha",
+      "v": "105 por 68 metros",
+      "fuente": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
+      "sitio": "Wikipedia"
+    },
+    {
+      "t": "Dueño",
+      "v": "Sección 1 del sindicato petrolero",
+      "fuente": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
+      "sitio": "Wikipedia"
+    }
+  ],
+  "mira": [
+    {
+      "v": "Los palcos del lado poniente: nacieron con dos pisos y los demás se añadieron después",
+      "fuente": "https://www.milenio.com/deportes/futbol/tampico-madero-arranca-venta-palcos-estadio-tamaulipas",
+      "sitio": "Milenio"
+    },
+    {
+      "v": "El techito blanco junto al extremo norte de los palcos: ahí se anunció una terraza en 2022",
+      "fuente": "https://www.milenio.com/deportes/futbol/estadio-tamaulipas-tendra-terrazas-nueva-opcion-para-ver-el-futbol",
+      "sitio": "Milenio"
+    }
+  ],
+  "historia": {
+    "v": "Lo estrenó el 30 de abril de 1966 un combinado de los equipos locales, entre ellos el Tampico y el Ciudad Madero, que jugó contra el Mónaco de Francia.",
+    "fuente": "https://www.milenio.com/deportes/futbol/arquitectos-presentan-render-moderno-estadio-jaiba-brava",
+    "sitio": "Milenio"
+  }
+}

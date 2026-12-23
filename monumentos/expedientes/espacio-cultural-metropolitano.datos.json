@@ -1,0 +1,57 @@
+{
+ "id": "espacio-cultural-metropolitano",
+ "datos": [
+  {
+   "t": "Teatro principal",
+   "v": "1,154 lugares numerados",
+   "fuente": "http://sic.cultura.gob.mx/ficha.php?table=teatro&table_id=303",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "t": "Boca de escena",
+   "v": "14 m de ancho por 9 m de alto",
+   "fuente": "http://sic.cultura.gob.mx/ficha.php?table=teatro&table_id=303",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "t": "Construcción",
+   "v": "De 2001 a 2003",
+   "fuente": "http://sic.cultura.gob.mx/ficha.php?table=teatro&table_id=303",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "t": "Superficie",
+   "v": "28,000 m²",
+   "fuente": "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1365",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "t": "Adentro",
+   "v": "Dos teatros, galería, museo de la Huasteca, biblioteca y talleres",
+   "fuente": "https://tampico.gob.mx/espacio-cultural-metropolitano",
+   "sitio": "Gobierno de Tampico"
+  }
+ ],
+ "mira": [
+  {
+   "v": "La torre de techo curvo: guarda el telar, con parrilla a 20 m sobre el escenario",
+   "fuente": "http://sic.cultura.gob.mx/ficha.php?table=teatro&table_id=303",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "v": "El portón alto del patio oriente: por ahí entra la escenografía, 3.50 por 5.20 m",
+   "fuente": "http://sic.cultura.gob.mx/ficha.php?table=teatro&table_id=303",
+   "sitio": "SIC, Secretaría de Cultura"
+  },
+  {
+   "v": "La esquina curva, del lado de la Laguna del Carpintero",
+   "fuente": "https://www.milenio.com/cultura/metro-tampico-celebra-21-anos-historia-cultural",
+   "sitio": "Milenio"
+  }
+ ],
+ "historia": {
+  "v": "El terreno, en la orilla oriente de la laguna, era un tiradero de escombro y basura lleno de maleza. El proyecto arrancó en 2001. El arquitecto ya había diseñado Cintermex y Expo Tampico, el edificio vecino.",
+  "fuente": "https://www.milenio.com/cultura/diecinueve-anos-metro-tampico-recinto-mundo",
+  "sitio": "Milenio"
+ }
+}

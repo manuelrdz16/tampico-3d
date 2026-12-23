@@ -1,0 +1,57 @@
+{
+ "id": "rueda-tampico",
+ "datos": [
+  {
+   "t": "Diámetro",
+   "v": "46 metros",
+   "fuente": "https://www.milenio.com/estilo/rueda-fortuna-tampico-mide-ubicacion-horarios-costos",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Cimentación",
+   "v": "Más de 1,500 toneladas de acero y concreto sobre 24 pilotes",
+   "fuente": "https://www.milenio.com/estilo/rueda-fortuna-tampico-mide-ubicacion-horarios-costos",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Profundidad",
+   "v": "Pilotes a 30 metros",
+   "fuente": "https://www.milenio.com/estilo/inauguran-rueda-fortuna-tampico-27-junio-2023",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Recorrido",
+   "v": "Dos vueltas, unos 20 minutos; caben 4 personas por góndola",
+   "fuente": "https://www.milenio.com/estilo/rueda-fortuna-tampico-mide-ubicacion-horarios-costos",
+   "sitio": "Milenio"
+  },
+  {
+   "t": "Límite de viento",
+   "v": "Se detiene con vientos de 50 km/h",
+   "fuente": "https://www.milenio.com/estilo/inauguran-rueda-fortuna-tampico-27-junio-2023",
+   "sitio": "Milenio"
+  }
+ ],
+ "mira": [
+  {
+   "v": "Los vinilos de las cabinas: en las reales hay mapaches, jaibas y tortas de la barda",
+   "fuente": "https://www.milenio.com/estilo/rueda-fortuna-tampico-mide-ubicacion-horarios-costos",
+   "sitio": "Milenio"
+  },
+  {
+   "v": "El disco del centro: una pantalla de 8 metros",
+   "fuente": "https://www.elmanana.com/tamaulipas/tampico/se-eterniza-construccion-de-la-rueda-de-la-fortuna/5551795",
+   "sitio": "El Mañana"
+  },
+  {
+   "v": "Al girar: la laguna, el puente peatonal y el Espacio Cultural Metropolitano",
+   "fuente": "https://www.milenio.com/estilo/rueda-fortuna-tampico-mide-ubicacion-horarios-costos",
+   "sitio": "Milenio"
+  }
+ ],
+ "historia": {
+  "v": "En agosto de 2022 la obra llevaba más de tres años y el municipio dio un ultimátum: terminarla antes de septiembre o desmontarla. La empresa explicó que el agua del subsuelo, por la cercanía de la laguna, complicó los cimientos.",
+  "fuente": "https://www.milenio.com/politica/comunidad/cabinas-mega-rueda-fortuna-tampico-causan-expectacion",
+  "sitio": "Milenio"
+ }
+}

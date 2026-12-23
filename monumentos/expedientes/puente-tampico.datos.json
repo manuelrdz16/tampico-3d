@@ -1,0 +1,57 @@
+{
+  "id": "puente-tampico",
+  "datos": [
+    {
+      "t": "Constructoras",
+      "v": "Cyemsa, Pycsa e ICA",
+      "fuente": "https://www.edemx.com/site/puente-de-tampico",
+      "sitio": "Edificios de México"
+    },
+    {
+      "t": "Largo total",
+      "v": "1,543 metros, contando los viaductos de acceso",
+      "fuente": "https://www.gob.mx/capufe/articulos/conectando-a-mexico-a-traves-de-sus-puentes-puente-tampico",
+      "sitio": "CAPUFE"
+    },
+    {
+      "t": "Tramo de acero",
+      "v": "293.5 metros al centro; el resto del tablero es de concreto",
+      "fuente": "https://ri.uaemex.mx/bitstream/handle/20.500.11799/64960/Tesis%20maestr%c3%ada_Lorena.pdf?isAllowed=y&sequence=6",
+      "sitio": "Tesis, UAEMéx"
+    },
+    {
+      "t": "Cimentación",
+      "v": "Cajón elíptico de 75 metros de profundidad en la pila principal",
+      "fuente": "https://www.edemx.com/site/puente-de-tampico",
+      "sitio": "Edificios de México"
+    },
+    {
+      "t": "Viento de diseño",
+      "v": "Hasta 250 kilómetros por hora",
+      "fuente": "https://www.edemx.com/site/puente-de-tampico",
+      "sitio": "Edificios de México"
+    }
+  ],
+  "mira": [
+    {
+      "v": "Cada torre sostiene 22 tirantes y todos bajan al camellón, no a las orillas",
+      "fuente": "https://www.edemx.com/site/puente-de-tampico",
+      "sitio": "Edificios de México"
+    },
+    {
+      "v": "Hay un paso para peatones de cada lado de la calzada, junto al barandal amarillo",
+      "fuente": "https://tampico.gob.mx/puente-tampico",
+      "sitio": "Gobierno de Tampico"
+    },
+    {
+      "v": "Ninguna pila está en medio del río: así los barcos grandes pasan sin estorbo",
+      "fuente": "https://www.gob.mx/capufe/articulos/conectando-a-mexico-a-traves-de-sus-puentes-puente-tampico",
+      "sitio": "CAPUFE"
+    }
+  ],
+  "historia": {
+    "v": "Los estudios se hicieron entre 1976 y 1978 y se eligió el cruce conocido como El 106, porque acortaba el puente y se inundaba menos. Al terminarse ganó la primera edición del Premio Internacional Puente de Alcántara, frente a obras de España y Portugal.",
+    "fuente": "https://www.gob.mx/capufe/articulos/conectando-a-mexico-a-traves-de-sus-puentes-puente-tampico",
+    "sitio": "CAPUFE"
+  }
+}

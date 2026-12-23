@@ -38,3 +38,15 @@
 - 04.jpg: costado oriente, reloj y tambor de la cúpula. https://commons.wikimedia.org/wiki/File:Catedral_de_Tampico_costado_Oriente..JPG
 - 05.jpg: silueta desde el poniente. https://commons.wikimedia.org/wiki/File:Catedral_Tampico.jpg
 - 06.jpg: detalle del nicho con obispo y columnas corintias. https://commons.wikimedia.org/wiki/File:Catedral_de_Tampico_de_Nuestra_Se%C3%B1ora_de_la_Concepci%C3%B3n.012.JPG
+
+## Detalle de diciembre
+Solo en lod1. lod0 no cambió.
+- Mosaico del frontón rehecho de izquierda a derecha según la foto 03: monte y costa, dos carabelas de velas azules, fraile con un indígena arrodillado, Cristo en mandorla azul y amarilla, bautizo en una pila, vela azul y caserío. Las escenas de fray Andrés de Olmos y del obispo que bautiza las confirma https://encuentraiglesias.com/iglesia/catedral-de-tampico-tamaulipas
+- Puertas: montante de madera con tableros y pilastras con capitel corintio (foto 03); la central abierta con cancel bajo de dos hojas curvas (foto 03, apenas se ve detrás de la tela).
+- Santo del nicho: mitra de dos picos, casulla en punta, manos y báculo; dovelas claras del arco (foto 06).
+- Sillares de otro tono en fachada, torres y zócalos (fotos 03 y 06).
+- Banqueta con guarnición, bolardos negros y dos faroles negros de cuatro linternas con roleos (fotos 02, 03 y 04; los bolardos, en https://catholictt.org/wp-content/uploads/2024/01/tampico-cathedral.jpg, vista solo como descripción de texto).
+- Se corrigió peso: de 74 574 a menos de 60 000 triángulos (balaustres, dentículos, celosías).
+- Inferido: dibujo de los tableros, aldabas y cancel; relieve del medallón central (se ve un ave o escudo, no se distingue); flores de los medallones laterales; número y lugar exacto de bolardos y faroles; ancho de banqueta (2.1 m, para dejar libre la calle Carranza, cuyo eje pasa a unos 5 m de la fachada según OSM); extremo derecho del mosaico, tapado por un árbol en la foto.
+- La banqueta sigue la pendiente del relieve del atlas donde sube.
+- Piso y pendiente: el relieve del atlas sube y baja hasta unos 0.6 m alrededor. El modelo trae faldones de 0.6 m bajo y=0, apagados, porque construir.mjs exige la base en y=0. Se prenden con la variable de entorno FALDON=0.6 cuando ese límite se afloje.

@@ -13,12 +13,18 @@ export const paneles = {
   cesped: { color: '#4E8038', rugosidad: 1 },
   torre: { color: '#C9CDCF', rugosidad: .5, metal: .4 },
   sombra: { color: '#3C444C', rugosidad: .85 },
+  pavimento: { color: '#BDB4A3', rugosidad: .97 },
 };
 const ALTO = 34, CORONA = 17.5;
+// La cancha del modelo sube SUBE metros: el relieve del atlas (Copernicus) es más bajo al centro que en las orillas y la tapaba. El desplante baja hasta y=0.
+const SUBE = 1.7;
+// Relieve a 4 m por fuera del muro, cada 10 grados desde el este de la cancha hacia el sur, en metros sobre la cota del centro.
+const SUELO = [1.8, 1.7, 1.6, 1.6, 1.6, 1.7, 1.8, 2, 2.2, 2.4, 2.6, 2.7, 2.7, 2.5, 2.2, 1.9, 1.7, 1.5, 1.5, 1.5, 1.6, 1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.8, 2.8, 2.8, 2.5, 2.3, 2, 1.9, 1.8];
+const suelo = (x, z) => { const f = ((Math.atan2(z, x) / Math.PI * 18) % 36 + 36) % 36, i = Math.floor(f); return SUELO[i] + (SUELO[(i + 1) % 36] - SUELO[i]) * (f - i) - SUBE; };
 export const ficha = {
-  name: 'Estadio Tamaulipas', center: [-97.850854, 22.279994], height_m: ALTO,
+  name: 'Estadio Tamaulipas', center: [-97.850854, 22.279994], height_m: ALTO + SUBE,
   height_source: 'https://es.wikipedia.org/wiki/Estadio_Tamaulipas', author: 'Tampico 3D',
-  extra: { altura_tipo: 'estimada', incluye: `De la cancha a la punta de las torres de luz (34 m). La tribuna poniente con palcos remata a ${CORONA} m y el resto del anillo a unos 8 m. No hay altura publicada; la fuente documenta el estadio, no su altura. Estimación propia de Tampico 3D por resección de dos fotografías con las marcas de la cancha, margen de +-2 m.` },
+  extra: { altura_tipo: 'estimada', incluye: `De la cancha a la punta de las torres de luz (34 m), más ${SUBE} m de desplante bajo la cancha para librar el relieve del atlas. La tribuna poniente con palcos remata a ${CORONA} m y el resto del anillo a unos 8 m. No hay altura publicada; la fuente documenta el estadio, no su altura. Estimación propia de Tampico 3D por resección de dos fotografías con las marcas de la cancha, margen de +-2 m.` },
 };
 
 // anillos [a hacia el norte de la cancha, b hacia el este] respecto al centro de la cancha
@@ -31,13 +37,17 @@ const quad = (P, a, b, c, d) => P.push(a, b, c, a, c, d);
 /** Barrido cerrado: secciones = [[x,y,z]...] iguales en número; tapas en los extremos si no es anillo. */
 function barrido(m, panel, S, anillo = false) { const P = [], n = S[0].length; for (let i = 0; i < S.length - (anillo ? 0 : 1); i++) { const A = S[i], B = S[(i + 1) % S.length]; for (let j = 0; j < n; j++) quad(P, A[j], B[j], B[(j + 1) % n], A[(j + 1) % n]); }
   if (!anillo) for (const [s, inv] of [[S[0], 0], [S.at(-1), 1]]) for (let j = 1; j < n - 1; j++) P.push(...(inv ? [s[0], s[j + 1], s[j]] : [s[0], s[j], s[j + 1]])); malla(m, panel, P, 25, true); }
+/** Cara plana que mira a +Z local, con base en y. */
+const cara = (m, panel, x, y, z, w, h) => { const g = new THREE.PlaneGeometry(w, h); g.translate(x, y + h / 2, z); m.add(g, panel); };
+/** Peldaño visible: huella, frente y costados. */
+const peldano = (m, panel, y, z, w, h, f) => { const a = w / 2, V = [], q = (...P) => { for (const i of [0, 1, 2, 0, 2, 3]) V.push(...P[i]); }, z0 = z - f / 2, z1 = z + f / 2; q([-a, y + h, z1], [a, y + h, z1], [a, y + h, z0], [-a, y + h, z0]); q([a, y, z0], [-a, y, z0], [-a, y + h, z0], [a, y + h, z0]); q([a, y, z1], [a, y, z0], [a, y + h, z0], [a, y + h, z1]); q([-a, y, z0], [-a, y, z1], [-a, y + h, z1], [-a, y + h, z0]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); m.add(g, panel); };
 /** Varilla sin tapas para celosías. */
 const varilla = (m, panel, a, b, r, lados = 4) => { const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), L = d.length(), g = new THREE.CylinderGeometry(r, r, L, lados, 1, true); g.translate(0, L / 2, 0); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate(...a); m.add(g, panel, 60); };
 
 export function construir(m, nivel) {
   const D = nivel === 1, AZ = 19.57 * Math.PI / 180;
   // el centro de la cancha está 12.4 m al este y 2.1 m al sur del centro de la huella
-  m.en({ x: 12.4, z: 2.1, ry: -AZ }, () => {
+  m.en({ x: 12.4, y: SUBE, z: 2.1, ry: -AZ }, () => {
     /* ---- estaciones a lo largo del anillo, a paso uniforme ---- */
     const NE = 45, por = D ? 3 : 2, NS = NE * por, F = 1440, re = Array.from({ length: F }, (_, i) => rayo(FUERA, i / F * 2 * Math.PI)), ri = Array.from({ length: F }, (_, i) => rayo(DENTRO, i / F * 2 * Math.PI));
     const suave = (R, w) => R.map((_, i) => { let s = 0, k = 0; for (let j = -w; j <= w; j++) { const g = Math.exp(-3 * (j / w) ** 2); s += g * R[(i + j + F) % F]; k += g; } return s / k; });
@@ -61,6 +71,7 @@ export function construir(m, nivel) {
         if (oeste) { cr = 'concreto'; if (kk < 9 && Math.abs(an) < 33) tr = 'blanco'; else if (kk > 10 && kk < 20 && Math.abs(an) < 40) cr = 'celeste'; }
         else if (este) { cr = 'concreto'; const h = Math.floor(sect * 7 + kk * 5 + Math.floor(kk / 5) * 3) % 11; if (kk < 18 && kk > 1) tr = h < 6 ? 'butaca' : h < 8 ? 'blanco' : 'celeste'; }
         else tr = k % 7 === 6 ? 'celeste' : 'celeste_fuerte', cr = 'celeste';
+        if (D && este && tr !== 'celeste') cr = tr; if (D && (k === 11 || k === 12)) tr = 'pavimento'; // pasillo claro a media grada (satelital)
         if (k === NF - 1) tr = 'concreto';
         quad(P(tr), [a0[0], y, a0[1]], [a1[0], y, a1[1]], [b1[0], y, b1[1]], [b0[0], y, b0[1]]); if (k) quad(P(cr), [a0[0], yp, a0[1]], [a0[0], y, a0[1]], [b0[0], y, b0[1]], [b0[0], yp, b0[1]]); } }
     // orienta: huellas hacia arriba, contrahuellas hacia la cancha
@@ -71,7 +82,7 @@ export function construir(m, nivel) {
     /* ---- escaleras radiales, una cada 11 m ---- */
     for (let q = 0; q < NE; q++) { const e = E[q * por], a = fila(e, 0), b = fila(e, NF - 1), L = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], hu = L / (NF - 1), ang = Math.atan2(d[0], d[1]), sub = (Y1 - Y0) / (NF - 1);
       m.en({ x: a[0], y: Y0, z: a[1], ry: ang }, () => {
-        if (D) for (let k = 0; k < NF - 1; k++) m.caja(k % 2 ? 'concreto' : 'blanco', 0, sub * k - .04, hu * (k + .75), 1.15, sub / 2 + .04, hu * .5);
+        if (D) for (let k = 0; k < NF - 1; k++) peldano(m, k % 2 ? 'concreto' : 'blanco', sub * k - .04, hu * (k + .75), 1.15, sub / 2 + .04, hu * .5);
         else { const w = .6, z1 = hu * (NF - 1), h = Y1 - Y0; barrido(m, 'concreto', [[0, 0], [z1, h]].map(([z, y]) => [[-w, y - .3, z], [-w, y + .06, z], [w, y + .06, z], [w, y - .3, z]])); } }); }
 
     /* ---- vomitorios ---- */
@@ -80,20 +91,45 @@ export function construir(m, nivel) {
       m.en({ x: a[0], y, z: a[1], ry: ang }, () => { for (const x of [-1.6, 1.6]) m.caja('celeste', x, 0, L / 2, .3, h, L); m.caja('celeste', 0, h, L / 2, 3.5, .25, L + .05); m.caja('sombra', 0, .02, .9, 2.88, h - .04, .2); m.caja('concreto', 0, .0, .45, 2.88, .14, .9); }); }
 
     /* ---- muro perimetral con contrafuertes (todo menos la tribuna poniente) ---- */
-    const tramo = (s0, s1, paso) => { const n = Math.max(1, Math.round((s1 - s0) / paso)); return Array.from({ length: n + 1 }, (_, i) => est(s0 + (s1 - s0) * i / n)); }, paso = D ? 2.7 : 7.4, MU = 8.15;
+    const tramo = (s0, s1, paso) => { const n = Math.max(1, Math.round((s1 - s0) / paso)); return Array.from({ length: n + 1 }, (_, i) => est(s0 + (s1 - s0) * i / n)); }, paso = D ? 3.4 : 7.4, MU = 8.15;
     const banda = (panel, s0, s1, d0, d1, y0, y1, p = paso) => barrido(m, panel, tramo(s0, s1, p).map(e => [e.o(d0, y0), e.o(d0, y1), e.o(d1, y1), e.o(d1, y0)]));
     const m0 = w1 - .3, m1 = w0 + LT + .3, Lm = m1 - m0, NC = Math.round(Lm / 5.45), sc = i => m0 + Lm * i / NC;
+    barrido(m, 'concreto', tramo(0, LT, 7.4).slice(0, -1).map(e => [e.o(-1.5, -SUBE), e.o(-1.5, .02), e.o(0, .02), e.o(0, -SUBE)]), true); // desplante
     banda('concreto', m0, m1, -.5, 0, 0, MU);
     for (const [y0, y1, d] of [[0, .45, .14], [3.3, 3.75, .14], [5.35, 5.75, .14], [MU - .3, MU + .06, .2]].filter((_, i) => D || i)) banda('concreto', m0, m1, -.2, d, y0, y1);
     if (!D) { banda('celeste_fuerte', m0, m1, -.1, .06, .45, 3.3); banda('celeste', m0, m1, -.1, .05, 3.75, 7.85); }
     for (let i = 0; i <= NC; i++) { const e = est(sc(i)), p = e.o(.12, 0); m.caja('concreto', p[0], 0, p[2], .5, MU + .12, .62, Math.atan2(e.n[0], e.n[1])); if (i === NC) break;
       const c = est(sc(i + .5)), sur = A(c.e) < -62 && c.e[0] < 45, w = Lm / NC - .56, ang = Math.atan2(c.n[0], c.n[1]), q = c.o(0, 0), h = (i * 7) % 5, sup = sur ? 'sombra' : h === 0 ? 'blanco' : h === 3 ? 'butaca' : 'celeste', baj = 'celeste_fuerte';
-      m.en({ x: q[0], z: q[2], ry: ang }, () => { if (D) { m.caja(baj, 0, .47, .02, w, 2.81, .12); m.caja('celeste', 0, 3.77, .02, w, 1.56, .1); } if (D || sup !== 'celeste') m.caja(sup, 0, 5.77, .02, w, MU - 6.09, .12); if (D && !sur && sup === 'celeste') { for (const x of [-w / 4, 0, w / 4]) m.caja('blanco', x, 5.77, .1, .08, MU - 6.09, .08); m.caja('blanco', 0, 6.75, .1, w, .08, .08); } if (D && !sur && i % 9 === 4) m.caja('sombra', 0, .02, .1, 2.6, 2.7, .12); }); }
+      m.en({ x: q[0], z: q[2], ry: ang }, () => { if (!D) { if (sup !== 'celeste') m.caja(sup, 0, 5.77, .02, w, MU - 6.09, .12); return; }
+        cara(m, baj, 0, .47, .08, w, 2.81); cara(m, 'celeste', 0, 3.77, .07, w, 1.56); cara(m, sup, 0, 5.77, .08, w, MU - 6.09);
+        for (let k = 1; k < 5; k++) cara(m, 'celeste', 0, .45 + k * .56, .1, w, .045); cara(m, 'blanco', 0, 4.5, .09, w, .06); // hiladas del bloque bajo y junta del paño medio (foto 01)
+        if (!sur && sup === 'celeste') { for (const x of [-w / 4, 0, w / 4]) cara(m, 'blanco', x, 5.77, .12, .09, MU - 6.09); cara(m, 'blanco', 0, 6.75, .13, w, .09); }
+        const g = suelo(q[0], q[2]) + .15; if (!sur && i % 9 === 4) { cara(m, 'sombra', 0, g, .16, 2.6, 2.7); for (const x of [-1.38, 1.38]) m.caja('blanco', x, g - .3, .12, .16, 3.1, .12); m.caja('blanco', 0, g + 2.7, .12, 2.92, .16, .12); for (let k = -4; k < 5; k++) cara(m, 'torre', k * .29, g, .18, .05, 2.7); } }); }
     // anuncios lisos sobre las cabeceras (sin logotipos)
     for (let i = 0; i < NC; i++) { const c = est(sc(i + .5)); if (Math.abs(A(c.e)) < 52 || dist(((sc(i + .5) % LT) + LT) % LT) < 1) continue; const w = Lm / NC - .1, q = c.o(-.25, 0), h = (i * 5 + 1) % 7; m.en({ x: q[0], y: MU, z: q[2], ry: Math.atan2(c.n[0], c.n[1]) }, () => { m.caja(h === 2 ? 'butaca' : h === 5 ? 'celeste_fuerte' : 'blanco', 0, -.9, -.33, w, 2.75, .12); if (D) m.caja('concreto', 0, .0, -.12, w * .96, 1.8, .1); if (D) for (const x of [-w / 3, w / 3]) m.barra('torre', [x, .05, .1], [x, 1.7, -.08], .05, 4); }); }
+    if (D) entorno();
+
+    /* ---- alrededor: andador, anexos, cerca y barda (foto 01 y satelital) ---- */
+    function entorno() {
+      const g = (e, d) => { const p = e.o(d, 0); return suelo(p[0], p[2]); }, cerca = (x, z) => { let s0 = 0, d0 = 1e9; for (let s = 0; s < LT; s += .5) { const e = est(s).e, d = Math.hypot(e[0] - x, e[1] - z); if (d < d0) { d0 = d; s0 = s; } } return s0; };
+      const anda = tramo(0, LT, 5.4).slice(0, -1); barrido(m, 'pavimento', anda.map(e => [e.o(.05, -SUBE), e.o(.05, g(e, 0) + .13), e.o(4.4, g(e, 4) + .13), e.o(4.4, -SUBE)]), true); barrido(m, 'concreto', anda.map(e => [e.o(4.4, -SUBE), e.o(4.4, g(e, 4) + .17), e.o(4.62, g(e, 4) + .17), e.o(4.62, -SUBE)]), true);
+      // vanos sobre una cara: puertas oscuras, ventanas altas y pretil
+      const frente = (L, y0, alto) => { const n = Math.max(2, Math.round(L / 4.2)); for (let i = 0; i < n; i++) { const x = -L / 2 + L * (i + .5) / n; if (i % 3 === 1) { cara(m, 'sombra', x, y0 + .15, .04, 1.9, 2.3); cara(m, 'blanco', x, y0 + 2.45, .05, 2.2, .14); } else { cara(m, 'sombra', x, y0 + alto - 1.35, .04, 1.7, .65); cara(m, 'blanco', x, y0 + alto - 1.42, .06, 1.9, .07); } } cara(m, 'celeste', 0, y0, .03, L, .5); };
+      const anexo = (P, Q, d, h) => { let a = cerca(...P), b = cerca(...Q); if (b < a) b += LT; if (b - a > LT / 2) [a, b] = [b, a + LT]; const S = tramo(a, b, 6), y = Math.max(...S.map(e => g(e, d))) + h;
+        barrido(m, 'celeste_fuerte', S.map(e => [e.o(.1, -SUBE), e.o(.1, y), e.o(d, y), e.o(d, -SUBE)])); barrido(m, 'blanco', S.map(e => [e.o(.1, y), e.o(.1, y + .24), e.o(d + 1.1, y + .24), e.o(d + 1.1, y)]));
+        for (let i = 0; i + 1 < S.length; i++) { const p = S[i].o(d, 0), q = S[i + 1].o(d, 0), L = Math.hypot(q[0] - p[0], q[2] - p[2]), n = S[i].n, u = Math.atan2(n[0] + S[i + 1].n[0], n[1] + S[i + 1].n[1]), y0 = g(S[i], d); m.en({ x: (p[0] + q[0]) / 2, z: (p[2] + q[2]) / 2, ry: u }, () => frente(L - .1, y0, y - y0)); }
+        for (const e of [S[0], S.at(-1)]) { const p = e.o(d + .9, y + .24); m.caja('torre', p[0], p[1], p[2], .5, .4, .3, Math.atan2(e.n[0], e.n[1])); } }; // reflectores en el pretil
+      anexo([-16, -84], [11.5, -84], 5, 4.1); anexo([54, -54], [59, -25], 5.6, 4.1); anexo([-10, 86], [18, 84], 4.6, 4); anexo([-59, 52], [-29, 83], 7.6, 3.6);
+      // anexo suroriente: su planta es la huella Overture 5.5 m de alto, que aquí queda forrada
+      { const Q = [[60.35, 23.6], [55.5, 60.25], [61, 60.85], [65.8, 24.2]], y = 5.55; m.prisma('celeste_fuerte', Q, -SUBE, y + SUBE); m.prisma('blanco', [[60, 23], [55, 60.8], [61.9, 61.6], [66.8, 23.7]], y, .26); const a = Q[3], b = Q[2], L = Math.hypot(b[0] - a[0], b[1] - a[1]); m.en({ x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, ry: Math.atan2(b[1] - a[1], -(b[0] - a[0])) }, () => frente(L - .2, -.05, y)); for (const u of [.02, .5, .98]) m.caja('torre', a[0] + (b[0] - a[0]) * u + .7, y + .26, a[1] + (b[1] - a[1]) * u, .5, .4, .3, Math.PI / 2); }
+      // cerca del estacionamiento junto a Av. Jalisco y barda blanca del norte, con el relieve leído en cada vértice
+      const linea = (P, h, tipo) => { for (let i = 0; i + 1 < P.length; i++) { const [x0, z0, y0] = P[i], [x1, z1, y1] = P[i + 1], L = Math.hypot(x1 - x0, z1 - z0), n = Math.round(L / 3); m.en({ x: x0, z: z0, ry: -Math.atan2(z1 - z0, x1 - x0) }, () => { const Y = u => y0 + (y1 - y0) * u - SUBE; for (let k = 0; k <= n; k++) m.caja('blanco', L * k / n, Y(k / n) - .8 < -SUBE ? -SUBE : Y(k / n) - .8, 0, .26, h + .95, .26);
+        for (let k = 0; k < n; k++) { const x = L * (k + .5) / n, y = Y((k + .5) / n), w = L / n, b = Math.max(-SUBE, y - .8); if (tipo) { m.caja('blanco', x, b, 0, w, y - b + h * .42, .16); m.caja('blanco', x, y + h * .85, 0, w, h * .15, .16); for (const d of [-.36, .36]) m.caja('blanco', x + d * w, y + h * .4, 0, w * .28, h * .48, .16); } else { m.caja('concreto', x, b, 0, w, y - b + .5, .16); for (const f of [.55, .98]) m.caja('torre', x, y + h * f, 0, w, .05, .05); for (let q = 1; q < 6; q++) varilla(m, 'torre', [x - w / 2 + w * q / 6, y + .5, 0], [x - w / 2 + w * q / 6, y + h, 0], .025, 3); } } }); } };
+      linea([[91.3, -27, 2.4], [90.8, 15.2, 1.9]], 1.7); linea([[89.6, 47.5, 1.7], [90.8, 63.6, 1.7]], 1.7); linea([[29.1, -91.6, 3.1], [46.9, -86.5, 3.2], [67.7, -72.5, 3.1], [83, -61.9, 2.9]], 2.6, 1);
+    }
 
     /* ---- tribuna poniente: base, tres niveles de palcos y corona inclinada ---- */
-    const T = tramo(w0, w1, D ? 2.4 : 7.4), sec = (panel, Q, t = T) => barrido(m, panel, t.map(e => Q.map(([d, y]) => e.o(d, y)))), P0 = 7.15, HP = 2.68, sup = P0 + 3 * HP;
+    const T = tramo(w0, w1, D ? 3.2 : 7.4), sec = (panel, Q, t = T) => barrido(m, panel, t.map(e => Q.map(([d, y]) => e.o(d, y)))), P0 = 7.15, HP = 2.68, sup = P0 + 3 * HP;
     sec('celeste', [[0, 0], [0, sup], [-4.6, sup], [-4.6, 0]]);                         // cuerpo posterior
     sec('celeste', [[-4.55, 0], [-4.55, P0], [-FP + .1, P0], [-FP + .1, 0]]);
     sec('sombra', [[-4.58, P0 + .02], [-4.58, sup - .02], [-4.75, sup - .02], [-4.75, P0 + .02]]);
@@ -121,12 +157,17 @@ export function construir(m, nivel) {
     aro(0, 0, 9.15, 0, 2 * Math.PI, D ? 48 : 24); for (const s of [-1, 1]) { const c = Math.acos(5.5 / 9.15); aro(0, s * (H - 11), 9.15, -s * Math.PI / 2 - c, -s * Math.PI / 2 + c, D ? 14 : 7); m.cil('blanco', 0, y, s * (H - 11), .14, .14, .035, 8); } m.cil('blanco', 0, y, 0, .16, .16, .035, 8);
     for (const s of [-1, 1]) { const z = s * H, r = D ? .06 : .09, n = D ? 8 : 4, z2 = z + s * 2; for (const x of [-3.66, 3.66]) { m.barra('blanco', [x, .06, z], [x, 2.5, z], r, n); m.barra('blanco', [x, 2.44, z], [x, 2.2, z2], .035, 4); m.barra('blanco', [x, .06, z2], [x, 2.2, z2], .035, 4); } m.barra('blanco', [-3.72, 2.5, z], [3.72, 2.5, z], r, n); m.barra('blanco', [-3.66, 2.2, z2], [3.66, 2.2, z2], .035, 4); if (D) { for (let i = 1; i < 12; i++) varilla(m, 'blanco', [-3.66 + i * .61, .06, z2], [-3.66 + i * .61, 2.2, z2], .012, 3); for (let i = 1; i < 5; i++) varilla(m, 'blanco', [-3.66, i * .44, z2], [3.66, i * .44, z2], .012, 3); } }
 
+    if (D) { for (const x of [-W, W]) for (const s of [-H, H]) { m.barra('blanco', [x, .06, s], [x, 1.6, s], .03, 5); m.en({ x, y: 1.2, z: s, ry: .7 }, () => m.caja('celeste_fuerte', .24, 0, 0, .46, .34, .03)); aro(x, s, 1, x < 0 ? (s < 0 ? 0 : -Math.PI / 2) : (s < 0 ? Math.PI / 2 : Math.PI), x < 0 ? (s < 0 ? Math.PI / 2 : 0) : (s < 0 ? Math.PI : 1.5 * Math.PI), 5); }
+      // pantalla sobre la cabecera norte, encendida en la foto 01
+      const e = est(sDe(84, true)), p = e.o(-1.3, 0); m.en({ x: p[0], y: MU - 1, z: p[2], ry: Math.atan2(-e.n[0], -e.n[1]) }, () => { m.caja('torre', 0, 2.7, -.2, 9, 5, .3); cara(m, 'butaca', 0, 2.95, 0, 8.5, 4.5); for (const x of [-3.4, 0, 3.4]) { m.caja('torre', x, 0, -.3, .25, 7.4, .25); m.barra('torre', [x, .3, -1.2], [x, 6, -.35], .07, 4); } }); }
+
     /* ---- ocho torres de luz ---- */
-    const torre = (x, z, giro) => m.en({ x, z, ry: giro }, () => { const w = 1.25, H1 = 30.6, n = D ? 14 : 7, C = [[-w, -w], [w, -w], [w, w], [-w, w]];
-      for (const [a, b] of C) { m.caja('concreto', a, 0, b, .7, .35, .7); m.caja('torre', a, .3, b, .2, H1 - .3, .2); }
-      for (let i = 0; i <= n; i++) for (let c = 0; c < 4; c++) { const p = C[c], q = C[(c + 1) % 4], y0 = .5 + (H1 - .5) * i / n, y1 = y0 + (H1 - .5) / n; if (i) varilla(m, 'torre', [p[0], y0, p[1]], [q[0], y0, q[1]], .06, D ? 4 : 3); if (i === n) continue; if (D) { varilla(m, 'torre', [p[0], y0, p[1]], [q[0], y1, q[1]], .05, 4); varilla(m, 'torre', [q[0], y0, q[1]], [p[0], y1, p[1]], .05, 4); } else varilla(m, 'torre', i % 2 ? [p[0], y0, p[1]] : [q[0], y0, q[1]], i % 2 ? [q[0], y1, q[1]] : [p[0], y1, p[1]], .07, 3); }
+    const torre = (x, z, giro) => m.en({ x, y: 0, z, ry: giro }, () => { const pie = D ? Math.max(-SUBE, suelo(x, z) - .35) : 0; const w = 1.25, H1 = 30.6, n = D ? 14 : 7, C = [[-w, -w], [w, -w], [w, w], [-w, w]];
+      for (const [a, b] of C) { m.caja('concreto', a, pie, b, D ? .9 : .7, D ? .8 : .35, D ? .9 : .7); m.caja('torre', a, pie + .3, b, .2, H1 - .3 - pie, .2); }
+      for (let i = 0; i <= n; i++) for (let c = 0; c < 4; c++) { const p = C[c], q = C[(c + 1) % 4], y0 = .5 + (H1 - .5) * i / n, y1 = y0 + (H1 - .5) / n; if (i) varilla(m, 'torre', [p[0], y0, p[1]], [q[0], y0, q[1]], .06, 3); if (i === n) continue; if (D) { varilla(m, 'torre', [p[0], y0, p[1]], [q[0], y1, q[1]], .05, 3); varilla(m, 'torre', [q[0], y0, q[1]], [p[0], y1, p[1]], .05, 3); } else varilla(m, 'torre', i % 2 ? [p[0], y0, p[1]] : [q[0], y0, q[1]], i % 2 ? [q[0], y1, q[1]] : [p[0], y1, p[1]], .07, 3); }
       m.caja('torre', 0, H1, 0, 5.2, .18, 3.4); for (const x of [-2.4, 0, 2.4]) m.caja('torre', x, H1 + .18, 1.2, .12, ALTO - H1 - .18, .12);
-      for (let f = 0; f < 3; f++) { m.caja('torre', 0, H1 + .55 + f * 1.05, 1.2, 5.4, .1, .16); const k = D ? 7 : 1; for (let i = 0; i < k; i++) m.en({ x: D ? -2.35 + 4.7 * i / (k - 1) : 0, y: H1 + .7 + f * 1.05, z: 1.42 }, () => m.en({ rx: .35 }, () => { m.caja('blanco', 0, 0, .1, D ? .52 : 5.2, .62, .14); if (D) m.caja('torre', 0, .06, -.06, .34, .5, .22); })); }
+      for (let f = 0; f < 3; f++) { m.caja('torre', 0, H1 + .55 + f * 1.05, 1.2, 5.4, .1, .16); const k = D ? 7 : 1; for (let i = 0; i < k; i++) m.en({ x: D ? -2.35 + 4.7 * i / (k - 1) : 0, y: H1 + .7 + f * 1.05, z: 1.42 }, () => m.en({ rx: .35 }, () => { m.caja('blanco', 0, 0, .1, D ? .52 : 5.2, .62, .14); if (D) cara(m, 'torre', 0, .06, .18, .4, .5); })); }
+      if (D) m.caja('blanco', .2, suelo(x, z) + .9, w + .16, .7, .95, .28); // tablero eléctrico
       if (D) { for (const x of [-2.55, 2.55]) varilla(m, 'torre', [x, H1 + 1.2, -1.6], [x, H1 + 1.2, 1.2], .04); varilla(m, 'torre', [-2.55, H1 + 1.2, -1.6], [2.55, H1 + 1.2, -1.6], .04); for (let i = 1; i < 24; i++) varilla(m, 'torre', [-.35, i * 1.27, -w - .05], [.35, i * 1.27, -w - .05], .025, 3); } });
     for (const a of [-40, -3, 35, 71]) torre(66 - (a > 60 ? 4 : 0), -a, Math.atan2(-66, a * .6)); for (const a of [-47, -16, 14, 46]) torre(-76.5, -a, Math.atan2(76, a * .6));
   });

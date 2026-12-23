@@ -41,3 +41,12 @@
 - 02.jpg y 03.jpg: aéreas del conjunto, detalle de codo, camellón y barandal. https://megaconstrucciones.net/?construccion=puente-tampico
 - 04.jpg: nocturna desde la curva de Tampico; muestra el pilón por dentro. https://commons.wikimedia.org/wiki/Category:Tampico_Bridge
 - 05-satelital.jpg: planta (Google Maps, solo para verificar posición).
+
+## Detalle de diciembre
+Solo cambia lod1. No se tocaron eje(), rasante(), asfalto, camellón ni banquetas. Sobre el asfalto (|u| de 1.4 a 7.4) lo más bajo es la cabeza de las luminarias, a unos 9 m.
+- Fotos 01 y 02: dado blanco de cada anclaje en el camellón, vaina ámbar con brida y collarín, luminarias por pares cada 29 m (dos separaciones de tirante), balaustres del barandal, cornisa clara, bloques bajo el cajón donde ancla cada tirante del lado de tierra, franja clara al pie de las piernas, brocal alrededor de la plataforma del zócalo.
+- Fotos 02 y 03: vibradores (trazos blancos atravesados) en los carriles hacia Tampico, desde el pilón norte hacia el centro; dos muelles viejos junto al pilón sur (el de 42 m al poniente también sale en la satelital); gabinete blanco en un poste; soporte metálico en el codo.
+- Foto 04: postes con franjas al pie en la curva de Tampico, señales de 80 km/h y de no parar de cara a quien sale, ménsulas que unen el tablero con las piernas.
+- Tesis UAEMéx: junta donde el cajón pasa de concreto a acero (293.5 m centrales).
+- Inferido: ancho y peine de las juntas de calzada; número, avance y espaciado de los vibradores; altura de los muelles y su posición (+-6 m); separación de 5 m en las líneas de colado; los bloques de anclaje del lado del río no se ven, por eso no se pusieron.
+- Sin confirmar: en 2026 se renovó el asfalto (https://www.milenio.com/estados/rehabilitan-puente-tampico-renuevan-carpeta-asfaltica-accesos) y las marcas pueden haber cambiado. No se halló foto de defensas al nivel del agua, así que no hay. En la foto 04 el pilón sur lleva una antena de unos 5 m con luz roja; se omitió porque pasaría de la altura publicada.

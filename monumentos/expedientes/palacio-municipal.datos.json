@@ -1,0 +1,57 @@
+{
+ "id": "palacio-municipal",
+ "datos": [
+  {
+   "t": "Arquitecto",
+   "v": "Enrique Canseco, autor también del bajorrelieve de la Sala de Cabildos",
+   "fuente": "https://tampico.gob.mx/palacio-municipal",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Fachada",
+   "v": "Tres niveles de cantera gris, estilo neoclásico",
+   "fuente": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+   "sitio": "UAT"
+  },
+  {
+   "t": "Escalinata",
+   "v": "De granito rojo, por la calle Cristóbal Colón",
+   "fuente": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+   "sitio": "UAT"
+  },
+  {
+   "t": "Mural más grande",
+   "v": "El hombre y la mujer, de Carlos Sens Rendón: 174 m² en dos niveles",
+   "fuente": "https://tampico.gob.mx/palacio-municipal",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Uso",
+   "v": "Oficinas del Ayuntamiento y biblioteca de la ciudad",
+   "fuente": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+   "sitio": "UAT"
+  }
+ ],
+ "mira": [
+  {
+   "v": "La campana del balcón central: réplica de la de Dolores, donada en 1965",
+   "fuente": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+   "sitio": "UAT"
+  },
+  {
+   "v": "El escudo de Tampico sobre la puerta de en medio",
+   "fuente": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+   "sitio": "UAT"
+  },
+  {
+   "v": "Las puertas de hierro del pórtico: son las originales de la obra",
+   "fuente": "https://noticiasdetampico.mx/palacio-municipal-de-tampico-nunca-ha-sido-inaugurado-desde-1933-que-termino-su-construccion/",
+   "sitio": "Noticias de Tampico"
+  }
+ ],
+ "historia": {
+  "v": "Desde 1826 el Ayuntamiento despachó en las Casas Consistoriales. En 1925 se hizo un palacio en Colón y Carranza, hoy edificio del DIF, que pronto quedó chico. El actual se planeó para llenar toda la manzana, hasta 20 de Noviembre, pero no se completó.",
+  "fuente": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+  "sitio": "UAT"
+ }
+}

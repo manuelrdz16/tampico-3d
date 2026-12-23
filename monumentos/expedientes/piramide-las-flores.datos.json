@@ -1,0 +1,57 @@
+{
+  "id": "piramide-las-flores",
+  "datos": [
+    {
+      "t": "Horario",
+      "v": "Martes a domingo, de 10:00 a 18:00; último acceso 17:30",
+      "fuente": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+      "sitio": "INAH"
+    },
+    {
+      "t": "Entrada",
+      "v": "Gratuita",
+      "fuente": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+      "sitio": "INAH"
+    },
+    {
+      "t": "Base",
+      "v": "36 metros de diámetro",
+      "fuente": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+      "sitio": "INAH"
+    },
+    {
+      "t": "Por dentro",
+      "v": "26 pisos de argamasa y cinco construcciones más antiguas",
+      "fuente": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+      "sitio": "INAH"
+    },
+    {
+      "t": "Escalinatas",
+      "v": "Vestigios de once, de distintas épocas",
+      "fuente": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+      "sitio": "INAH"
+    }
+  ],
+  "mira": [
+    {
+      "v": "La escalinata del poniente: una gran rampa con alfardas que sale del montículo",
+      "fuente": "https://www.posta.com.mx/tamaulipas/sitio-arqueologico-que-se-encuentra-en-medio-de-una-colonia/vl2002617",
+      "sitio": "POSTA México"
+    },
+    {
+      "v": "La faja gris de abajo es aplanado de cal sobre el núcleo de tierra",
+      "fuente": "https://lugares.inah.gob.mx/es/node/4429",
+      "sitio": "Lugares INAH"
+    },
+    {
+      "v": "Un corredor da toda la vuelta al montículo, bajo la cubierta metálica",
+      "fuente": "https://www.guiaturisticamexico.com/atractivo.php?id_blog=00112",
+      "sitio": "Guía Turística México"
+    }
+  ],
+  "historia": {
+    "v": "Gordon Ekholm y Wilfredo Du Solier hicieron aquí las primeras excavaciones científicas en 1941 y 1942. Para entonces las colonias nuevas habían arrasado casi todo el sitio y el montículo quedó en un lote usado como basurero. El INAH lo restauró en 1991 y 1997.",
+    "fuente": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+    "sitio": "INAH"
+  }
+}

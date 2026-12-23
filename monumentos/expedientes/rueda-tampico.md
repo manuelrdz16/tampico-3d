@@ -30,3 +30,12 @@
 - 02.jpg: noche, frente en tres cuartos, marcos y disco. https://www.milenio.com/estilo/rueda-fortuna-tampico-horarios-precios-reglamento
 - 03.jpg: silueta frontal en obra (2022): cuenta de radios y anillos. https://www.milenio.com/temas/megaproyecto-laguna-del-carpintero
 - 90-satelital.jpg: planta (Google Maps, solo para verificar).
+
+## Detalle de diciembre
+Todo en lod1.
+- Cabinas nuevas: casco blanco, burbuja clara con vinilos y accesos abiertos, asientos y mesa: fotos 01 y 02. Llevan número del 1 al 33 sin el 13: que están numeradas lo muestra una foto de Milenio (https://www.milenio.com/estilo/rueda-fortuna-tampico-mide-ubicacion-horarios-costos) y que falta el 13 lo dice Posta. Esa foto se conoció por descripción escrita, no se pudo abrir la imagen.
+- Losa blanca del andén, anexo de dos pisos con cancel iluminado, puerta del cilindro y muro en talud: fotos 01 y 02.
+- Plaza de adoquín rojizo, bases de concreto con placa y palmas hacia el bulevar: foto 01.
+- Malecón con barandal y postes: foto 01, vista satelital y foto del día de Hoy Tamaulipas (también por descripción). Orilla según Overture.
+- Inferido: orden y sentido de los números, asientos y mesa, reparto de colores, diseño del barandal del malecón y de las luminarias, nivel del malecón, sitio exacto de las palmas.
+- Los vinilos son manchas de color: no se copiaron los dibujos. No se modeló el local de helados ni su marca. No se confirmó dónde está la taquilla.

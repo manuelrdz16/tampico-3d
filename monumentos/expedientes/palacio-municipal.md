@@ -37,3 +37,13 @@
 - 02.jpg: cuerpo central de cerca, pórtico y campana. https://es.wikipedia.org/wiki/Archivo:Palacio_municipal_de_Tampico..jpg
 - 03.jpg: dron rasante, ala y pabellón extremo. https://www.youtube.com/watch?v=n8hEio7A6z4
 - 90-satelital.jpg: planta (Google Maps, solo para verificar).
+
+## Detalle de diciembre
+Solo en lod1, salvo el asta, que también va en lod0. Ayudas de entorno en `palacio-municipal/entorno.mjs` (las usan también estación, METRO y rueda).
+- Rejas del pórtico con montante de rombos, abanico y tablero de rectángulos; escudo sobre la puerta central; pasamanos; dos placas en el pabellón norte: fotos 01 y 02. El escudo sobre la puerta también lo menciona el libro de la UAT.
+- Ventanas del semisótano con carpintería vino, sillares de tono distinto en los pisos altos y silueta del águila con la campana: foto 01. Ola labrada bajo la loggia, reducida a discos: foto 03.
+- Asta con bandera sobre el escudo: foto 02. La altura del modelo pasa de 17.3 a 21.2 m porque ahora incluye el asta (unos 4 m, estimada sobre foto 01). El edificio no cambió.
+- Banqueta, guarnición amarilla desde los extremos y ocho faroles de tres globos de 2.85 m: fotos 01 y 03. Catorce bolardos frente a la escalinata: foto 01. En la foto 02 no hay bolardos y el amarillo es corrido; se siguió la 01.
+- Accesos al sótano por Carranza: los describe el libro de la UAT.
+- Inferido: ancho de las banquetas de Carranza y Díaz Mirón, posición y forma de los accesos por Carranza, separación de los faroles del lado norte, placas sin texto, dibujo del escudo.
+- El suelo real baja unos 2 m de Díaz Mirón a Carranza (Copernicus GLO-30). La banqueta puede seguir esa pendiente: ver `FONDO` en `entorno.mjs`.

@@ -1,0 +1,51 @@
+{
+ "id": "aduana-maritima",
+ "datos": [
+  {
+   "t": "Inicio de la obra",
+   "v": "1896, a cargo del Ferrocarril Central Mexicano",
+   "fuente": "https://www.inah.gob.mx/boletines/el-inah-autoriza-proyectos-de-intervencion-en-la-casa-gandara-y-el-edificio-de-la-ex-aduana-en-tampico",
+   "sitio": "INAH"
+  },
+  {
+   "t": "Presupuesto inicial",
+   "v": "1,850,000 pesos en oro",
+   "fuente": "https://tampico.gob.mx/edificio-historico-de-la-ex-aduana-maritima",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Cantera",
+   "v": "Rosa, traída de El Abra, San Luis Potosí",
+   "fuente": "https://elmirador.sct.gob.mx/los-suenos-del-mar/la-aduana-de-tampico-puerta-centenaria-del-golfo-de-mexico",
+   "sitio": "SICT, El Mirador"
+  },
+  {
+   "t": "Restauración",
+   "v": "Terminó el 20 de septiembre de 2026; costó cerca de 30 millones de pesos",
+   "fuente": "https://amp.milenio.com/estados/restauran-aduana-tampico-20-anos-abandono-historia",
+   "sitio": "Milenio"
+  }
+ ],
+ "mira": [
+  {
+   "v": "Corredor alto de hierro, ensamblado sin un solo punto de soldadura",
+   "fuente": "https://amp.milenio.com/estados/restauran-aduana-tampico-20-anos-abandono-historia",
+   "sitio": "Milenio"
+  },
+  {
+   "v": "Los arcos del corredor rodean tres de los cuatro lados de la planta alta",
+   "fuente": "https://www.mexicodesconocido.com.mx/la-aduana-maritima-de-tampico-tamaulipas.html",
+   "sitio": "México Desconocido"
+  },
+  {
+   "v": "Frontones con un ojo de buey al centro",
+   "fuente": "https://www.edemx.com/site/antigua-aduana-maritima-de-tampico",
+   "sitio": "Edificios de México"
+  }
+ ],
+ "historia": {
+  "v": "Una reseña oficial dice que las columnas y la herrería llegaron de Francia y el ladrillo de Inglaterra. El historiador Octavio Herrera Pérez documenta otra versión: ladrillo de Monterrey y hierro ornamental de Chicago.",
+  "fuente": "https://amp.milenio.com/estados/restauran-aduana-tampico-20-anos-abandono-historia",
+  "sitio": "Milenio"
+ }
+}
