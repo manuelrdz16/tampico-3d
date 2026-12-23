@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "palacio-municipal",
+  "name": "Palacio Municipal de Tampico",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.858328,
+    22.216012
+  ],
+  "height_m": 17.3,
+  "height_source": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "piedra",
+    "1": "sillar",
+    "2": "moldura",
+    "3": "carpinteria",
+    "4": "vidrio",
+    "5": "escalinata",
+    "6": "hierro",
+    "7": "bronce",
+    "8": "azotea"
+  }
+}

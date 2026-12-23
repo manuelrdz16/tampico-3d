@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "espacio-cultural-metropolitano",
+  "name": "Espacio Cultural Metropolitano (METRO)",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.854058,
+    22.235119
+  ],
+  "height_m": 38.8,
+  "height_source": "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1365",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "piedra",
+    "1": "franja",
+    "2": "franja_oscura",
+    "3": "blanco",
+    "4": "vidrio",
+    "5": "azotea",
+    "6": "techo_curvo",
+    "7": "piso",
+    "8": "sombra"
+  }
+}

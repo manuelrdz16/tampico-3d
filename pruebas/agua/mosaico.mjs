@@ -1,0 +1,3 @@
+// Junta varias imágenes: node mosaico.mjs salida.png columnas a.png b.png ...
+import { createCanvas, loadImage } from '@napi-rs/canvas'; import fs from 'node:fs';
+const [s, c, ...f] = process.argv.slice(2), im = await Promise.all(f.map((x) => loadImage(x))), w = im[0].width, h = im[0].height, k = +c, cv = createCanvas(w * k, h * Math.ceil(f.length / k)), x = cv.getContext('2d'); im.forEach((m, i) => { x.drawImage(m, (i % k) * w, Math.floor(i / k) * h); x.fillStyle = '#fff'; x.font = '18px sans-serif'; x.fillText(f[i].split('/').pop(), (i % k) * w + 8, Math.floor(i / k) * h + 20); }); fs.writeFileSync(s, cv.toBuffer('image/png'));

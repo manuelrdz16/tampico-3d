@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "edificio-la-luz",
+  "name": "Edificio de la Luz",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.85702,
+    22.212721
+  ],
+  "height_m": 25,
+  "height_source": "https://www.milenio.com/politica/comunidad/edificio-luz-tampico-103-anos-historia",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "piedra",
+    "1": "sillar",
+    "2": "moldura",
+    "3": "vidrio",
+    "4": "carpinteria",
+    "5": "hierro",
+    "6": "portico",
+    "7": "azotea"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "estadio-tamaulipas",
+  "name": "Estadio Tamaulipas",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.850854,
+    22.279994
+  ],
+  "height_m": 34,
+  "height_source": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "celeste",
+    "1": "celeste_fuerte",
+    "2": "blanco",
+    "3": "butaca",
+    "4": "concreto",
+    "5": "cesped",
+    "6": "torre",
+    "7": "sombra"
+  }
+}

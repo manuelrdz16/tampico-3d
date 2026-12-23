@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "aduana-maritima",
+  "name": "Antigua Aduana Marítima",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.857619,
+    22.211086
+  ],
+  "height_m": 22.9,
+  "height_source": "https://dialnet.unirioja.es/descarga/articulo/7433664.pdf",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "ladrillo",
+    "1": "lamina",
+    "2": "hierro",
+    "3": "canalon",
+    "4": "piedra",
+    "5": "madera",
+    "6": "vidrio",
+    "7": "crema",
+    "8": "piso"
+  }
+}

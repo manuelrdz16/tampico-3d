@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "piramide-las-flores",
+  "name": "Pirámide de Las Flores",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.876821,
+    22.249497
+  ],
+  "height_m": 11,
+  "height_source": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "lamina",
+    "1": "translucida",
+    "2": "lamina_interior",
+    "3": "armadura",
+    "4": "muro",
+    "5": "tierra",
+    "6": "cal",
+    "7": "adoquin",
+    "8": "reja"
+  }
+}

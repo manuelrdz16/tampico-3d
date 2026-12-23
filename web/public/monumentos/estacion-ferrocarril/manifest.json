@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "estacion-ferrocarril",
+  "name": "Antigua Estación de Ferrocarril de Tampico",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.856803,
+    22.211821
+  ],
+  "height_m": 13.8,
+  "height_source": "https://sic.cultura.gob.mx/ficha.php?table=fnme&table_id=255",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "muro",
+    "1": "teja",
+    "2": "zocalo",
+    "3": "carpinteria",
+    "4": "vidrio",
+    "5": "hierro",
+    "6": "azotea",
+    "7": "losa"
+  }
+}

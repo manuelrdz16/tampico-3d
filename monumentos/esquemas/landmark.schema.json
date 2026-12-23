@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Monumento de México 3D",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "name", "city_id", "center", "height_m", "height_source", "author", "license", "units", "up", "base_y", "lod0", "lod1", "attributes", "panels"],
+  "$defs": {"id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}, "text": {"type": "string", "pattern": "\\S"}},
+  "properties": {
+    "version": {"const": 1},
+    "id": {"$ref": "#/$defs/id"},
+    "name": {"$ref": "#/$defs/text"},
+    "city_id": {"$ref": "#/$defs/id"},
+    "center": {"$ref": "city.schema.json#/properties/center"},
+    "height_m": {"type": "number", "exclusiveMinimum": 0},
+    "height_source": {"type": "string", "format": "uri", "pattern": "^https://\\S+$"},
+    "author": {"$ref": "#/$defs/text"},
+    "license": {"enum": ["MIT", "CC-BY-4.0", "CC0-1.0"]},
+    "units": {"const": "m"},
+    "up": {"const": "Y"},
+    "base_y": {"const": 0},
+    "lod0": {"const": "lod0.glb"},
+    "lod1": {"const": "lod1.glb"},
+    "attributes": {"const": ["NORMAL", "_PANEL"]},
+    "panels": {"type": "object", "minProperties": 1, "propertyNames": {"pattern": "^(0|[1-9][0-9]*)$"}, "additionalProperties": {"$ref": "#/$defs/text"}}
+  }
+}

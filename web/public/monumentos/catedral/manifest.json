@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "catedral",
+  "name": "Catedral de la Inmaculada Concepción",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.85741,
+    22.216414
+  ],
+  "height_m": 44.5,
+  "height_source": "https://es.wikipedia.org/wiki/Catedral_de_Tampico",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "cantera",
+    "1": "sillar",
+    "2": "cornisa",
+    "3": "cupula",
+    "4": "encalado",
+    "5": "vidrio",
+    "6": "mosaico",
+    "7": "esmalte",
+    "8": "mandorla",
+    "9": "madera"
+  }
+}

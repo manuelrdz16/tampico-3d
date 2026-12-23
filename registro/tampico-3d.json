@@ -1,0 +1,16 @@
+{
+  "id": "tampico-3d",
+  "name": "Tampico 3D",
+  "state": "Tamaulipas",
+  "kind": "atlas",
+  "center": [-97.8574, 22.2159],
+  "summary": "Tampico, Ciudad Madero y el sur de Altamira en 3D, entre el Pánuco, las lagunas y el Golfo, con agua que responde al viento y a la luz, 12 monumentos con giro de 360 grados, buscador, sol por hora y datos abiertos.",
+  "stats": {"edificios 3D": "266,731", "monumentos": "12", "capas de datos": "10"},
+  "engine": "MapLibre + Three.js",
+  "live_url": "https://manuelrdz16.github.io/tampico-3d/",
+  "repo_url": "https://github.com/manuelrdz16/tampico-3d",
+  "author": {"name": "manuelrdz16", "handle": "@manuelrdz16", "github": "https://github.com/manuelrdz16"},
+  "data_sources": ["OpenStreetMap", "Overture Maps", "Google Open Buildings", "INEGI", "Copernicus DEM", "Copernicus Sentinel-2", "JRC Global Surface Water", "ESA WorldCover", "Meta y WRI"],
+  "license": "Código MIT, modelos CC BY 4.0. Cada fuente conserva sus términos.",
+  "status": "beta"
+}

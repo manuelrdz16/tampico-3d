@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "rueda-tampico",
+  "name": "La Rueda de Tampico",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.859204,
+    22.229941
+  ],
+  "height_m": 50,
+  "height_source": "https://www.elmanana.com/tamaulipas/tampico/se-eterniza-construccion-de-la-rueda-de-la-fortuna/5551795",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "acero",
+    "1": "disco",
+    "2": "vinil_verde",
+    "3": "vinil_rosa",
+    "4": "vidrio",
+    "5": "naranja",
+    "6": "plataforma",
+    "7": "piso"
+  }
+}

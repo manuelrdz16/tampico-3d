@@ -1,0 +1,8 @@
+*.log
+__pycache__/
+node_modules/
+pruebas/agua/salida/
+pruebas/salida/
+web/dist/
+pruebas/demo/
+registro/PR.md

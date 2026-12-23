@@ -1,0 +1,202 @@
+[
+ {
+  "id": "catedral",
+  "nombre": "Catedral de la Inmaculada Concepción",
+  "centro": [
+   -97.85741,
+   22.216414
+  ],
+  "altura_m": 49,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://es.wikipedia.org/wiki/Catedral_de_Tampico",
+  "anio": 1841,
+  "frase": "Su nave cayó en 1917 y un rayo derribó una torre; el dinero del petróleo la levantó de nuevo.",
+  "fuente_frase": "https://www.milenio.com/estados/catedral-tampico-construida-gracias-bonanza-petroleo",
+  "huellas": [
+   "f4982329-3f04-418a-ba03-c53e7625a4b7"
+  ]
+ },
+ {
+  "id": "kiosco-plaza-de-armas",
+  "nombre": "Quiosco de la Plaza de Armas, El Pulpo",
+  "centro": [
+   -97.857743,
+   22.21577
+  ],
+  "altura_m": 15.5,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://foodandpleasure.com/lugares-bonitos-de-tampico",
+  "anio": 1945,
+  "frase": "Ocho contrafuertes ondulados le dieron el apodo de Pulpo Rosa desde que abrió en noviembre de 1945.",
+  "fuente_frase": "https://foodandpleasure.com/lugares-bonitos-de-tampico",
+  "huellas": [
+   "05496b57-b9c3-4aef-a9b8-3227a960d6d9"
+  ]
+ },
+ {
+  "id": "aduana-maritima",
+  "nombre": "Antigua Aduana Marítima",
+  "centro": [
+   -97.857619,
+   22.211086
+  ],
+  "altura_m": 17,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://www.mexicodesconocido.com.mx/la-aduana-maritima-de-tampico-tamaulipas.html",
+  "anio": 1902,
+  "frase": "Porfirio Díaz la inauguró el 16 de octubre de 1902; se armó con hierro fundido y ladrillo inglés llegado como lastre de barco.",
+  "fuente_frase": "https://www.mexicodesconocido.com.mx/la-aduana-maritima-de-tampico-tamaulipas.html",
+  "huellas": [
+   "221e171a-41c0-4dfe-bfd8-4a9dfd44fecd"
+  ]
+ },
+ {
+  "id": "puente-tampico",
+  "nombre": "Puente Tampico",
+  "centro": [
+   -97.837149,
+   22.228412
+  ],
+  "altura_m": 119,
+  "altura_tipo": "publicada",
+  "altura_fuente": "https://ri.uaemex.mx/bitstream/handle/20.500.11799/64960/Tesis%20maestr%c3%ada_Lorena.pdf?isAllowed=y&sequence=6",
+  "anio": 1988,
+  "frase": "Cruza el Pánuco con un claro de 360 metros y deja pasar barcos bajo una calzada a 55 metros sobre el río.",
+  "fuente_frase": "https://www.gob.mx/capufe/articulos/conectando-a-mexico-a-traves-de-sus-puentes-puente-tampico",
+  "huellas": []
+ },
+ {
+  "id": "faro-ciudad-madero",
+  "nombre": "Faro de la Barra, Ciudad Madero",
+  "centro": [
+   -97.79475,
+   22.263723
+  ],
+  "altura_m": 40,
+  "altura_tipo": "publicada",
+  "altura_fuente": "https://www.ibiblio.org/lighthouse/mxtm.htm",
+  "anio": 1883,
+  "frase": "Torre de hierro fabricada en Pittsburgh que Porfirio Díaz inauguró el 5 de febrero de 1883.",
+  "fuente_frase": "https://elmirador.sct.gob.mx/los-suenos-del-mar/antiguos-faros-de-mexico",
+  "huellas": []
+ },
+ {
+  "id": "espacio-cultural-metropolitano",
+  "nombre": "Espacio Cultural Metropolitano (METRO)",
+  "centro": [
+   -97.854058,
+   22.235119
+  ],
+  "altura_m": 31,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1365",
+  "anio": 2003,
+  "frase": "Eduardo Terrazas lo diseñó junto a la Laguna del Carpintero, y en 2003 devolvió a la ciudad un gran teatro tras medio siglo sin uno.",
+  "fuente_frase": "https://www.milenio.com/cultura/metro-tampico-celebra-21-anos-historia-cultural",
+  "huellas": [
+   "94a376d8-59aa-48e2-a88d-2933868f9fb3"
+  ]
+ },
+ {
+  "id": "rueda-tampico",
+  "nombre": "La Rueda de Tampico",
+  "centro": [
+   -97.859165,
+   22.229915
+  ],
+  "altura_m": 50,
+  "altura_tipo": "publicada",
+  "altura_fuente": "https://www.elmanana.com/tamaulipas/tampico/se-eterniza-construccion-de-la-rueda-de-la-fortuna/5551795",
+  "anio": 2023,
+  "frase": "Gira junto a la laguna con 32 góndolas, y por superstición ninguna lleva el número 13.",
+  "fuente_frase": "https://www.posta.com.mx/tamaulipas/la-supersticion-que-rodea-a-la-rueda-de-la-fortuna-de-tampico/vl2080307",
+  "huellas": [
+   "b6747420-76c6-4b1c-92ec-93bb21bb83fa"
+  ]
+ },
+ {
+  "id": "piramide-las-flores",
+  "nombre": "Pirámide de Las Flores",
+  "centro": [
+   -97.876828,
+   22.249495
+  ],
+  "altura_m": 6,
+  "altura_tipo": "publicada",
+  "altura_fuente": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+  "anio": 1000,
+  "frase": "Montículo huasteco de tierra, cal y arena, sin piedra: es el único que queda de más de veinte.",
+  "fuente_frase": "https://www.inah.gob.mx/zonas/zona-arqueologica-piramide-las-flores",
+  "huellas": [
+   "e86372f6-db5d-4149-8627-4e13d9abc3a9"
+  ]
+ },
+ {
+  "id": "estadio-tamaulipas",
+  "nombre": "Estadio Tamaulipas",
+  "centro": [
+   -97.850788,
+   22.279992
+  ],
+  "altura_m": 17,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://es.wikipedia.org/wiki/Estadio_Tamaulipas",
+  "anio": 1966,
+  "frase": "La frontera entre Tampico y Ciudad Madero cruza justo por la media cancha.",
+  "fuente_frase": "https://elpais.com/mexico/2026-05-15/el-estadio-tamaulipas-una-cancha-de-futbol-partida-entre-dos-ciudades.html",
+  "huellas": [
+   "d67cb0fb-7225-4a76-a05e-6e88ab1995ae"
+  ]
+ },
+ {
+  "id": "edificio-la-luz",
+  "nombre": "Edificio de la Luz",
+  "centro": [
+   -97.85702,
+   22.212721
+  ],
+  "altura_m": 25,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://www.milenio.com/politica/comunidad/edificio-luz-tampico-103-anos-historia",
+  "anio": 1918,
+  "frase": "Sede de la compañía de luz y tranvías; fue el primer edificio del puerto con armazón de hierro.",
+  "fuente_frase": "https://www.milenio.com/politica/comunidad/edificio-luz-tampico-103-anos-historia",
+  "huellas": [
+   "e007ef80-1a0a-4023-a4db-e92b1dd9b460"
+  ]
+ },
+ {
+  "id": "palacio-municipal",
+  "nombre": "Palacio Municipal de Tampico",
+  "centro": [
+   -97.858328,
+   22.216012
+  ],
+  "altura_m": 16.5,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://libros.uat.edu.mx/index.php/librosuat/catalog/download/23/13/49?inline=1",
+  "anio": 1933,
+  "frase": "Dos ciclones en septiembre de 1933 suspendieron su inauguración.",
+  "fuente_frase": "https://tampico.gob.mx/palacio-municipal",
+  "huellas": [
+   "6457fe29-c3dc-4644-a9e7-e0daa4d2e4d8"
+  ]
+ },
+ {
+  "id": "estacion-ferrocarril",
+  "nombre": "Antigua Estación de Ferrocarril",
+  "centro": [
+   -97.856803,
+   22.211821
+  ],
+  "altura_m": 13,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://sic.cultura.gob.mx/ficha.php?table=fnme&table_id=255",
+  "anio": 1935,
+  "frase": "Reemplazó a la estación que arrasó el huracán de 1933; su último tren de pasajeros salió en junio de 1993.",
+  "fuente_frase": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_de_Tampico",
+  "huellas": [
+   "cf430e02-1dbd-4fa5-b71b-7cdad137de9e"
+  ]
+ }
+]

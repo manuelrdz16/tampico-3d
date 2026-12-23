@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "kiosco-plaza-de-armas",
+  "name": "Quiosco de la Plaza de Armas (El Pulpo)",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.857743,
+    22.21577
+  ],
+  "height_m": 16.8,
+  "height_source": "https://foodandpleasure.com/lugares-bonitos-de-tampico",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "rosa",
+    "1": "rosaclaro",
+    "2": "rosaoscuro",
+    "3": "azul",
+    "4": "dorado",
+    "5": "junta",
+    "6": "hierro",
+    "7": "planta",
+    "8": "talavera"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "puente-tampico",
+  "name": "Puente Tampico",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.8371445,
+    22.2284181
+  ],
+  "height_m": 124.51,
+  "height_source": "https://www.edemx.com/site/puente-de-tampico",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "concreto",
+    "1": "concreto_claro",
+    "2": "asfalto",
+    "3": "barandal",
+    "4": "tirantes",
+    "5": "luminarias",
+    "6": "senalamiento",
+    "7": "luces"
+  }
+}

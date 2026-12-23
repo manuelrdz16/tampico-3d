@@ -1,0 +1,20 @@
+// Tarjetas de detalle: monumento, edificio o punto buscado.
+import { icono } from './iconos.js';
+import { USOS } from './capas.js';
+export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const num = (n, d = 0) => Number(n).toLocaleString('es-MX', { maximumFractionDigits: d });
+const seguro = u => /^https?:\/\//.test(u ?? '') ? u : null;
+export const enlace = (u, t) => seguro(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+export const dominio = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'fuente'; } };
+const cabeza = t => `<div class="cabeza"><h2>${esc(t)}</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">${icono('cerrar')}</button></div>`;
+const anio = f => f.id === 'piramide-las-flores' ? 'Entre 1000 y 1250' : f.anio;
+export function deMonumento(f) {
+  const est = f.altura_tipo !== 'publicada';
+  return cabeza(f.nombre) + `<p class="frase">${esc(f.frase)}</p><dl class="datos"><dt>Año</dt><dd>${esc(anio(f))}</dd><dt>Altura</dt><dd>${num(f.altura_m, 1)} m${est ? ' aprox.' : ''}</dd></dl><button type="button" class="boton claro giro" data-giro aria-pressed="false">${icono('giro')}Girar 360</button><p class="nota">${est ? 'No hay altura publicada: se estimó con fotografías. ' : `Altura publicada en ${enlace(f.altura_fuente, dominio(f.altura_fuente))}. `}Fuente de la frase: ${enlace(f.fuente_frase, dominio(f.fuente_frase))}.</p>`;
+}
+const COMO = { 1: 'Medida en OpenStreetMap', 2: 'Estimación satelital de Google (2023)', 3: 'Supuesta, sin medición' };
+export function deEdificio(e) {
+  const a = e.anio ? (e.anio <= 2016 ? '2016 o antes' : String(e.anio)) : 'Sin dato';
+  return cabeza(e.nombre || (e.uso ? USOS[e.uso] : 'Edificio')) + `<dl class="datos"><dt>Altura</dt><dd>${num(e.altura, 1)} m${e.fuente === 1 ? '' : ' aprox.'}</dd><dt>Cómo se sabe</dt><dd>${COMO[e.fuente] ?? 'Sin dato'}</dd><dt>Uso</dt><dd>${e.uso ? USOS[e.uso] : 'Sin dato'}</dd><dt>Visto desde</dt><dd>${a}</dd><dt>Huella</dt><dd>${num(e.area)} m²</dd></dl><p class="nota">La forma en planta es dato. El color, las ventanas y las puertas son dibujo.</p>`;
+}
+export const deLugar = l => cabeza(l.n) + `<p class="nota">${esc(l.t.charAt(0).toUpperCase() + l.t.slice(1))}</p>`;

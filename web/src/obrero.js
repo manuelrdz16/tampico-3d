@@ -1,0 +1,134 @@
+// Hilo aparte: lee teselas vectoriales y arma mallas (edificios y agua). También resuelve qué edificio se tocó.
+import { VectorTile } from '@mapbox/vector-tile';
+import { PbfReader as Pbf } from 'pbf';
+import earcut from 'earcut';
+
+const guardadas = new Map(); // clave -> huellas para tocar
+const hex = h => [h >> 16 & 255, h >> 8 & 255, h & 255];
+// Muros: cremas, blancos, rosas, turquesas y ocres desvaídos por el sol y la brisa
+const MUROS = [[0xf2ead9, 16], [0xf6f3ec, 15], [0xe9dcc0, 12], [0xefd9b4, 8], [0xe8bfae, 7], [0xdd9f88, 4], [0xb9d9d2, 6], [0x8fc4bd, 3], [0xe2bd78, 5], [0xf1e2a6, 5], [0xc3d6de, 6], [0xcfcac0, 9], [0xc7dcc2, 3], [0xb9745a, 2], [0xd8cfe0, 1]].flatMap(([c, n]) => Array(n).fill(hex(c)));
+const TECHOS = [[0xcfcac0, 14], [0xdedad1, 11], [0xefece5, 9], [0xbdb8ae, 7], [0xc98570, 5], [0xb87460, 2], [0xb9c3c3, 4], [0xabb8aa, 1]].flatMap(([c, n]) => Array(n).fill(hex(c)));
+const NAVES = [[0xe4e5e2, 5], [0xd4d8d8, 4], [0xc2ccd2, 3], [0xe9e2d2, 3], [0xb7c6c9, 1]].flatMap(([c, n]) => Array(n).fill(hex(c)));
+const LAMINA = [[0xd9dcdb, 5], [0xc6cccd, 4], [0xe6e6e1, 4], [0xb6bfc2, 2], [0xa98f7d, 1]].flatMap(([c, n]) => Array(n).fill(hex(c)));
+const azar = n => { n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); n = Math.imul(n ^ n >>> 12, 0x297a2d39); return ((n ^ n >>> 15) >>> 0) / 4294967296; };
+const area = r => { let s = 0; for (let i = 0, n = r.length, j = n - 1; i < n; j = i++) s += (r[j].x - r[i].x) * (r[i].y + r[j].y); return s / 2; };
+
+class Crece { // arreglo tipado que crece solo
+  constructor(T, n) { this.T = T; this.a = new T(n); this.n = 0; }
+  cabe(k) { if (this.n + k > this.a.length) { const b = new this.T(Math.max(this.a.length * 2, this.n + k)); b.set(this.a); this.a = b; } }
+  fin() { return this.a.slice(0, this.n); }
+}
+function limpiar(r) { // quita puntos repetidos y casi alineados
+  const n = r.length - (r.length > 1 && r[0].x === r[r.length - 1].x && r[0].y === r[r.length - 1].y ? 1 : 0), s = [];
+  for (let i = 0; i < n; i++) { const p = r[i], a = s.length ? s[s.length - 1] : r[(i + n - 1) % n], b = r[(i + 1) % n], ux = p.x - a.x, uy = p.y - a.y, vx = b.x - p.x, vy = b.y - p.y, lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy); if (lu < .5) continue; if (lv > .5 && Math.abs(ux * vy - uy * vx) < .05 * lu * lv && ux * vx + uy * vy > 0) continue; s.push(p); }
+  return s;
+}
+function poligonos(anillos) { // exterior + huecos
+  const s = []; let signo = 0;
+  for (const r0 of anillos) { const r = limpiar(r0); if (r.length < 3) continue; const a = area(r); if (Math.abs(a) < 1) continue; if (!signo) signo = Math.sign(a); if (Math.sign(a) === signo) s.push([r]); else s[s.length - 1]?.push(r); }
+  return s;
+}
+// Tipos de fachada: 0 casa, 1 local con vivienda, 2 nave, 3 liso o tanque, 4 vidrio, 5 institucional, 6 departamentos
+function tipoFachada(u, h, m2, r, centro) {
+  if (u === 9) return 3; if (u === 3) return 2; if (u === 4 || u === 5 || u === 7) return 5; if (u === 6) return 3;
+  if (u === 10) return h > 14 ? 4 : 5; if (u === 8) return 6; if (u === 2) return h > 22 ? 4 : m2 > 1500 ? 2 : 1;
+  if (h > 30) return r < .45 ? 4 : 6; if (h > 11.5) return r < .75 ? 6 : 1; if (m2 > 900) return h < 13 ? 2 : 5; if (centro) return r < .72 ? 1 : 0; return r < .12 ? 1 : 0;
+}
+
+function edificios({ clave, bytes, S, x0, z0, lejos }) {
+  const capa = new VectorTile(new Pbf(new Uint8Array(bytes))).layers.edificios; if (!capa) return { vacia: true };
+  const X = capa.extent, m = S / X, m2u = m * m, P = new Crece(Int16Array, 1 << 17), Nn = new Crece(Int8Array, 1 << 17), M = new Crece(Int16Array, 1 << 17), C = new Crece(Uint8Array, 1 << 17), D = new Crece(Uint8Array, 1 << 17);
+  const I = [0, 1, 2, 3].map(() => new Crece(Uint32Array, 1 << 14)), tin = new Crece(Float32Array, 4096); let nv = 0, yMin = 1e9, yMax = -1e9;
+  const pie = { anillos: [], ini: [0], coord: new Crece(Int16Array, 1 << 16), caja: new Crece(Float32Array, 1 << 14), alto: new Crece(Float32Array, 8192), dato: [] };
+  const vert = (x, y, z, nx, ny, nz, u, L, h, v, col, cn, d0, d1, d2, d3) => {
+    for (const q of [P, Nn, M, C, D]) q.cabe(4); let i = P.n; const p = P.a, n = Nn.a, w = M.a, c = C.a, d = D.a; P.n = Nn.n = M.n = C.n = D.n = i + 4;
+    p[i] = x; p[i + 1] = y; p[i + 2] = z; n[i] = nx * 127; n[i + 1] = ny * 127; n[i + 2] = nz * 127; w[i] = u; w[i + 1] = L; w[i + 2] = h; w[i + 3] = v; c[i] = col[0]; c[i + 1] = col[1]; c[i + 2] = col[2]; c[i + 3] = cn; d[i] = d0; d[i + 1] = d1; d[i + 2] = d2; d[i + 3] = d3; return nv++;
+  };
+  const quad = (I, a, b, c, d) => { I.cabe(6); const i = I.a; let n = I.n; i[n++] = a; i[n++] = b; i[n++] = c; i[n++] = a; i[n++] = c; i[n++] = d; I.n = n; };
+  for (let f = 0; f < capa.length; f++) {
+    const e = capa.feature(f), p = e.properties; if (e.type !== 3) continue; const h = Math.max(2.4, +p.h || 3), b = +p.b || 0, id = +(p.i ?? e.id ?? f), us = +p.u || 0, fu = +p.f || 3, an = +p.a || 0;
+    for (const [k, poli] of poligonos(e.loadGeometry()).entries()) {
+      const ext = poli[0], A = Math.abs(area(ext)) * m2u, s = azar(id * 7 + k * 131 + 11), s2 = azar(id * 13 + 5), s3 = azar(id * 29 + 17); let cx = 0, cz = 0, ax = 1e9, az = 1e9, bx = -1e9, bz = -1e9;
+      for (const q of ext) { cx += q.x; cz += q.y; if (q.x < ax) ax = q.x; if (q.x > bx) bx = q.x; if (q.y < az) az = q.y; if (q.y > bz) bz = q.y; } cx /= ext.length; cz /= ext.length;
+      if (cx < 0 || cz < 0 || cx >= X || cz >= X) continue; // lo dibuja la tesela vecina, que también lo trae completo
+      const wx = x0 + cx * m, wz = z0 + cz * m, centro = Math.hypot(wx, wz - 150) < 850, t = tipoFachada(us, h, A, s2, centro);
+      const muro = t === 2 ? NAVES[s * NAVES.length | 0] : us === 9 ? [238, 238, 233] : t === 4 ? hex(s < .5 ? 0xb9c9cf : 0xd6d8d4) : MUROS[s * MUROS.length | 0];
+      let techo = t === 2 ? LAMINA[s3 * LAMINA.length | 0] : us === 9 ? [240, 240, 236] : TECHOS[s3 * TECHOS.length | 0];
+      if (p.c != null) { const c = hex(+p.c), q = A > 400 ? .8 : .45; techo = techo.map((v, i) => v * (1 - q) + c[i] * q); }
+      const menor = h < 9.5 && A < 1100 ? 128 : 0, d1 = (an ? Math.max(0, an - 2010) : 0) | menor, d2 = fu | t << 2, hd = Math.round(h * 10), yb = Math.round(b * 10), pret = us === 9 || lejos ? 0 : Math.round(10 * (h > 14 ? 1.1 : A > 60 ? .7 : .45));
+      if (b - 3 < yMin) yMin = b - 3; if (b + h > yMax) yMax = b + h;
+      const Q = I[lejos ? (cx >= X / 2 ? 1 : 0) + (cz >= X / 2 ? 2 : 0) : 0];
+      for (const [ri, r] of poli.entries()) { // muros
+        const sg = Math.sign(area(r)) * (ri ? -1 : 1), n = r.length;
+        for (let i = 0; i < n; i++) {
+          const a = r[i], q = r[(i + 1) % n], dx = q.x - a.x, dz = q.y - a.y, l = Math.hypot(dx, dz), L = Math.min(32000, Math.round(l * m * 10)); if (L < 2) continue;
+          // normal hacia afuera: con y hacia abajo en pantalla el signo del área decide el lado
+          const nx = dz / l * sg, nz = -dx / l * sg, rs = azar(id * 3 + i * 977 + ri * 31) * 255 | 0;
+          const v0 = vert(a.x, yb - 30, a.y, nx, 0, nz, 0, L, hd, -30, muro, s * 255, us, d1, d2, rs), v1 = vert(q.x, yb - 30, q.y, nx, 0, nz, L, L, hd, -30, muro, s * 255, us, d1, d2, rs), v2 = vert(q.x, yb + hd, q.y, nx, 0, nz, L, L, hd, hd, muro, s * 255, us, d1, d2, rs), v3 = vert(a.x, yb + hd, a.y, nx, 0, nz, 0, L, hd, hd, muro, s * 255, us, d1, d2, rs);
+          if (sg > 0) quad(Q, v1, v0, v3, v2); else quad(Q, v0, v1, v2, v3);
+        }
+      }
+      const plano = [], huecos = []; for (const [ri, r] of poli.entries()) { if (ri) huecos.push(plano.length / 2); for (const q of r) plano.push(q.x, q.y); }
+      const tri = earcut(plano, huecos.length ? huecos : null), v = nv; for (let i = 0; i < plano.length; i += 2) vert(plano[i], yb + hd - pret, plano[i + 1], 0, 1, 0, 0, 0, hd, hd - pret, techo, s * 255, us, d1, d2, 0);
+      Q.cabe(tri.length); for (let i = 0; i < tri.length; i += 3) { const a = tri[i], b1 = tri[i + 1], c = tri[i + 2], g = (plano[b1 * 2] - plano[a * 2]) * (plano[c * 2 + 1] - plano[a * 2 + 1]) - (plano[b1 * 2 + 1] - plano[a * 2 + 1]) * (plano[c * 2] - plano[a * 2]) > 0; Q.a[Q.n++] = v + a; Q.a[Q.n++] = v + (g ? c : b1); Q.a[Q.n++] = v + (g ? b1 : c); }
+      if (!lejos && us !== 9) { // tinacos sobre las casas y cubos de escalera en los edificios altos
+        if (h < 14 && t !== 2 && A > 35 && s2 < .62) { const q = ext[s3 * ext.length | 0], w = .28 + .2 * s; tin.cabe(4); tin.a[tin.n++] = (q.x + (cx - q.x) * w * 1.2) * m; tin.a[tin.n++] = b + h - pret / 10; tin.a[tin.n++] = (q.y + (cz - q.y) * w * 1.2) * m; tin.a[tin.n++] = s; }
+        if (A > 260 && t !== 3) { const n = Math.min(7, 1 + (A / 420 | 0)); for (let k = 0; k < n; k++) { const x = ax + (bx - ax) * (.12 + .76 * azar(id * 17 + k * 7)), y = az + (bz - az) * (.12 + .76 * azar(id * 23 + k * 13)); let d = false; for (let i = 0, j = ext.length - 1; i < ext.length; j = i++) if (ext[i].y > y !== ext[j].y > y && x < (ext[j].x - ext[i].x) * (y - ext[i].y) / (ext[j].y - ext[i].y) + ext[i].x) d = !d; if (d && Math.hypot(x - cx, y - cz) * m > 4) { tin.cabe(4); tin.a[tin.n++] = x * m; tin.a[tin.n++] = b + h - pret / 10; tin.a[tin.n++] = y * m; tin.a[tin.n++] = 2 + azar(id + k); } } }
+        if (h > 9 && A > 160 && t !== 2 && t !== 3) { const w = Math.min(4, Math.sqrt(A) * .16) / m, g = ext[1], o = ext[0], an2 = Math.atan2(g.y - o.y, g.x - o.x), ca = Math.cos(an2), sa = Math.sin(an2), y0 = yb + hd - pret, y1 = yb + hd + 26, e4 = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx + (i * ca - j * sa) * w, cz + (i * sa + j * ca) * w]);
+          for (let i = 0; i < 4; i++) { const a = e4[i], q = e4[(i + 1) % 4], l = Math.hypot(q[0] - a[0], q[1] - a[1]), nx = (q[1] - a[1]) / l, nz = -(q[0] - a[0]) / l; const v0 = vert(a[0], y0, a[1], nx, 0, nz, 0, 1, hd, hd, muro, s * 255, us, d1, 3 << 2 | fu, 0), v1 = vert(q[0], y0, q[1], nx, 0, nz, 1, 1, hd, hd, muro, s * 255, us, d1, 3 << 2 | fu, 0), v2 = vert(q[0], y1, q[1], nx, 0, nz, 1, 1, hd, hd, muro, s * 255, us, d1, 3 << 2 | fu, 0), v3 = vert(a[0], y1, a[1], nx, 0, nz, 0, 1, hd, hd, muro, s * 255, us, d1, 3 << 2 | fu, 0); quad(Q, v1, v0, v3, v2); }
+          const t4 = e4.map(q => vert(q[0], y1, q[1], 0, 1, 0, 0, 0, hd, hd, techo, s * 255, us, d1, d2, 0)); quad(Q, t4[3], t4[2], t4[1], t4[0]); if (b + h + 2.6 > yMax) yMax = b + h + 2.6; }
+      }
+      if (!lejos) { pie.coord.cabe(ext.length * 2); for (const q of ext) { pie.coord.a[pie.coord.n++] = q.x; pie.coord.a[pie.coord.n++] = q.y; } pie.ini.push(pie.coord.n / 2); pie.caja.cabe(4); pie.caja.a[pie.caja.n++] = ax * m; pie.caja.a[pie.caja.n++] = az * m; pie.caja.a[pie.caja.n++] = bx * m; pie.caja.a[pie.caja.n++] = bz * m; pie.alto.cabe(2); pie.alto.a[pie.alto.n++] = b; pie.alto.a[pie.alto.n++] = b + h; pie.dato.push(us | fu << 4 | (an ? an - 2010 : 0) << 8, id); if (p.n) (pie.nombres ??= {})[pie.dato.length / 2 - 1] = p.n; }
+    }
+  }
+  if (!nv) return { vacia: true };
+  if (!lejos) guardadas.set(clave, { x0, z0, m, ini: Uint32Array.from(pie.ini), coord: pie.coord.fin(), caja: pie.caja.fin(), alto: pie.alto.fin(), dato: Float64Array.from(pie.dato), nombres: pie.nombres });
+  const T = nv < 65536 ? Uint16Array : Uint32Array, total = I.reduce((a, q) => a + q.n, 0), idx = new T(total), partes = []; let o = 0; for (const q of I) { idx.set(q.a.subarray(0, q.n), o); partes.push(o, q.n); o += q.n; }
+  return { pos: P.fin(), nor: Nn.fin(), muro: M.fin(), col: C.fin(), dato: D.fin(), idx, partes, tinacos: tin.fin(), yMin, yMax, triangulos: total / 3, casas: lejos ? 0 : pie.dato.length / 2, extent: X };
+}
+
+const orillas = new Map();
+function agua({ bytes, S, clave, x0, z0 }) {
+  const O = [];
+  const capa = new VectorTile(new Pbf(new Uint8Array(bytes))).layers.agua; if (!capa) return { vacia: true };
+  const X = capa.extent, m = S / X, P = [], I = [];
+  for (let f = 0; f < capa.length; f++) {
+    const e = capa.feature(f); if (e.type !== 3 || e.properties.tipo === 'estanque') continue;
+    for (const poli of poligonos(e.loadGeometry())) { const q = [], hu = []; for (const [i, r] of poli.entries()) { if (i) hu.push(q.length / 2); if (clave) O.push(r.map(p => [p.x * m + x0, p.y * m + z0, p.x > 0 && p.y > 0 && p.x < X && p.y < X])); for (const p of r) q.push(Math.min(X, Math.max(0, p.x)), Math.min(X, Math.max(0, p.y))); } const t = earcut(q, hu.length ? hu : null), v = P.length / 3;
+      for (let i = 0; i < q.length; i += 2) P.push(q[i] * m, 0, q[i + 1] * m); for (let i = 0; i < t.length; i += 3) { const [a, b, c] = [t[i], t[i + 1], t[i + 2]], s = (q[b * 2] - q[a * 2]) * (q[c * 2 + 1] - q[a * 2 + 1]) - (q[b * 2 + 1] - q[a * 2 + 1]) * (q[c * 2] - q[a * 2]); if (Math.abs(s) < 1e-9) continue; if (s > 0) I.push(v + a, v + c, v + b); else I.push(v + a, v + b, v + c); } }
+  }
+  if (clave) orillas.set(clave, O); if (!I.length) return { vacia: true };
+  return { position: Float32Array.from(P), index: P.length / 3 < 65536 ? Uint16Array.from(I) : Uint32Array.from(I) };
+}
+
+/** Puntos cada 55 m sobre las orillas que tienen edificios cerca */
+function faroles({ claves }) {
+  const p = []; for (const c of claves) { const g = guardadas.get(c), O = orillas.get(c); if (!g || !O) continue; const n = g.dato.length / 2, celda = new Set(); for (let i = 0; i < n; i++) celda.add(Math.floor((g.caja[i * 4] + g.x0) / 70) * 4096 + Math.floor((g.caja[i * 4 + 1] + g.z0) / 70));
+    for (const r of O) { let s = 20; for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!a[2] || !b[2]) continue; while (s < L) { const x = a[0] + (b[0] - a[0]) * s / L, z = a[1] + (b[1] - a[1]) * s / L; s += 55; let v = 0; for (let u = -1; u < 2; u++) for (let w = -1; w < 2; w++) if (celda.has((Math.floor(x / 70) + u) * 4096 + Math.floor(z / 70) + w)) v++; if (v > 1) p.push(x, z); } s -= L; } } }
+  return { p: Float32Array.from(p) };
+}
+// Rayo contra prismas: primero la caja, luego la huella
+function tocar({ o, d, claves }) {
+  let mejor = Infinity, r = null;
+  for (const c of claves) {
+    const g = guardadas.get(c); if (!g) continue; const ox = o[0] - g.x0, oz = o[2] - g.z0, oy = o[1], n = g.dato.length / 2;
+    for (let i = 0; i < n; i++) {
+      const y0 = g.alto[i * 2], y1 = g.alto[i * 2 + 1]; let a = d[1] < 0 ? (y1 - oy) / d[1] : 0, b = d[1] < 0 ? (y0 - oy) / d[1] : 1e9; if (a < 0) a = 0; if (a >= mejor) continue;
+      const lim = (p, q, e0, e1) => { if (Math.abs(q) < 1e-9) { if (p < e0 || p > e1) b = -1; return; } let t0 = (e0 - p) / q, t1 = (e1 - p) / q; if (t0 > t1) [t0, t1] = [t1, t0]; if (t0 > a) a = t0; if (t1 < b) b = t1; };
+      lim(ox, d[0], g.caja[i * 4], g.caja[i * 4 + 2]); lim(oz, d[2], g.caja[i * 4 + 1], g.caja[i * 4 + 3]); if (a > b || a >= mejor) continue;
+      const i0 = g.ini[i], i1 = g.ini[i + 1], dentro = t => { const x = (ox + d[0] * t) / g.m, z = (oz + d[2] * t) / g.m; let s = false; for (let j = i0, k = i1 - 1; j < i1; k = j++) { const xi = g.coord[j * 2], zi = g.coord[j * 2 + 1], xk = g.coord[k * 2], zk = g.coord[k * 2 + 1]; if (zi > z !== zk > z && x < (xk - xi) * (z - zi) / (zk - zi) + xi) s = !s; } return s; };
+      let t = dentro(a + 1e-3) ? a : Infinity;
+      if (t === Infinity) for (let j = i0, k = i1 - 1; j < i1; k = j++) { const xk = g.coord[k * 2] * g.m, zk = g.coord[k * 2 + 1] * g.m, ex = g.coord[j * 2] * g.m - xk, ez = g.coord[j * 2 + 1] * g.m - zk, den = d[0] * ez - d[2] * ex; if (Math.abs(den) < 1e-9) continue; const tt = ((xk - ox) * ez - (zk - oz) * ex) / den, w = ((xk - ox) * d[2] - (zk - oz) * d[0]) / den; if (w >= 0 && w <= 1 && tt >= a && tt <= b && tt < t) t = tt; }
+      if (t < mejor) { mejor = t; r = [c, i]; }
+    }
+  }
+  if (!r) return null; const g = guardadas.get(r[0]), i = r[1], k = g.dato[i * 2], co = []; for (let j = g.ini[i]; j < g.ini[i + 1]; j++) co.push(g.coord[j * 2] * g.m + g.x0, g.coord[j * 2 + 1] * g.m + g.z0);
+  let A = 0; for (let j = 0, q = co.length - 2; j < co.length; q = j, j += 2) A += (co[q] - co[j]) * (co[q + 1] + co[j + 1]);
+  return { t: mejor, nombre: g.nombres?.[i], contorno: co, tapa: earcut(co), base: g.alto[i * 2], altura: g.alto[i * 2 + 1] - g.alto[i * 2], uso: k & 15, fuente: k >> 4 & 15, anio: k >> 8 ? (k >> 8) + 2010 : 0, id: g.dato[i * 2 + 1], area: Math.abs(A / 2) };
+}
+
+self.onmessage = ({ data: m }) => {
+  let r; try { r = m.tipo === 'edificios' ? edificios(m) : m.tipo === 'agua' ? agua(m) : m.tipo === 'faroles' ? faroles(m) : m.tipo === 'tocar' ? tocar(m) : m.tipo === 'soltar' ? void guardadas.delete(m.clave) : null; } catch (e) { r = { error: String(e?.stack ?? e) }; }
+  if (m.n == null) return; const t = []; if (r) for (const v of Object.values(r)) if (ArrayBuffer.isView(v)) t.push(v.buffer);
+  self.postMessage({ n: m.n, r }, t);
+};

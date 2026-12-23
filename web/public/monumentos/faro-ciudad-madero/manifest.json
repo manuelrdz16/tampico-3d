@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "faro-ciudad-madero",
+  "name": "Faro de la Barra",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.7946966,
+    22.2637233
+  ],
+  "height_m": 40,
+  "height_source": "https://www.gob.mx/cms/uploads/attachment/file/1098037/CF_Golfo_12082026.pdf",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "hierro_blanco",
+    "1": "oxido",
+    "2": "vidrio",
+    "3": "hueco",
+    "4": "concreto"
+  }
+}

@@ -1,0 +1,1132 @@
+{
+ "version": 1,
+ "bbox": [
+  0.2276111111111111,
+  0.4356483337726463,
+  0.2285,
+  0.43702970382497375
+ ],
+ "bbox_nota": "[x0, y0, x1, y1] Mercator normalizado 0..1, y0 = norte. u=(x-x0)/(x1-x0), v=(y-y0)/(y1-y0) con v=0 en la primera fila de la imagen.",
+ "bbox_lonlat": [
+  -98.06,
+  22.1,
+  -97.74,
+  22.56
+ ],
+ "centro": [
+  -97.8574,
+  22.2159
+ ],
+ "campo": {
+  "archivo": "agua_campo.png",
+  "ancho": 2048,
+  "alto": 3183,
+  "metros_por_pixel": 16.089,
+  "carga": "Usar premultiplyAlpha 'none' (createImageBitmap) y colorSpace lineal: G y B siguen ~100 m tierra adentro con A = 0. Filtro lineal, sin mipmaps en R.",
+  "R": "distancia a la orilla en metros reales (0..255, satura); rompeolas cuentan como orilla",
+  "G": "sqrt(F/F_tope), F = alcance eficaz del viento del ESE",
+  "B": "sqrt(F/F_tope), viento del norte",
+  "A": "fracción de agua",
+  "f_tope_m": 100000.0,
+  "recuperar": "F = f_tope_m * (valor/255)^2"
+ },
+ "viento": {
+  "brisa": {
+   "viene_de_grados": 110,
+   "ms_sugerido": 6,
+   "canal": "G"
+  },
+  "norte": {
+   "viene_de_grados": 5,
+   "ms_sugerido": 14,
+   "canal": "B"
+  },
+  "calma": {
+   "viene_de_grados": 110,
+   "ms_sugerido": 2,
+   "canal": "G"
+  },
+  "nota": "Los rumbos definen los canales. Las rapideces son valores de escena sugeridos, no mediciones."
+ },
+ "oleaje": {
+  "nota": "Oleaje limitado por alcance (JONSWAP), agua honda; en la orilla la profundidad manda más.",
+  "Hs_m": "0.0016 * sqrt(g*F/U^2) * U^2/g",
+  "Tp_s": "0.286 * (g*F/U^2)^(1/3) * U/g",
+  "g": 9.81
+ },
+ "flujo": {
+  "archivo": "agua_flujo.png",
+  "ancho": 2048,
+  "alto": 3183,
+  "R": "este (0..255 -> -1..1)",
+  "G": "norte (0..255 -> -1..1)",
+  "B": "rapidez relativa 0..1; 1 = percentil 98 del centro del cauce",
+  "ms_sugerido_en_1": 0.6,
+  "ms_nota": "0.6 m/s es un valor de escena supuesto, no un aforo",
+  "gasto_relativo_por_seccion": {
+   "panuco_-98.00": 10.0,
+   "panuco_-97.91": 10.0,
+   "tamesi_-97.96": 1.0,
+   "panuco_centro_-97.857": 11.0,
+   "boca_-97.79": 10.839
+  },
+  "proporcion_supuesta": [
+   10.0,
+   1.0
+  ],
+  "boca_ancho_m": 347,
+  "rapidez_boca_rel": 0.48,
+  "eje_boca": [
+   0.977,
+   0.215
+  ]
+ },
+ "color": {
+  "archivo": "agua_color.webp",
+  "ancho": 1024,
+  "alto": 1592,
+  "espacio": "sRGB",
+  "formula": "sRGB(reflectancia * 4.5); para volver a reflectancia: lineal / 4.5",
+  "fechas": [
+   "2025-10-17",
+   "2025-11-16",
+   "2025-12-26",
+   "2026-01-05",
+   "2026-01-15",
+   "2026-03-13",
+   "2026-12-01",
+   "2026-12-11"
+  ],
+  "ganancia": 4.5,
+  "reflectancia_RVA_mediana": {
+   "golfo_abierto": [
+    0.0113,
+    0.0384,
+    0.0472
+   ],
+   "costa_miramar": [
+    0.0199,
+    0.063,
+    0.06
+   ],
+   "pluma_boca": [
+    0.0445,
+    0.0816,
+    0.0646
+   ],
+   "panuco_centro": [
+    0.0541,
+    0.0855,
+    0.0528
+   ],
+   "tamesi": [
+    0.0345,
+    0.0659,
+    0.0284
+   ],
+   "pueblo_viejo": [
+    0.053,
+    0.0818,
+    0.0559
+   ],
+   "chairel": [
+    0.0195,
+    0.034,
+    0.0179
+   ],
+   "carpintero": [
+    0.0058,
+    0.021,
+    0.0068
+   ],
+   "champayan": [
+    0.0333,
+    0.0533,
+    0.0334
+   ]
+  },
+  "srgb": {
+   "golfo_abierto": [
+    64,
+    115,
+    127
+   ],
+   "costa_miramar": [
+    84,
+    145,
+    142
+   ],
+   "pluma_boca": [
+    124,
+    163,
+    147
+   ],
+   "panuco_centro": [
+    135,
+    167,
+    134
+   ],
+   "tamesi": [
+    110,
+    148,
+    100
+   ],
+   "pueblo_viejo": [
+    134,
+    163,
+    137
+   ],
+   "chairel": [
+    84,
+    109,
+    80
+   ],
+   "carpintero": [
+    45,
+    87,
+    49
+   ],
+   "champayan": [
+    108,
+    134,
+    108
+   ]
+  }
+ },
+ "color_lluvias": {
+  "archivo": "agua_color_lluvias.webp",
+  "nota": "Variante opcional: jul-oct, Pánuco café y pluma grande",
+  "fechas": [
+   "2024-09-17",
+   "2024-09-22",
+   "2025-10-12",
+   "2025-10-14",
+   "2025-10-17",
+   "2025-10-27",
+   "2026-09-29",
+   "2026-10-12"
+  ],
+  "ganancia": 4.5,
+  "reflectancia_RVA_mediana": {
+   "golfo_abierto": [
+    0.0079,
+    0.0211,
+    0.0306
+   ],
+   "costa_miramar": [
+    0.0217,
+    0.0575,
+    0.0557
+   ],
+   "pluma_boca": [
+    0.1096,
+    0.1122,
+    0.0822
+   ],
+   "panuco_centro": [
+    0.1231,
+    0.1145,
+    0.0807
+   ],
+   "tamesi": [
+    0.0298,
+    0.0508,
+    0.0361
+   ],
+   "pueblo_viejo": [
+    0.0512,
+    0.0752,
+    0.0553
+   ],
+   "chairel": [
+    0.0196,
+    0.0337,
+    0.025
+   ],
+   "carpintero": [
+    0.0148,
+    0.0324,
+    0.0199
+   ],
+   "champayan": [
+    0.033,
+    0.0537,
+    0.0408
+   ]
+  },
+  "srgb": {
+   "golfo_abierto": [
+    53,
+    87,
+    104
+   ],
+   "costa_miramar": [
+    88,
+    139,
+    137
+   ],
+   "pluma_boca": [
+    186,
+    188,
+    164
+   ],
+   "panuco_centro": [
+    196,
+    190,
+    162
+   ],
+   "tamesi": [
+    102,
+    131,
+    112
+   ],
+   "pueblo_viejo": [
+    132,
+    157,
+    137
+   ],
+   "chairel": [
+    84,
+    109,
+    94
+   ],
+   "carpintero": [
+    73,
+    107,
+    84
+   ],
+   "champayan": [
+    108,
+    135,
+    119
+   ]
+  }
+ },
+ "agua_elevada": {
+  "nota": "Cuerpos a más de 2.5 m de altura: el relieve NO baja a -2 ahí; el agua 3D a y=0 quedaría enterrada. Dibujarlos en 2D.",
+  "cuerpos": [
+   {
+    "lon": -97.81771,
+    "lat": 22.14228,
+    "nivel_m": 39.6,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.1
+   },
+   {
+    "lon": -97.8542,
+    "lat": 22.19476,
+    "nivel_m": 8.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.21
+   },
+   {
+    "lon": -97.83471,
+    "lat": 22.17162,
+    "nivel_m": 12.1,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.7
+   },
+   {
+    "lon": -97.8362,
+    "lat": 22.17249,
+    "nivel_m": 7.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.23
+   },
+   {
+    "lon": -97.82887,
+    "lat": 22.16913,
+    "nivel_m": 31.2,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.11
+   },
+   {
+    "lon": -98.05139,
+    "lat": 22.49286,
+    "nivel_m": 26.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.84
+   },
+   {
+    "lon": -98.04762,
+    "lat": 22.4897,
+    "nivel_m": 22.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.98
+   },
+   {
+    "lon": -98.04436,
+    "lat": 22.49072,
+    "nivel_m": 26.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.52
+   },
+   {
+    "lon": -98.0322,
+    "lat": 22.4867,
+    "nivel_m": 22.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.11
+   },
+   {
+    "lon": -98.03648,
+    "lat": 22.48864,
+    "nivel_m": 24.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.79
+   },
+   {
+    "lon": -98.02637,
+    "lat": 22.48626,
+    "nivel_m": 27.3,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.09
+   },
+   {
+    "lon": -98.02772,
+    "lat": 22.48615,
+    "nivel_m": 25.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.44
+   },
+   {
+    "lon": -98.02512,
+    "lat": 22.48521,
+    "nivel_m": 31.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.18
+   },
+   {
+    "lon": -98.03614,
+    "lat": 22.49235,
+    "nivel_m": 24.6,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.29
+   },
+   {
+    "lon": -98.03537,
+    "lat": 22.49167,
+    "nivel_m": 24.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.21
+   },
+   {
+    "lon": -98.04329,
+    "lat": 22.497,
+    "nivel_m": 30.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 2.24
+   },
+   {
+    "lon": -98.05643,
+    "lat": 22.50065,
+    "nivel_m": 30.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.05
+   },
+   {
+    "lon": -98.05348,
+    "lat": 22.49854,
+    "nivel_m": 28.1,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.21
+   },
+   {
+    "lon": -98.05127,
+    "lat": 22.49772,
+    "nivel_m": 26.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 6.36
+   },
+   {
+    "lon": -98.05343,
+    "lat": 22.50156,
+    "nivel_m": 28.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.69
+   },
+   {
+    "lon": -98.04898,
+    "lat": 22.50795,
+    "nivel_m": 45.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 2.21
+   },
+   {
+    "lon": -98.05639,
+    "lat": 22.51945,
+    "nivel_m": 37.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 5.36
+   },
+   {
+    "lon": -98.00847,
+    "lat": 22.51577,
+    "nivel_m": 30.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.4
+   },
+   {
+    "lon": -98.00738,
+    "lat": 22.51696,
+    "nivel_m": 29.1,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.38
+   },
+   {
+    "lon": -98.0121,
+    "lat": 22.5197,
+    "nivel_m": 32.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.97
+   },
+   {
+    "lon": -98.0081,
+    "lat": 22.51825,
+    "nivel_m": 29.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.26
+   },
+   {
+    "lon": -98.0138,
+    "lat": 22.50094,
+    "nivel_m": 37.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 6.64
+   },
+   {
+    "lon": -98.00953,
+    "lat": 22.49669,
+    "nivel_m": 32.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.43
+   },
+   {
+    "lon": -98.0106,
+    "lat": 22.49752,
+    "nivel_m": 34.1,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.31
+   },
+   {
+    "lon": -98.0137,
+    "lat": 22.48501,
+    "nivel_m": 28.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.28
+   },
+   {
+    "lon": -97.98486,
+    "lat": 22.47258,
+    "nivel_m": 30.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 2.46
+   },
+   {
+    "lon": -98.00246,
+    "lat": 22.47429,
+    "nivel_m": 31.4,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.68
+   },
+   {
+    "lon": -97.99978,
+    "lat": 22.47726,
+    "nivel_m": 35.6,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.31
+   },
+   {
+    "lon": -97.99379,
+    "lat": 22.47654,
+    "nivel_m": 28.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.57
+   },
+   {
+    "lon": -97.99723,
+    "lat": 22.47687,
+    "nivel_m": 29.6,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.26
+   },
+   {
+    "lon": -97.99958,
+    "lat": 22.47834,
+    "nivel_m": 32.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.85
+   },
+   {
+    "lon": -98.0144,
+    "lat": 22.48016,
+    "nivel_m": 30.2,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.22
+   },
+   {
+    "lon": -98.04511,
+    "lat": 22.48039,
+    "nivel_m": 18.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 3.3
+   },
+   {
+    "lon": -98.0552,
+    "lat": 22.48143,
+    "nivel_m": 27.3,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.4
+   },
+   {
+    "lon": -98.04768,
+    "lat": 22.47794,
+    "nivel_m": 18.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.79
+   },
+   {
+    "lon": -98.04187,
+    "lat": 22.47939,
+    "nivel_m": 19.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.46
+   },
+   {
+    "lon": -98.04246,
+    "lat": 22.47707,
+    "nivel_m": 17.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.82
+   },
+   {
+    "lon": -98.04172,
+    "lat": 22.47498,
+    "nivel_m": 16.9,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.48
+   },
+   {
+    "lon": -98.05055,
+    "lat": 22.47369,
+    "nivel_m": 16.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.96
+   },
+   {
+    "lon": -98.05808,
+    "lat": 22.46793,
+    "nivel_m": 20.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.01
+   },
+   {
+    "lon": -98.01698,
+    "lat": 22.4551,
+    "nivel_m": 24.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.37
+   },
+   {
+    "lon": -97.9796,
+    "lat": 22.45688,
+    "nivel_m": 26.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.74
+   },
+   {
+    "lon": -97.98207,
+    "lat": 22.45346,
+    "nivel_m": 23.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.02
+   },
+   {
+    "lon": -97.98967,
+    "lat": 22.45195,
+    "nivel_m": 24.5,
+    "clase": "reservoir",
+    "nombre": null,
+    "ha": 0.86
+   },
+   {
+    "lon": -98.05544,
+    "lat": 22.4448,
+    "nivel_m": 11.3,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.45
+   },
+   {
+    "lon": -98.05595,
+    "lat": 22.44726,
+    "nivel_m": 13.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.57
+   },
+   {
+    "lon": -97.93667,
+    "lat": 22.3913,
+    "nivel_m": 12.2,
+    "clase": "water",
+    "nombre": "Fuente de Caballos de Mar",
+    "ha": 0.0
+   },
+   {
+    "lon": -97.91686,
+    "lat": 22.39791,
+    "nivel_m": 17.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.44
+   },
+   {
+    "lon": -97.91958,
+    "lat": 22.39797,
+    "nivel_m": 13.3,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.23
+   },
+   {
+    "lon": -97.92307,
+    "lat": 22.40515,
+    "nivel_m": 18.1,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.26
+   },
+   {
+    "lon": -97.9245,
+    "lat": 22.38738,
+    "nivel_m": 4.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 2.88
+   },
+   {
+    "lon": -97.90384,
+    "lat": 22.38095,
+    "nivel_m": 17.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.29
+   },
+   {
+    "lon": -97.89514,
+    "lat": 22.37772,
+    "nivel_m": 13.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 5.21
+   },
+   {
+    "lon": -97.89356,
+    "lat": 22.37428,
+    "nivel_m": 14.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 5.0
+   },
+   {
+    "lon": -97.90258,
+    "lat": 22.41956,
+    "nivel_m": 7.5,
+    "clase": "water",
+    "nombre": null,
+    "ha": 5.93
+   },
+   {
+    "lon": -97.9605,
+    "lat": 22.43591,
+    "nivel_m": 20.3,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.55
+   },
+   {
+    "lon": -97.96467,
+    "lat": 22.43999,
+    "nivel_m": 23.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 2.82
+   },
+   {
+    "lon": -97.95868,
+    "lat": 22.45377,
+    "nivel_m": 22.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.45
+   },
+   {
+    "lon": -97.96186,
+    "lat": 22.45365,
+    "nivel_m": 25.1,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.99
+   },
+   {
+    "lon": -97.9662,
+    "lat": 22.50992,
+    "nivel_m": 27.5,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.48
+   },
+   {
+    "lon": -97.96468,
+    "lat": 22.51963,
+    "nivel_m": 26.3,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.27
+   },
+   {
+    "lon": -97.89851,
+    "lat": 22.35609,
+    "nivel_m": 3.0,
+    "clase": "water",
+    "nombre": null,
+    "ha": 1.01
+   },
+   {
+    "lon": -97.88903,
+    "lat": 22.35126,
+    "nivel_m": 5.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.93
+   },
+   {
+    "lon": -97.89166,
+    "lat": 22.32332,
+    "nivel_m": 29.9,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.2
+   },
+   {
+    "lon": -97.89234,
+    "lat": 22.32293,
+    "nivel_m": 33.4,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.04
+   },
+   {
+    "lon": -97.89247,
+    "lat": 22.32294,
+    "nivel_m": 34.2,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.04
+   },
+   {
+    "lon": -97.8925,
+    "lat": 22.32311,
+    "nivel_m": 34.4,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.01
+   },
+   {
+    "lon": -97.89247,
+    "lat": 22.32328,
+    "nivel_m": 33.9,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.02
+   },
+   {
+    "lon": -97.89226,
+    "lat": 22.32341,
+    "nivel_m": 33.3,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.04
+   },
+   {
+    "lon": -97.89239,
+    "lat": 22.32344,
+    "nivel_m": 33.7,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.04
+   },
+   {
+    "lon": -97.89242,
+    "lat": 22.3236,
+    "nivel_m": 33.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.01
+   },
+   {
+    "lon": -97.89255,
+    "lat": 22.32279,
+    "nivel_m": 33.6,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.02
+   },
+   {
+    "lon": -97.89183,
+    "lat": 22.32231,
+    "nivel_m": 29.5,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.21
+   },
+   {
+    "lon": -97.89062,
+    "lat": 22.30068,
+    "nivel_m": 12.6,
+    "clase": "water",
+    "nombre": "Alberca tancol",
+    "ha": 0.25
+   },
+   {
+    "lon": -97.85616,
+    "lat": 22.31106,
+    "nivel_m": 5.0,
+    "clase": "water",
+    "nombre": "alberca",
+    "ha": 0.03
+   },
+   {
+    "lon": -97.85468,
+    "lat": 22.31337,
+    "nivel_m": 5.2,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.36
+   },
+   {
+    "lon": -97.85413,
+    "lat": 22.31854,
+    "nivel_m": 5.1,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.1
+   },
+   {
+    "lon": -97.85417,
+    "lat": 22.31736,
+    "nivel_m": 5.1,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.0
+   },
+   {
+    "lon": -97.82082,
+    "lat": 22.29925,
+    "nivel_m": 6.7,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.03
+   },
+   {
+    "lon": -97.82176,
+    "lat": 22.29067,
+    "nivel_m": 3.3,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.36
+   },
+   {
+    "lon": -97.80244,
+    "lat": 22.2747,
+    "nivel_m": 6.2,
+    "clase": "reservoir",
+    "nombre": null,
+    "ha": 0.35
+   },
+   {
+    "lon": -97.82302,
+    "lat": 22.27705,
+    "nivel_m": 3.5,
+    "clase": "water",
+    "nombre": "Laguna de Patos",
+    "ha": 5.83
+   },
+   {
+    "lon": -97.822,
+    "lat": 22.27894,
+    "nivel_m": 3.5,
+    "clase": "water",
+    "nombre": "Laguna de Patos",
+    "ha": 7.94
+   },
+   {
+    "lon": -97.83088,
+    "lat": 22.2782,
+    "nivel_m": 4.8,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.17
+   },
+   {
+    "lon": -97.88788,
+    "lat": 22.28142,
+    "nivel_m": 21.3,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.23
+   },
+   {
+    "lon": -97.84932,
+    "lat": 22.22716,
+    "nivel_m": 3.0,
+    "clase": "pond",
+    "nombre": "Chapotiadero",
+    "ha": 0.05
+   },
+   {
+    "lon": -97.88137,
+    "lat": 22.25794,
+    "nivel_m": 5.2,
+    "clase": "water",
+    "nombre": null,
+    "ha": 0.64
+   },
+   {
+    "lon": -97.82501,
+    "lat": 22.22721,
+    "nivel_m": 6.7,
+    "clase": "reservoir",
+    "nombre": "Presa",
+    "ha": 1.61
+   },
+   {
+    "lon": -97.95149,
+    "lat": 22.52603,
+    "nivel_m": 23.3,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.3
+   },
+   {
+    "lon": -98.0111,
+    "lat": 22.54488,
+    "nivel_m": 26.2,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.4
+   },
+   {
+    "lon": -98.00539,
+    "lat": 22.5392,
+    "nivel_m": 24.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 6.17
+   },
+   {
+    "lon": -98.01233,
+    "lat": 22.53775,
+    "nivel_m": 28.9,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.21
+   },
+   {
+    "lon": -98.01694,
+    "lat": 22.53789,
+    "nivel_m": 26.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 3.62
+   },
+   {
+    "lon": -98.01692,
+    "lat": 22.53453,
+    "nivel_m": 28.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 3.82
+   },
+   {
+    "lon": -98.01591,
+    "lat": 22.53257,
+    "nivel_m": 30.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 0.56
+   },
+   {
+    "lon": -98.05075,
+    "lat": 22.52244,
+    "nivel_m": 36.0,
+    "clase": "pond",
+    "nombre": null,
+    "ha": 1.98
+   }
+  ]
+ },
+ "satelite": {
+  "fechas": [
+   "2025-11-16",
+   "2026-01-05",
+   "2026-01-15",
+   "2026-12-01",
+   "2026-12-11"
+  ]
+ },
+ "fuentes": [
+  "Overture Maps / © colaboradores de OpenStreetMap (ODbL)",
+  "Contiene datos Copernicus Sentinel-2 modificados 2024-2026",
+  "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018"
+ ]
+}
