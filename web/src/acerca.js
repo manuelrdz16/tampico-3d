@@ -2,9 +2,9 @@
 export const ACERCA = `
 <p>Tampico 3D es un atlas abierto de Tampico, Ciudad Madero, Altamira y la orilla norte de Veracruz. Forma parte de la idea de <a href="https://github.com/CoyStan/mexico-3d" target="_blank" rel="noopener">México 3D</a>, donde cada ciudad publica su propio mapa.</p>
 <h3>Qué es dato</h3>
-<ul><li>La huella de cada edificio, el relieve, la orilla del agua, las calles y los nombres.</li><li>La altura, con su origen: medida en OpenStreetMap, estimada por satélite o supuesta. Toca un edificio para verlo.</li><li>La posición del sol a cada hora y fecha.</li></ul>
+<ul><li>La huella de cada edificio, el relieve, la orilla del agua, las calles y los nombres.</li><li>La altura, con su origen: medida en OpenStreetMap, estimada por satélite o supuesta. Toca un edificio para verlo.</li><li>La posición del sol a cada hora y fecha.</li><li>La planta de las escolleras, su corona de 10 metros, su altura de 5.2 y 4 metros y sus tres balizas, con el color y el ritmo de su luz: autoridad portuaria de Tampico y Cuaderno de Faros de la Marina, 2026.</li><li>Las pistas del aeropuerto. La principal mide 2,550 metros.</li></ul>
 <h3>Qué es dibujo</h3>
-<ul><li>Colores, ventanas, puertas, toldos, tinacos y luces de noche. No describen al edificio real.</li><li>La especie de los árboles. Su lugar y altura vienen de un mapa satelital.</li><li>Las olas, el cielo y las nubes. La dirección del viento es una de tres situaciones típicas.</li><li>El auto y la lancha. Las calles y las orillas por donde pasan son dato, pero sentidos viales, semáforos, tránsito y profundidad no están. No sirve para manejar ni para navegar de verdad.</li><li>La altura, las pilas y los barandales de los puentes chicos. Por dónde cruzan sí es dato.</li><li>Los monumentos se modelaron a mano con fotos y medidas públicas. Si dice "aprox.", la altura es estimada.</li></ul>
+<ul><li>Colores, ventanas, puertas, toldos, tinacos y luces de noche. No describen al edificio real.</li><li>La especie de los árboles. Su lugar y altura vienen de un mapa satelital.</li><li>Las olas, el cielo y las nubes. La dirección del viento es una de tres situaciones típicas.</li><li><b>Los barcos, las lanchas y los aviones son simulados.</b> No son posiciones reales ni horarios de nadie. Los barcos siguen el canal del río y los aviones usan la pista verdadera, pero cuántos pasan, a dónde van y sus colores son inventados. Pasan más seguido que en la vida real.</li><li>En las escolleras, el lugar de cada piedra y cada cubo, la gente, los puestos y los mapaches. El marciano de Miramar es una versión sencilla.</li><li>El auto y la lancha. Las calles y las orillas por donde pasan son dato, pero sentidos viales, semáforos, tránsito y profundidad no están. No sirve para manejar ni para navegar de verdad.</li><li>La altura, las pilas y los barandales de los puentes chicos. Por dónde cruzan sí es dato.</li><li>Los monumentos se modelaron a mano con fotos y medidas públicas. Si dice "aprox.", la altura es estimada.</li></ul>
 <h3>Lo que no es</h3>
 <p>No sirve para calcular inundaciones ni para construir. El relieve abierto tiene errores de varios metros y esta ciudad es muy baja.</p>
 <h3>Fuentes y licencias</h3>
@@ -17,7 +17,7 @@ export const ACERCA = `
 <li>Agua 1984 a 2021: JRC Global Surface Water, Comisión Europea.</li>
 <li>Cobertura del suelo: © ESA WorldCover 2021, CC BY 4.0.</li>
 <li>Población y altura de los árboles: Meta y World Resources Institute, CC BY 4.0.</li>
-<li>Cifras: INEGI, SEMAR, CAPUFE e INAH, citadas en cada tarjeta.</li>
+<li>Cifras: INEGI, SEMAR, CAPUFE e INAH, citadas en cada tarjeta. Escolleras: ASIPONA Tampico, julio de 2026. Balizas: Secretaría de Marina, agosto de 2026. Pista: OMA.</li>
 </ul>
 <h3>Programa</h3>
 <p>Código abierto con licencia MIT, escrito desde cero con MapLibre GL JS, Three.js y PMTiles. Los modelos de los monumentos usan CC BY 4.0. Tipografías Figtree y Bricolage Grotesque, SIL Open Font License. Todo se sirve desde este mismo sitio.</p>`;

@@ -222,7 +222,7 @@ void main(){
   }
   #endif
   if(dEsc<uAnchoEsc+40.){ float en=smoothstep(.3,1.,ex)*uRomp.x+uViento.z*.02, pul=.5+.5*sin(uRomp.z+texture(tRuido,p/63.).r*14.);
-    float an=3.5+en*6.5*(.35+.65*pul), k=texture(tRuido,p/19.+uRacha*3.).g*.6+texture(tRuido,p.yx/7.1).g*.4, q=1.-smoothstep(an*.15,an,d); esp+=smoothstep(.56-q*.6,.92-q*.55,k)*smoothstep(0.,.3,q)*min(1.,.2+en); }
+    float an=3.5+en*6.5*(.35+.65*pul), k=texture(tRuido,p/19.+uRacha*3.).g*.6+texture(tRuido,p.yx/7.1).g*.4, dE=min(d,max(dEsc-uAnchoEsc,0.)), q=1.-smoothstep(an*.15,an,dE); esp+=smoothstep(.56-q*.42,.95-q*.40,k)*smoothstep(0.,.3,q)*min(.8,.16+en); }
   if(espObs>.01){ float k=texture(tRuido,p/9.3-vel*uCorr.x*.4).g; esp+=smoothstep(.95-.75*min(espObs,1.),1.2-.6*min(espObs,1.),k+.12)*min(1.,.3+uViento.z*.05+rap)*.85; }
 
   #ifdef ESTELAS
@@ -232,7 +232,7 @@ void main(){
     float k0=9.81/(bb.x*bb.x), ta=ay/max(x,.5), q=1.-8.*ta*ta, dec=exp(-x/900.)*bb.w; 
     if(q>0.){ float rq=sqrt(q), ampK=.34*bb.x*min(bb.x,5.)/9.81*min(1.,5./bb.x)*min(1.,sqrt(bb.y/30.))*inversesqrt(1.+k0*x)*smoothstep(0.,.05,q)*(1.+1.4*exp(-q*9.));
       for(int j=0;j<2;j++){ float t=j==0?(1.-rq)/max(4.*ta,1e-3):(1.+rq)/max(4.*ta,1e-3); if(t>5.)continue; float c=inversesqrt(1.+t*t), sn=t*c, kk=k0/(c*c), ph=kk*(x*c+ay*sn);
-        float fi=exp(-cuad(kk*px*.45)), aa=ampK*(j==0?.55:1.)*exp(-kk*.35)*dec; vec2 dir=-b.zw*c+vec2(-b.w,b.z)*sn*sign(y); float g=-aa*kk*sin(ph+.785); s+=dir*g*fi; alt+=aa*cos(ph+.785)*fi; var+=.5*cuad(aa*kk)*(1.-fi*fi); } }
+        float fi=exp(-cuad(kk*px*.45)-cuad(kk*min(bb.y,30.)*.035)), aa=ampK*(j==0?.55:1.)*exp(-kk*.35)*dec; vec2 dir=-b.zw*c+vec2(-b.w,b.z)*sn*sign(y); float g=-aa*kk*sin(ph+.785); s+=dir*g*fi; alt+=aa*cos(ph+.785)*fi; var+=.5*cuad(aa*kk)*(1.-fi*fi); } }
     float wm=bb.z*(.42+.11*sqrt(x/bb.z)), nu=exp(-cuad(y/wm)), vj=exp(-x/(bb.y*2.6)); vec4 k1=texture(tRuido,vec2(x*.16-uT*.4,y)/43.), k2=texture(tRuido,vec2(x*.5,y*1.3)/17.3);
     float mz=k1.b*.55+k2.g*.35+k2.b*.25; esp+=nu*smoothstep(.70-.45*vj,1.0-.35*vj,mz)*min(1.,vj*1.5+.12)*.85*bb.w; s*=1.-.6*nu*exp(-x/700.); cap*=1.-.6*nu*exp(-x/700.); }
   #endif

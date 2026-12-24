@@ -2,6 +2,7 @@
 import { hay, plantilla } from './datos.js';
 import { LIMITES, aLonLat } from './marco.js';
 import { COSTA } from './costa.js';
+import { geojson as pistas } from './vida/pista.js';
 const NOMBRES = __FICHAS__.flatMap(f => [f.nombre, f.nombre.split(',')[0], f.nombre.replace(/ \(.*\)| de Tampico$/g, '')]).concat('Teatro Metropolitano de Tampico', 'Estación de Tampico', 'Catedral de Tampico', 'Rueda de la Fortuna');
 const T = ['Atlas Texto'], TB = ['Atlas Negrita'], TI = ['Atlas Cursiva'];
 const asfalto = (id, lejos, noche) => ['interpolate', ['linear'], ['zoom'], 18.6, lejos, 20, noche ? (id === 'local' ? '#8d7350' : '#94713f') : id === 'local' ? '#aaa8a3' : '#97999b']; // a ras de calle, el color del pavimento
@@ -42,6 +43,7 @@ export function crearEstilo({ satelite = false } = {}) {
     c.push({ id: 'vias-lecho', type: 'line', source: 'base', 'source-layer': 'vias', minzoom: 11, paint: { 'line-color': '#b9b0a5', 'line-width': ancho(11, .7, 16, 3, 19, 11) } }, { id: 'vias-durmientes', type: 'line', source: 'base', 'source-layer': 'vias', minzoom: 14.5, paint: { 'line-color': '#8f857a', 'line-width': ancho(14, .8, 16, 2.2, 19, 8), 'line-dasharray': [.35, .75] } });
     c.push({ id: 'limites', type: 'line', source: 'base', 'source-layer': 'limites', paint: { 'line-color': '#9a6b7d', 'line-width': ancho(9, .8, 14, 1.8), 'line-dasharray': [4, 2.5], 'line-opacity': .6 } });
   }
+  s.pista = { type: 'geojson', data: pistas(), maxzoom: 16, tolerance: .1 }; c.push({ id: 'pista', type: 'fill', source: 'pista', minzoom: 11, filter: ['match', ['get', 't'], ['blanco', 'amarillo'], false, true], paint: { 'fill-color': ['match', ['get', 't'], 'pista', '#8b8984', 'pista2', '#a19d95', 'margen', '#b3aea4', 'plataforma', '#c3bdb2', '#a9a59c'], 'fill-antialias': true } }, { id: 'pista-marcas', type: 'fill', source: 'pista', minzoom: 13.2, filter: ['match', ['get', 't'], ['blanco', 'amarillo'], true, false], paint: { 'fill-color': ['match', ['get', 't'], 'blanco', '#f6f3ea', '#e0b23c'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13.2, 0, 14, .95] } });
   c.push({ id: 'ancla', type: 'background', layout: v(false) }); // aquí entra la capa 3D
   c.push({ id: 'servicios', type: 'circle', source: 'servicios', layout: v(false), minzoom: 11, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2.2, 14, 5, 17, 9], 'circle-color': ['match', ['get', 't'], 'salud', '#d1495b', 'educacion', '#2b7a9b', 'educación', '#2b7a9b', 'cultura', '#c98a1b', 'transporte', '#6a5a8c', '#567'], 'circle-stroke-color': '#fffdf8', 'circle-stroke-width': 1.4 } });
   if (base) {

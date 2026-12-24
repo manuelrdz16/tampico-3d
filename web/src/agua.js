@@ -37,7 +37,7 @@ export class Agua {
       tA: v(null), tB: v(null), tC: v(null), tRuido: v(null), tCampo: v(null), tFlujo: v(null), tColor: v(null), tReflejo: v(null),
       uBbox: v(new THREE.Vector4(-1, -1, 1, 1)), uHayCampo: v(0), uAmp: v(new Float32Array(27)), uGiroA: v(giro(BANDAS[0])), uGiroB: v(giro(BANDAS[1])), uGiroC: v(giro(BANDAS[2])),
       uViento: v(new THREE.Vector4()), uRomp: v(new THREE.Vector4()), uCorr: v(new THREE.Vector4()), uRacha: v(new THREE.Vector2()), uLuzDir: v(new THREE.Vector3(0.3, 0.8, 0.5).normalize()), uLuzColor: v(new THREE.Color(3, 2.8, 2.5)), uAlto: v(new THREE.Color('#5b93c7')), uHoriz: v(new THREE.Color('#cfe0ea')),
-      uResplandor: v(new THREE.Color(0, 0, 0)), uAureola: v(new THREE.Vector4()), uNiebla: v(new THREE.Vector4(1, 1, 1, 0)), uOpacidad: v(1), uNoche: v(0), uSesgo: v(0), uT: v(0), uObst: v([]), uNObst: v(0), uEsc: v(Array.from({ length: 4 }, () => new THREE.Vector4())), uNEsc: v(0), uAnchoEsc: v(7), uNubes: v(new THREE.Vector4(1, 0, 0, 0)), uNubeColor: v(new THREE.Color(1, 1, 1)), uSolCielo: v(new THREE.Vector3(0, 1, 0)),
+      uResplandor: v(new THREE.Color(0, 0, 0)), uAureola: v(new THREE.Vector4()), uNiebla: v(new THREE.Vector4(1, 1, 1, 0)), uOpacidad: v(1), uNoche: v(0), uSesgo: v(0), uT: v(0), uObst: v([]), uNObst: v(0), uEsc: v(Array.from({ length: 4 }, () => new THREE.Vector4())), uNEsc: v(0), uAnchoEsc: v(10.8), uNubes: v(new THREE.Vector4(1, 0, 0, 0)), uNubeColor: v(new THREE.Color(1, 1, 1)), uSolCielo: v(new THREE.Vector3(0, 1, 0)),
       uMatReflejo: v(new THREE.Matrix4()), uRef: v(new THREE.Vector4()), uMalla: v(new THREE.Vector4()), uSigLuces: v(0.1), uLluvia: v(0), uBarco: v([new THREE.Vector4(), new THREE.Vector4()]), uBarcoB: v([new THREE.Vector4(), new THREE.Vector4()]), uCurva: v(new THREE.Vector2()),
     };
     this.texturas = { campo: texturas.campo ?? null, flujo: texturas.flujo ?? punto(128, 128, 0, 255), color: texturas.color ?? punto(104, 108, 82, 255), lluvias: texturas.colorLluvias ?? null }; this.meta = texturas.meta ?? {};
@@ -137,7 +137,7 @@ export class Agua {
     this._cambio = true; return this;
   }
   /** pilas: [{x, z, r}] en el agua (puentes, duques de alba). escolleras: [{x1, z1, x2, z2}] eje del rompeolas. Metros locales. */
-  fijarObstaculos({ pilas, escolleras, anchoEscollera = 14 } = {}) {
+  fijarObstaculos({ pilas, escolleras, anchoEscollera = 21.6 } = {}) {
     this.U.uAnchoEsc.value = anchoEscollera / 2;
     if (pilas) this.obstaculos = pilas; if (escolleras) { this.escolleras = escolleras; this._ponerEscolleras(); } return this;
   }

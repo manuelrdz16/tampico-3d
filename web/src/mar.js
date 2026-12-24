@@ -9,6 +9,7 @@ const modulos = import.meta.glob('./agua.js');
 const EJE = [[-97.842681, 22.231824], [-97.840648, 22.230788], [-97.838760, 22.229526], [-97.837149, 22.228412], [-97.835745, 22.227447], [-97.834076, 22.226324], [-97.832178, 22.225074]].map(([a, b]) => aLocal(a, b)), CENTRO = EJE[3];
 import { FAROLES } from './artes.js';
 const PUENTE = EJE.slice(1).flatMap((b, i) => { const a = EJE[i], L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.round(L / 40); return Array.from({ length: n }, (_, k) => { const t = k / n, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t; return { x, z, y: Math.max(8, 63 - Math.max(0, Math.hypot(x - CENTRO.x, z - CENTRO.z) - 60) * .047), color: '#ffd9a0', intensidad: 60 }; }); }).concat(FAROLES.map(([x, y, z]) => ({ x, y, z, color: '#ffd49a', intensidad: 34 })));
+const SIN_BARCO = { x: 0, z: 0, rumbo: 0, rapidez: 1, eslora: 1, manga: 1, fuerza: 0 };
 export class Mar {
   constructor({ calidad, niveles }) { this.calidad = calidad; this.niveles = niveles; this.t = new Map(); this.visible = false; this.listo = false; this.grupo = new THREE.Group(); this.grupo.name = 'mar'; this.alCambiar = () => { }; this.pidiendo = 0; const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), d = g.createRadialGradient(16, 16, 0, 16, 16, 16); d.addColorStop(0, 'rgba(255,240,210,1)'); d.addColorStop(.25, 'rgba(255,196,110,.9)'); d.addColorStop(1, 'rgba(255,160,60,0)'); g.fillStyle = d; g.fillRect(0, 0, 32, 32); this.faroles = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), size: 14, fog: false, color: '#ffd9a6', sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); this.faroles.frustumCulled = false; this.faroles.visible = false; this.faroles.renderOrder = 30; }
   async iniciar(renderer, estado) {
@@ -28,8 +29,10 @@ export class Mar {
     const f = this.faroles; f.visible = noche > .3; f.material.opacity = Math.min(1, noche * 1.3); if (!f.visible || !this.agua || this.alumbrando) return; const cl = (this.deseadas ?? []).filter(t => t.z === 14 && t.ve && this.t.get(t.clave)?.puesta).map(t => t.clave), k = cl.join(); if (k === this.claveFaroles) return; this.claveFaroles = k; this.alumbrando = true;
     try { const r = await pedir({ tipo: 'faroles', claves: cl }), l = [...PUENTE]; for (let i = 0; i < r.p.length; i += 2) l.push({ x: r.p[i], y: 7, z: r.p[i + 1], color: '#ffb45e', intensidad: 60 }); l.sort((a, b) => Math.hypot(a.x - foco.x, a.z - foco.z) - Math.hypot(b.x - foco.x, b.z - foco.z)); this.agua.fijarLuces(l.slice(0, 160)); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(l.flatMap(q => [q.x, q.y, q.z]), 3)); f.geometry.dispose(); f.geometry = g; this.alCambiar(); } catch (e) { console.warn('faroles', e); } this.alumbrando = false;
   }
-  /** Lancha en marcha: su estela. null la quita. */
-  barco(b) { const a = this.agua; if (!a) return; const m = a.mat; a.fijarBarcos(b ? [b] : []); if (a.mat !== m) this.asomar(); }
+  /** Estelas con olas: la de la lancha que se maneja y la del barco simulado más cercano. null la quita. Una vez usadas, el sombreador se queda listo para no trabarse al cambiar. */
+  barco(b) { this.suya = b; this.estelas(); }
+  barcoCercano(b) { this.ajena = b; this.estelas(); }
+  estelas() { const a = this.agua; if (!a || !(this.suya || this.ajena || this.conEstela)) return; this.conEstela = true; const m = a.mat; a.fijarBarcos([this.suya ?? SIN_BARCO, this.ajena ?? SIN_BARCO]); if (a.mat !== m) this.asomar(); }
   fijar(o) { this.estado = { ...this.estado, ...o }; this.agua?.fijar(o); }
   oculta(si) { this.apagada = si; if (this.agua) { this.visible = !si; this.grupo.visible = !si; } }
   actualizar(foco, dist, visible) {

@@ -16,8 +16,8 @@ const CAMARAS = { auto: [[9.6, 3.2, 1.2, 6, 4.2], [25, 11, 1, 8, 3], [-1.15, 1.4
 const pilas = PILAS.map(([a, b, r]) => ({ ...aLocal(a, b), r })), HORAS = [17.1, 18.6, 20.5, 8, 12.5], VUELTA = ['brisa', 'norte', 'calma'], NV = { brisa: 'Brisa', norte: 'Norte', calma: 'Calma' };
 
 export class Manejo {
-  constructor({ mapa, escena, relieve, mar, monumentos, puentes, api, alSalir }) {
-    Object.assign(this, { mapa, escena, mar, relieve, puentes, api, alSalir, activo: false, cam: 0, congelado: /[?&]congelado=1/.test(location.search) }); this.suelo = new Terreno({ relieve, mar, monumentos, puentes }); this.suelo.seco = true; this.ola = new Oleaje(BANDAS); this.grupo = new THREE.Group(); this.grupo.name = 'vehiculo'; this.uNoche = CIELO.uNoche; this.rocio = new Rocio(); this.sombra = sombra(); this.frustra = 0;
+  constructor({ mapa, escena, relieve, mar, monumentos, puentes, vida, api, alSalir }) {
+    Object.assign(this, { mapa, escena, mar, relieve, puentes, vida, api, alSalir, activo: false, cam: 0, congelado: /[?&]congelado=1/.test(location.search) }); this.suelo = new Terreno({ relieve, mar, monumentos, puentes }); this.suelo.seco = true; this.ola = new Oleaje(BANDAS); this.grupo = new THREE.Group(); this.grupo.name = 'vehiculo'; this.uNoche = CIELO.uNoche; this.rocio = new Rocio(); this.sombra = sombra(); this.frustra = 0;
     this.campo = { d: 40, ex: .3, cx: 0, cz: 0 }; this.E = new THREE.Euler(0, 0, 0, 'YXZ');
   }
   /** desde: [lon, lat, rumbo en grados] o null para empezar donde está la vista */
@@ -46,13 +46,13 @@ export class Manejo {
   }
   volver() { const v = this.v; if (this.tipo === 'auto') { const q = this.enCalle(v.x, v.z, v.h, 400); if (q) { v.poner(q.x, q.z, q.h, v.y); v.y = q.alto ?? this.suelo.piso(q.x, q.z, v.y); } } else { const q = this.suelo.aguaCerca(v.x, v.z, 30); if (q) v.poner(q.x, q.z, v.h); } }
   /** Orillas, tableros bajos y pilas cerca de la lancha */
-  estorbos(v) { const o = this.suelo.orillas, e = this.est; if (e && e.o === o && Math.hypot(v.x - e.x, v.z - e.z) < 25) return e.r; const T = this.puentes.topes, s = []; for (let i = 0; i < T.length; i += 4) if (Math.hypot(T[i] - v.x, T[i + 1] - v.z) < 90) s.push(T[i], T[i + 1], T[i + 2], T[i + 3]); const r = { orillas: s.length ? Float32Array.from([...o, ...s]) : o, pilas: [...pilas, ...this.puentes.pilas.filter(p => Math.hypot(p.x - v.x, p.z - v.z) < 90)] }; this.est = { o, x: v.x, z: v.z, r }; return r; }
+  estorbos(v) { const o = this.suelo.orillas, e = this.est; if (e && e.o === o && Math.hypot(v.x - e.x, v.z - e.z) < 25) return e.r; const T = this.puentes.topes, s = []; for (let i = 0; i < T.length; i += 4) if (Math.hypot(T[i] - v.x, T[i + 1] - v.z) < 90) s.push(T[i], T[i + 1], T[i + 2], T[i + 3]); for (const V = this.vida?.()?.topes ?? [], M = s, k = { i: 0 }; k.i < V.length; k.i += 4) if (Math.hypot(V[k.i] - v.x, V[k.i + 1] - v.z) < 130) M.push(V[k.i], V[k.i + 1], V[k.i + 2], V[k.i + 3]); const r = { orillas: s.length ? Float32Array.from([...o, ...s]) : o, pilas: [...pilas, ...this.puentes.pilas.filter(p => Math.hypot(p.x - v.x, p.z - v.z) < 90)] }; this.est = { o, x: v.x, z: v.z, r }; return r; }
   barco() { const v = this.v, k = this.tipo === 'lancha' ? lim((Math.abs(v.u) - .8) / 3, 0, 1) : 0; return { x: v.x, z: v.z, rumbo: v.h / G, rapidez: Math.max(1, Math.abs(v.u ?? 0)), eslora: 7, manga: 2.2, fuerza: k, curva: v.curva ?? 0 }; }
   /** Física de un cuadro. Con pocos cuadros por segundo da más pasos: el vehículo no se vuelve lento aunque el teléfono vaya justo. */
   avanzar(dt, mando) {
     const v = this.v, S = this.suelo; S.cargar(v.x, v.z); S.cercar(v.x, v.z); this.acum = Math.min(.3, this.acum + dt); const tA = this.escena.tAgua ?? 0; let mundo;
     if (this.tipo === 'auto') { mundo = { via: S.via(v.x, v.z, 30, 4, Math.sin(v.h), -Math.cos(v.h)), piso: S.piso, muros: S.muros, orillas: S.orillas, puente: S.enPuente(v) }; if (mundo.puente) mundo.via = S.carrilPuente(v.x, v.z); else if (v.v > 3 && mundo.via) this.anticipar(mundo); }
-    else { const c = this.campo = S.campo(v.x, v.z), w = VIENTOS[this.api.estado.viento], q = this.mar.agua; this.ola.preparar(q, c.ex, c.d, tA); const O = this.ola; mundo = { ola: (x, z) => O.altura(x, z) + (O.Hr > .02 ? O.playa(S.campo(x, z).d) : 0), viento: { x: w.dir[0], z: w.dir[1], U: w.U }, corriente: { x: c.cx, z: c.cz }, hondo: c.d, ...this.estorbos(v) }; }
+    else { const c = this.campo = S.campo(v.x, v.z), w = VIENTOS[this.api.estado.viento], q = this.mar.agua; this.ola.preparar(q, c.ex, c.d, tA); const O = this.ola; mundo = { ola: (x, z) => O.altura(x, z) + (O.Hr > .02 ? O.playa(S.campo(x, z).d) : 0), viento: { x: w.dir[0], z: w.dir[1], U: w.U }, corriente: { x: c.cx, z: c.cz }, hondo: c.d, ...this.estorbos(v) }; const T = this.vida?.()?.estorbos(v.x, v.z); if (T?.length) mundo.pilas = [...mundo.pilas, ...T]; }
     S.sobrePuente = mundo.via?.puente; const [B0, B1] = this.borde ??= [aLocal(LIMITES[0], LIMITES[3]), aLocal(LIMITES[2], LIMITES[1])];
     while (this.acum >= PASO) { this.acum -= PASO; v.paso(PASO, mando, mundo); v.x = lim(v.x, B0.x + 60, B1.x - 60); v.z = lim(v.z, B0.z + 60, B1.z - 60); }
     return mundo;
