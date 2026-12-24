@@ -20,23 +20,24 @@ export function chocar(p, r, segs, vel, rebote = .15, cuerpo = p) {
 export const desvio = (v, h) => { const a = giroCorto(Math.atan2(v.dx, -v.dz) - h), b = giroCorto(a + Math.PI); return Math.abs(a) < Math.abs(b) ? a : b; };
 
 // Velocidad máxima según la vía, en m/s: mayor, primaria, secundaria, local, andador, fuera de la calle
-export const TOPES = [31, 25, 20, 14.5, 7, 7.5];
+export const TOPES = [52, 44, 36, 26, 11, 13];
 export class Auto {
   constructor() { Object.assign(this, { tipo: 'auto', x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, v: 0, volante: 0, rueda: 0, cabeceo: 0, balanceo: 0, lomo: 0, lado: 0, golpe: 0, derrape: 0 }); }
   poner(x, z, h, y = 0) { Object.assign(this, { x, z, h, y, vx: 0, vz: 0, v: 0, volante: 0, cabeceo: 0, balanceo: 0 }); }
   /** mando: { giro -1..1, gas 0..1, freno 0..1, mano }. mundo: { via, piso(x,z,y), muros, orillas, puente } */
   paso(dt, mando, mundo) {
-    const via = mundo.via, enCalle = !!mundo.puente || !!via && via.d < via.w + 1.2, tope = (mundo.puente ? 24 : enCalle ? TOPES[via.c] : TOPES[5]) * (mundo.curva ?? 1);
+    const via = mundo.via, enCalle = !!mundo.puente || !!via && via.d < via.w + 1.2, tope = Math.min(mundo.puente ? 40 : enCalle ? TOPES[via.c] : TOPES[5], mundo.limite ?? 99);
     let sx = Math.sin(this.h), sz = -Math.cos(this.h), v = this.vx * sx + this.vz * sz, l = this.vx * -sz + this.vz * sx; const v0 = v; // l > 0: se va hacia la derecha
     const { gas, freno } = mando;
-    if (gas > 0) v += (v < 0 ? 9 : 6.2 * Math.max(0, 1 - v / tope)) * gas * dt;
-    if (v > tope) v -= Math.min(v - tope, 7 * dt);
-    if (freno > 0) v = v > .4 ? Math.max(0, v - 12 * freno * dt) : Math.max(-5, v - 3.5 * freno * dt);
+    if (gas > 0) v += (v < 0 ? 9 : 12.5 * Math.max(0, 1 - (v / tope) ** 2)) * gas * dt;
+    if (v > tope) v -= Math.min(v - tope, 13 * dt);
+    if (freno > 0) v = v > .4 ? Math.max(0, v - 19 * freno * dt) : Math.max(-7, v - 6 * freno * dt);
     if (!gas && !freno) v -= Math.sign(v) * Math.min(Math.abs(v), (1.3 + .012 * v * v) * dt);
     v -= Math.sin(Math.atan(this.lomo)) * 9.81 * .35 * dt * (gas || Math.abs(v) > .6 ? 1 : 0); // las cuestas se sienten
+    const cerrada = lim((Math.abs(mando.giro) - .35) / .65, 0, 1); if (v > 12) v -= cerrada * (v - 12) * 1.5 * dt; // al dar vuelta cerrada baja solo a una velocidad que sí gira
     // volante: a mayor velocidad, menos ángulo; límite de agarre lateral
-    const maxA = .62 / (1 + Math.pow(Math.abs(v) / 8.5, 1.35)), meta = lim(mando.giro, -1, 1) * maxA; this.volante += (meta - this.volante) * (1 - Math.exp(-dt * 9));
-    let r = v / 2.55 * Math.tan(this.volante); const agarre = mando.mano ? 13 : 8.5; if (Math.abs(r * v) > agarre) r = Math.sign(r) * agarre / Math.abs(v);
+    const maxA = .62 / (1 + Math.pow(Math.abs(v) / 10.5, 1.35)), meta = lim(mando.giro, -1, 1) * maxA; this.volante += (meta - this.volante) * (1 - Math.exp(-dt * 9));
+    let r = v / 2.55 * Math.tan(this.volante); const agarre = mando.mano ? 18 : 13; if (Math.abs(r * v) > agarre) r = Math.sign(r) * agarre / Math.abs(v);
     if (mando.mano && Math.abs(v) > 4) r *= 1.35;
     // ayuda: con el volante suelto sigue la calle y busca su carril derecho
     if (enCalle && Math.abs(mando.giro) < .12 && v > 3) {
@@ -67,10 +68,10 @@ export class Lancha {
   paso(dt, mando, mundo) {
     this.gas += (mando.gas - this.gas) * (1 - Math.exp(-dt * 3)); this.giro += (lim(mando.giro, -1, 1) - this.giro) * (1 - Math.exp(-dt * 5)); // el motor tarda en responder
     let { u, w } = this; const ab = Math.abs(u), planea = suave(5, 10.5, u);
-    u += (4.6 * this.gas - (mando.freno > 0 ? (u > .5 ? 3.4 : 1.6) * mando.freno : 0) - Math.sign(u) * (.055 * ab + (.0105 + .024 * (1 - planea) * suave(1.5, 6, ab)) * u * u)) * dt; if (u < -3.2) u = -3.2;
-    if (mundo.hondo < 7 && u > 3) u -= (u - 3) * 1.8 * dt * (1 - mundo.hondo / 7);
+    u += (9.6 * this.gas - (mando.freno > 0 ? (u > .5 ? 6.5 : 2.6) * mando.freno : 0) - Math.sign(u) * (.055 * ab + (.0105 + .024 * (1 - planea) * suave(1.5, 6, ab)) * u * u)) * dt; if (u < -4.5) u = -4.5;
+    if (mundo.hondo < 5 && u > 9) u -= (u - 9) * 1.8 * dt * (1 - mundo.hondo / 5); // junto a la orilla baja un poco, sin quedarse
     // guiñada: el chorro del motor y la quilla; a más velocidad, menos radio por comodidad
-    const auto = suave(.2, 4, ab) * Math.min(.95, 7.5 / Math.max(ab, 1)), rm = this.giro * (Math.sign(u || 1) * auto + .22 * this.gas); this.r += (rm - this.r) * (1 - Math.exp(-dt * 2.6));
+    const auto = suave(.2, 4, ab) * Math.min(1.05, 13 / Math.max(ab, 1)), rm = this.giro * (Math.sign(u || 1) * auto + .22 * this.gas); this.r += (rm - this.r) * (1 - Math.exp(-dt * 2.6));
     const vi = mundo.viento, sh = Math.sin(this.h), ch = Math.cos(this.h), deLado = vi.x * ch + vi.z * sh; this.r += deLado * vi.U * .00035 * (1 - planea) * dt * 6; // el viento abate la proa
     // al girar, la velocidad sigue recta y el casco derrapa
     const da = this.r * dt, u1 = u * Math.cos(da) + w * Math.sin(da), w1 = w * Math.cos(da) - u * Math.sin(da); this.h = giroCorto(this.h + da); u = u1; w = w1 * Math.exp(-dt * (1.5 + .16 * ab));
@@ -82,7 +83,7 @@ export class Lancha {
     // olas bajo proa, popa y bandas: el casco es un resorte amortiguado sobre ellas
     const pr = mundo.ola(this.x + s * 2.7, this.z + c * 2.7), po = mundo.ola(this.x - s * 2.6, this.z - c * 2.6), es = mundo.ola(this.x - c * 1, this.z + s * 1), bb = mundo.ola(this.x + c * 1, this.z - s * 1);
     const med = (pr + po + es + bb) / 4, yM = med + .17 * planea, dy = yM - this.y; this.vy += ((dy > -.15 ? dy * 46 : -9.81) - this.vy * (dy > -.15 ? 7.5 : .2)) * dt; this.y += this.vy * dt; // si la ola baja más rápido, la lancha vuela
-    const trim = .115 * suave(2, 6.5, u) - .068 * suave(8, 14, u), cM = Math.atan2(pr - po, 5.3) * (1 - .35 * planea) + trim, bM = Math.atan2(es - bb, 2) * .7 - lim(this.r * u * .034, -.42, .42); // se inclina hacia adentro de la curva
+    const trim = .115 * suave(2, 6.5, u) - .068 * suave(8, 14, u), cM = Math.atan2(pr - po, 5.3) * (1 - .35 * planea) + trim, bM = Math.atan2(es - bb, 2) * .7 - lim(this.r * u * .03, -.44, .44); // se inclina hacia adentro de la curva
     this.vcab += ((cM - this.cab) * 34 - this.vcab * 7) * dt; this.cab += this.vcab * dt; this.vbal += ((bM - this.bal) * 40 - this.vbal * 7) * dt; this.bal += this.vbal * dt;
     this.pantoque = Math.max(0, -this.vy) * suave(-.02, .12, med - this.y + .1) * suave(4, 11, ab); // golpe del casco al caer: levanta rocío
     return this;

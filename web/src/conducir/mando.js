@@ -22,7 +22,7 @@ export class Mando {
   }
   leer(dt) {
     const v = this.valor, k = this.t, P = this.palanca, tg = (k.d ? 1 : 0) - (k.i ? 1 : 0); if (P.on) { const m = Math.sign(P.x) * Math.abs(P.x) ** 1.35; v.giro += (m - v.giro) * (1 - Math.exp(-dt * 16)); } else v.giro += (tg - v.giro) * (1 - Math.exp(-dt * (tg ? 5 : 11))); if (Math.abs(v.giro) < .002) v.giro = 0;
-    v.gas = Math.max(k.g ? 1 : 0, this.pedal.g, P.on ? Math.max(0, -P.y) : 0); v.freno = Math.max(k.f ? 1 : 0, this.pedal.f, P.on ? Math.max(0, P.y - .35) / .65 : 0); if (v.freno > 0 && v.gas < 1) v.gas = 0; if (v.gas >= 1 && !this.pedal.f && !k.f) v.freno = 0; v.mano = !!k.m;
+    v.gas = Math.max(k.g ? 1 : 0, this.pedal.g, P.on ? Math.min(1, Math.max(0, -P.y) * 1.8) : 0); v.freno = Math.max(k.f ? 1 : 0, this.pedal.f, P.on ? Math.max(0, P.y - .35) / .65 : 0); if (v.freno > 0 && v.gas < 1) v.gas = 0; if (v.gas >= 1 && !this.pedal.f && !k.f) v.freno = 0; v.mano = !!k.m;
     const m = this.mira; if (!m.on && performance.now() - m.t > 900) { const q = Math.exp(-dt * 2.6); m.x *= q; m.y *= q; } return v;
   }
   tablero({ kmh, lugar, detalle }) { const a = Math.round(kmh); if (a !== this.a) { this.a = a; this.$('.m-vel b').textContent = a; } if (lugar !== this.l || detalle !== this.dt) { this.l = lugar; this.dt = detalle; this.$('.m-lugar b').textContent = lugar; this.$('.m-lugar small').textContent = detalle; } }
