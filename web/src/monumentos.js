@@ -5,11 +5,16 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { urlPublica } from './datos.js';
 import { aLocal } from './marco.js';
 import { CIELO } from './cielo.js';
+import { TEXTURA } from './textura.js';
 
 export const FICHAS = __FICHAS__.filter(f => Array.isArray(f.centro));
 const PRESENTES = new Set(__MONUMENTOS__), PRIORIDAD = ['catedral', 'puente-tampico', 'aduana-maritima', 'faro-ciudad-madero', 'rueda-tampico', 'espacio-cultural-metropolitano', 'puente-de-las-artes', 'estadio-tamaulipas', 'piramide-las-flores', 'edificio-la-luz', 'kiosco-plaza-de-armas', 'palacio-municipal', 'estacion-ferrocarril'];
 const CORTOS = { 'catedral': 'Catedral', 'kiosco-plaza-de-armas': 'Quiosco', 'aduana-maritima': 'Aduana Marítima', 'faro-ciudad-madero': 'Faro de la Barra', 'espacio-cultural-metropolitano': 'METRO', 'rueda-tampico': 'La Rueda', 'piramide-las-flores': 'Pirámide de Las Flores', 'edificio-la-luz': 'Edificio de la Luz', 'palacio-municipal': 'Palacio Municipal', 'estacion-ferrocarril': 'Estación' };
 const v = new THREE.Vector3(), v4 = new THREE.Vector4();
+
+const GASTO = t => `if ( uDetalle > 0. ) { vec3 N = abs( normalize( vNu ) ); bool piso = N.y > .6; vec2 q = piso ? vMu.xz : vec2( N.x > N.z ? vMu.z : vMu.x, vMu.y ); vec4 T = texture( uRuido, q * vec2( .09, piso ? .09 : .045 ) ), F = texture( uRuido, q * .83 );
+float d = ( T.r - .5 ) * .34 + ( F.g - .5 ) * .12 - ( piso ? 0. : .2 * smoothstep( .55, .85, T.b ) ); diffuseColor.rgb *= 1. + d;${t === 'ladrillo' ? ' if ( ! piso ) { vec2 b = q / vec2( .26, .085 ); b.x += .5 * mod( floor( b.y ), 2. ); vec2 w = max( fwidth( q ), vec2( 1e-4 ) ) / vec2( .26, .085 ), f = fract( b ), s = clamp( ( f - .0 ) / w, 0., 1. ) * clamp( ( vec2( .95, .84 ) - f ) / w + .5, 0., 1. ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .5, .44, .37 ), ( 1. - s.x * s.y ) * .45 * ( 1. - smoothstep( .35, .9, w.y ) ) ); }' : ''} }
+`;
 
 export class Monumentos {
   constructor({ relieve }) {
@@ -26,7 +31,9 @@ export class Monumentos {
   }
   material(m) { // luz de noche: baña la base y enciende los vidrios
     m = new THREE.MeshLambertMaterial({ color: m.color, emissive: m.emissive, side: m.side, name: m.name }); const vid = /vidrio|ventan|cristal|vano|luz|lampar/i.test(m.name) ? 1 : 0;
-    m.onBeforeCompile = s => { s.uniforms.uNoche = CIELO.uNoche; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = ( modelMatrix * vec4( position, 1. ) ).y;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vY; uniform float uNoche;').replace('#include <color_fragment>', `#include <color_fragment>\ntotalEmissiveRadiance *= .25 + .9 * uNoche; totalEmissiveRadiance += uNoche * ( ${vid ? 'vec3( 1., .72, .38 ) * .7' : 'diffuseColor.rgb * vec3( 1., .72, .42 ) * ( .28 + .4 * smoothstep( 32., 4., vY ) )'} );`); }; return m;
+    // Piedra, aplanado y pisos con manchas, grano y escurrimientos; el ladrillo con su junta. El metal, la madera y los vidrios se quedan lisos.
+    const tex = vid ? '' : /^ladrillo/.test(m.name) ? 'ladrillo' : /cantera|sillar|cornisa|encalado|piedra|moldura|muro|cemento|concreto|losa|teja|cal$|azotea|explanada|piso|pavimento|banqueta|tierra|adoquin|balasto|techo|franja|rosa|portico|crema|suelo|blanco$|zocalo|cupula/.test(m.name) && !/hierro/.test(m.name) ? 'piedra' : '';
+    m.onBeforeCompile = s => { s.uniforms.uNoche = CIELO.uNoche; Object.assign(s.uniforms, TEXTURA); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vY; varying vec3 vMu; varying vec3 vNu;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvMu = ( modelMatrix * vec4( position, 1. ) ).xyz; vNu = mat3( modelMatrix ) * normal; vY = vMu.y;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vY; varying vec3 vMu; varying vec3 vNu; uniform float uNoche; uniform sampler2D uRuido; uniform float uDetalle;').replace('#include <color_fragment>', `#include <color_fragment>\n${tex ? GASTO(tex) : ''}totalEmissiveRadiance *= .25 + .9 * uNoche; totalEmissiveRadiance += uNoche * ( ${vid ? 'vec3( 1., .72, .38 ) * .7' : 'diffuseColor.rgb * vec3( 1., .72, .42 ) * ( .28 + .4 * smoothstep( 32., 4., vY ) )'} );`); }; m.customProgramCacheKey = () => 'monumento' + vid + tex; return m;
   }
   rotular(e) {
     const c = document.createElement('canvas'), g = c.getContext('2d'), k = 2, F = `${15 * k}px "Atlas Texto", sans-serif`; g.font = F; const w = Math.ceil(g.measureText(e.corto).width) + 26 * k, h = 30 * k; c.width = w; c.height = h; g.font = F; g.fillStyle = 'rgba(253,250,243,.96)'; g.strokeStyle = 'rgba(14,42,51,.22)'; g.lineWidth = k; g.beginPath(); g.roundRect(k, k, w - 2 * k, h - 2 * k, 9 * k); g.fill(); g.stroke(); g.fillStyle = '#e4572e'; g.beginPath(); g.arc(12 * k, h / 2, 3.6 * k, 0, 7); g.fill(); g.fillStyle = '#0e2a33'; g.textBaseline = 'middle'; g.fillText(e.corto, 20 * k, h / 2 + k);

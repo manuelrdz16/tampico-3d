@@ -15,6 +15,8 @@ import { Arboles } from './arboles.js';
 import { Monumentos } from './monumentos.js';
 import { Mar } from './mar.js';
 import { Puentes } from './puentes.js';
+import { Calles } from './calles.js';
+import { TEXTURA } from './textura.js';
 import { crearEstilo, rotulosDe, COLOR_SUELO } from './estilo.js';
 import { porId, encender } from './capas.js';
 import { crearInterfaz } from './interfaz.js';
@@ -46,10 +48,11 @@ async function arrancar() {
   const ensuciar = () => { sucio = true; repintar(); }; edificios.alCambiar = e => { escena.sombraSucia ||= e.z === 14; if (e.z === 14) arboles.ultima = null; ensuciar(); }; monumentos.alCambiar = () => { escena.sombraSucia = true; ensuciar(); }; puentes.alCambiar = monumentos.alCambiar; mar.alCambiar = ensuciar; arboles.alCambiar = ensuciar; relieve.oyentes.push(() => { arboles.t.clear(); arboles.ultima = null; escena.sombraClave = ''; ensuciar(); });
 
   // Antes de cada cuadro: qué teselas, árboles y rótulos tocan. Solo se recalcula si la cámara se movió.
+  const calles3d = new Calles({ relieve, edificios }); calles3d.alCambiar = ensuciar;
   let manejo = null, vida = null; const ult = { x: 0, z: 0, d: 0, b: 0, p: 0 }, reloj = { value: 0 }; let densidad = 0;
   escena.antes.push(t => {
     const c = escena.cerca, d = Math.max(escena.dist, escena.distMin ?? 0), b = mapa.getBearing(), p = mapa.getPitch(), F = Math.hypot(c.x - ult.x, c.z - ult.z) > d * .03 || Math.abs(d / ult.d - 1) > .04 || Math.abs(b - ult.b) > (manejo?.activo ? 7 : 3) || Math.abs(p - ult.p) > 2;
-    if (F || sucio) { sucio = false; Object.assign(ult, { x: c.x, z: c.z, d, b, p }); edificios.actualizar(c, d, escena.visible); mar.actualizar(c, d, escena.visible); mar.alumbrar(escena.luz.noche, c); } if (arboles.actualizar(c, escena.camara, d)) escena.sombraSucia = true;
+    if (F || sucio) { sucio = false; Object.assign(ult, { x: c.x, z: c.z, d, b, p }); TEXTURA.uDetalle.value = estado.calidad === 'ligera' || estado.satelite || porId(estado.capa).modo !== 'ciudad' ? 0 : 1; edificios.actualizar(c, d, escena.visible); mar.actualizar(c, d, escena.visible); mar.alumbrar(escena.luz.noche, c); calles3d.actualizar(escena.foco, d, escena.visible); } if (arboles.actualizar(c, escena.camara, d)) escena.sombraSucia = true;
     if (!quieto.matches) { mar.reloj = arboles.reloj.value = t; } else mar.reloj ??= 10; escena.tAgua = quieto.matches ? 10 : t; vida?.paso(manejo?.congelado ? escena.tVida ?? t : t, quieto.matches, manejo?.activo && manejo.tipo === 'lancha' ? manejo.v : null);
     if (Math.abs(densidad - escena.escena.fog.density) > densidad * .02) { densidad = escena.escena.fog.density; mar.fijar({ niebla: { color: escena.luz.hor, densidad } }); }
     const L = mapa.getCanvas(); monumentos.actualizar(escena.camara.matrixWorld.elements && { x: escena.camara.matrixWorld.elements[12], y: escena.camara.matrixWorld.elements[13], z: escena.camara.matrixWorld.elements[14] }, escena.camara, escena.vp, L.clientWidth, L.clientHeight);
@@ -61,7 +64,7 @@ async function arrancar() {
   // Agua en movimiento: se pide otro cuadro al ritmo de la calidad, solo si se ve agua y la página está a la vista
   let turno = 0; mapa.on('render', () => { if (turno || quieto.matches || document.hidden || !(mar.enPantalla() || vida?.mueve)) return; const ms = Math.max(1000 / niveles().fps, mar.enPantalla() ? mar.siguiente() : 0); if (!Number.isFinite(ms)) return; turno = setTimeout(() => { turno = 0; repintar(); }, ms * .8); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) repintar(); });
 
-  await new Promise(s => mapa.once('style.load', s)); estiloListo = true; mapa.addLayer(escena, mapa.getLayer('ancla') ? 'ancla' : undefined); mapa.addLayer(escena.capaRotulos(monumentos.rotulos)); if (mapa.getLayer('nombre-calles')) mapa.moveLayer('nombre-calles', escena.id); nocturno();
+  await new Promise(s => mapa.once('style.load', s)); estiloListo = true; mapa.addLayer(escena, mapa.getLayer('ancla') ? 'ancla' : undefined); mapa.addLayer(escena.capaRotulos(monumentos.rotulos)); if (mapa.getLayer('nombre-calles')) mapa.moveLayer('nombre-calles', escena.id); mapa.addLayer(calles3d.capa(escena), mapa.getLayer('nombre-calles') ? 'nombre-calles' : escena.id); nocturno();
   const ambito = { mapa, edificios, agua: mar, suelo: COLOR_SUELO };
 
   // Selección
@@ -90,7 +93,7 @@ async function arrancar() {
     enlace() { const u = new URL(location.href.split(/[?#]/)[0]), c = mapa.getCenter(), p = u.searchParams; p.set('vista', [c.lng.toFixed(5), c.lat.toFixed(5), mapa.getZoom().toFixed(2), mapa.getPitch().toFixed(0), mapa.getBearing().toFixed(0)].join(',')); p.set('hora', estado.hora.toFixed(1)); if (estado.capa !== 'ciudad') p.set('capa', estado.capa); if (estado.viento !== 'brisa') p.set('viento', estado.viento); if (estado.satelite) p.set('satelite', '1'); return u.href.replaceAll('%2C', ','); },
   };
   const ui = crearInterfaz(api); await ui.capa(estado.capa); if (estado.satelite) api.satelite(true);
-  window.atlas = { escena, edificios, monumentos, puentes, arboles, mar, relieve, estado, api, ui, THREE, aLocal, aLonLat };
+  window.atlas = { escena, edificios, calles3d, monumentos, puentes, arboles, mar, relieve, estado, api, ui, THREE, aLocal, aLonLat };
   const animar = async () => { if (vida) return vida; const { Vida } = await import('./vida/index.js'); vida ??= new Vida({ escena, relieve, mar, calidad: () => manejo?.activo && manejo.justo ? 'ligera' : estado.calidad, estado: () => estado, alCambiar: () => { escena.sombraSucia = true; repintar(); } }); window.atlas.vida = vida; relieve.oyentes.push(() => vida.escolleras.alCambiar()); escena.sombraSucia = sucio = true; repintar(); return vida; }; window.atlas.animar = animar;
   const t0 = performance.now(), mira = setInterval(() => { const ok = edificios.lista && monumentos.listos && mar.listo && mapa.areTilesLoaded() && escena.cuadros > 3; if (ok || performance.now() - t0 > 30000) { if (ok && !mar.fallo && mapa.getLayer('agua')) mapa.setPaintProperty('agua', 'fill-color', ['match', ['get', 'tipo'], 'mar', '#e0cb9f', 'laguna', '#6f9896', 'canal', '#62807f', '#66878a']); /* bajo el mar 3D va arena: la orilla no deja ver una franja azul */ ui.cargado(); if (ok) { window.listo = true; clearInterval(mira); repintar(); setTimeout(() => animar().catch(e => console.warn('vida', e)), 60); if (['auto', 'lancha'].includes(q.get('modo'))) ui.manejar(q.get('modo'), null); } } else repintar(); }, 250);
 }

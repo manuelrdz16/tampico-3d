@@ -5,6 +5,7 @@ import { hay, json, urlDato } from './datos.js';
 import { COSTA } from './costa.js';
 import { FICHAS } from './monumentos.js';
 import { EJE } from './artes.js';
+import { TEXTURA } from './textura.js';
 import { E, OX, OY, aLocal, lado, esquinaX, esquinaZ, rango } from './marco.js';
 
 // Ningún árbol crece dentro de un monumento
@@ -30,8 +31,12 @@ function material(tipo, reloj) {
   m.onBeforeCompile = s => { s.uniforms.uT = reloj; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 inst; attribute vec2 giro; uniform float uT;')
     .replace('#include <beginnormal_vertex>', 'float ca = cos( giro.x ), sa = sin( giro.x ); mat2 gr = mat2( ca, sa, - sa, ca ); vec3 objectNormal = normal; objectNormal.xz = gr * objectNormal.xz;')
     .replace('#include <begin_vertex>', `vec3 transformed = position; transformed.xz = gr * transformed.xz; transformed *= inst.w; ${tipo === 'tinaco' || tipo === 'equipo' ? '' : 'transformed.x += sin( uT * 1.3 + inst.x * .05 + inst.z * .07 ) * .012 * transformed.y * position.y;'} transformed += inst.xyz; `)
-    .replace('#include <color_vertex>', `#include <color_vertex>\n${tipo === 'tinaco' ? 'vColor.rgb *= giro.y < .72 ? vec3( .035, .035, .04 ) : giro.y < .88 ? vec3( .62, .56, .42 )   : vec3( .1, .24, .4 );' : tipo === 'equipo' ? '' : 'vColor.rgb *= vec3( .82 + .42 * giro.y, .86 + .24 * giro.y, .82 + .2 * giro.y );'}`); };
-  return m;
+    .replace('#include <color_vertex>', `#include <color_vertex>\n${tipo === 'tinaco' ? 'vColor.rgb *= giro.y < .72 ? vec3( .035, .035, .04 ) : giro.y < .88 ? vec3( .62, .56, .42 )   : vec3( .1, .24, .4 );' : tipo === 'equipo' ? '' : 'vColor.rgb *= vec3( .82 + .42 * giro.y, .86 + .24 * giro.y, .82 + .2 * giro.y );'}`);
+    if (tipo !== 'tinaco' && tipo !== 'equipo') { // hojarasca: claros y oscuros sobre cada cara
+      Object.assign(s.uniforms, TEXTURA); s.vertexShader = s.vertexShader.replace('uniform float uT;', 'uniform float uT; varying vec2 vHoja;').replace('transformed += inst.xyz;', 'vHoja = vec2( transformed.x + transformed.z * .45, transformed.y - transformed.z * .8 ) + inst.xz; transformed += inst.xyz;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vHoja; uniform sampler2D uRuido; uniform float uDetalle;').replace('#include <color_fragment>', '#include <color_fragment>\nif ( uDetalle > 0. ) { vec4 h = texture( uRuido, vHoja * .062 ); diffuseColor.rgb *= 1. + ( smoothstep( .3, .7, h.g ) - .5 ) * .5 + ( h.r - .5 ) * .5; }');
+    } };
+  m.customProgramCacheKey = () => 'arbol' + tipo; return m;
 }
 const prof = () => { const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 inst; attribute vec2 giro;').replace('#include <begin_vertex>', 'float ca = cos( giro.x ), sa = sin( giro.x ); vec3 transformed = position; transformed.xz = mat2( ca, sa, - sa, ca ) * transformed.xz; transformed = transformed * inst.w + inst.xyz;'); }; return m; };
 

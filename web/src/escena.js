@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OX, OY, E, aLonLat, aLocal, LIMITES } from './marco.js';
 import { CIELO, tinte, bruma, boveda, apuntar, ESQUINAS, OJO } from './cielo.js';
 import { nuevaLuz, luz } from './sol.js';
+import { TEXTURA } from './textura.js';
 
 const MODELO = new THREE.Matrix4().set(E, 0, 0, OX, 0, 0, E, OY, 0, E, 0, 0, 0, 0, 0, 1);
 const mM = new THREE.Matrix4(), mInv = new THREE.Matrix4(), v3 = new THREE.Vector3(), caja = new THREE.Box3(), luzM = new THREE.Matrix4(), q = new THREE.Quaternion(), CERO = new THREE.Vector3(), ARRIBA = new THREE.Vector3(0, 1, 0);
@@ -21,7 +22,10 @@ export class Escena {
   }
   crearReceptor() { // malla que sigue al relieve y solo recibe la sombra
     const N = 72, g = new THREE.PlaneGeometry(1, 1, N, N); g.rotateX(-Math.PI / 2); g.deleteAttribute('uv'); const m = new THREE.ShadowMaterial({ color: '#0c1a33', opacity: .4, fog: false, depthTest: false, depthWrite: false }); m.transparent = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor;
-    m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vL; void main() { vL = position.xz * 2.;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec2 vL; void main() {').replace('#include <tonemapping_fragment>', 'gl_FragColor.a *= 1. - smoothstep( .72, .98, length( vL ) );'); };
+    m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vL; varying vec2 vS; void main() { vL = position.xz * 2.; vS = ( modelMatrix * vec4( position, 1. ) ).xz;'); Object.assign(s.uniforms, TEXTURA); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec2 vL; varying vec2 vS; uniform sampler2D uRuido; uniform float uDetalle; void main() {').replace('#include <tonemapping_fragment>', `gl_FragColor.a *= 1. - smoothstep( .72, .98, length( vL ) );
+if ( uDetalle > 0. ) { // textura del suelo: manchones, matas y grano que oscurecen o asolean lo que pintó el mapa; se junta con la sombra en una sola pasada
+  float mp = min( length( dFdx( vS ) ), length( dFdy( vS ) ) ), n = ( texture( uRuido, vS * .0093 ).r - .5 ) * .28 + ( texture( uRuido, vS * .071 ).r - .5 ) * .42 * ( 1. - smoothstep( .5, 1.6, mp ) ) + ( texture( uRuido, vS * .61 ).g - .5 ) * .7 * ( 1. - smoothstep( .05, .22, mp ) ); n *= uDetalle * ( 1. - smoothstep( .6, .95, length( vL ) ) );
+  float a = n < 0. ? min( - n * .62, .22 ) : min( n * .16, .07 ), s = gl_FragColor.a, k = 1. - ( 1. - a ) * ( 1. - s ); gl_FragColor = vec4( ( ( n < 0. ? vec3( .05, .055, .03 ) : vec3( 1., .95, .82 ) ) * a * ( 1. - s ) + gl_FragColor.rgb * s ) / max( k, 1e-4 ), k ); }`); };
     const o = new THREE.Mesh(g, m); o.receiveShadow = true; o.renderOrder = -95; o.frustumCulled = false; o.matrixAutoUpdate = false; o.userData.N = N; return o;
   }
   ponerHora(dia, hora) {
