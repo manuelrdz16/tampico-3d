@@ -4,10 +4,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { hay, json, urlDato } from './datos.js';
 import { COSTA } from './costa.js';
 import { FICHAS } from './monumentos.js';
+import { EJE } from './artes.js';
 import { E, OX, OY, aLocal, lado, esquinaX, esquinaZ, rango } from './marco.js';
 
 // Ningún árbol crece dentro de un monumento
-const RADIO = { 'estadio-tamaulipas': 86, 'espacio-cultural-metropolitano': 52, 'catedral': 26, 'aduana-maritima': 34, 'palacio-municipal': 22, 'edificio-la-luz': 20, 'estacion-ferrocarril': 18, 'rueda-tampico': 22, 'kiosco-plaza-de-armas': 14, 'puente-tampico': 0 };
+const RADIO = { 'estadio-tamaulipas': 86, 'espacio-cultural-metropolitano': 52, 'catedral': 26, 'aduana-maritima': 34, 'palacio-municipal': 22, 'edificio-la-luz': 20, 'estacion-ferrocarril': 18, 'rueda-tampico': 22, 'kiosco-plaza-de-armas': 14, 'puente-tampico': 0, 'puente-de-las-artes': 0 };
 const azar = n => { n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); n = Math.imul(n ^ n >>> 12, 0x297a2d39); return ((n ^ n >>> 15) >>> 0) / 4294967296; };
 function pintar(g, c, y0 = 0, oscuro = .62) { // color por vértice, más oscuro abajo: da volumen sin texturas
   if (g.index) g = g.toNonIndexed(); g.deleteAttribute('uv'); g.computeBoundingBox(); const b = g.boundingBox, p = g.attributes.position, k = new THREE.Color(c), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = oscuro + (1 - oscuro) * Math.min(1, Math.max(0, (p.getY(i) - b.min.y) / (b.max.y - b.min.y || 1))); a.set([k.r * t, k.g * t, k.b * t], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g;
@@ -50,7 +51,7 @@ export class Arboles {
   }
   tesela(x, y) {
     const k = `14/${x}/${y}`; if (this.t.has(k)) return this.t.get(k); const e = (this.indice.teselas ?? this.indice)[k]; if (!e) { this.t.set(k, null); return null; }
-    const LIBRE = this.libres ??= FICHAS.map(f => ({ ...aLocal(...f.centro), r: RADIO[f.id] ?? 16 })); const [o, n] = e, X = esquinaX(14, x), Z = esquinaZ(14, y), a = new Float32Array(n * 5), v = this.vista; for (let i = 0; i < n; i++) { const p = o + i * 6, wx = X + v.getUint16(p, true) / 65535 * this.S, wz = Z + v.getUint16(p + 2, true) / 65535 * this.S; if (LIBRE.some(l => Math.abs(l.x - wx) < l.r && Math.abs(l.z - wz) < l.r)) { a[i * 5] = 1e7; continue; } a[i * 5] = wx; a[i * 5 + 1] = this.relieve.altura(wx, wz); a[i * 5 + 2] = wz; a[i * 5 + 3] = v.getUint8(p + 4) * .2; a[i * 5 + 4] = v.getUint8(p + 5); }
+    const LIBRE = this.libres ??= FICHAS.map(f => ({ ...aLocal(...f.centro), r: RADIO[f.id] ?? 16 })).concat(EJE.map(([x, z, , m]) => ({ x, z, r: m + 1.4 }))); const [o, n] = e, X = esquinaX(14, x), Z = esquinaZ(14, y), a = new Float32Array(n * 5), v = this.vista; for (let i = 0; i < n; i++) { const p = o + i * 6, wx = X + v.getUint16(p, true) / 65535 * this.S, wz = Z + v.getUint16(p + 2, true) / 65535 * this.S; if (LIBRE.some(l => Math.abs(l.x - wx) < l.r && Math.abs(l.z - wz) < l.r)) { a[i * 5] = 1e7; continue; } a[i * 5] = wx; a[i * 5 + 1] = this.relieve.altura(wx, wz); a[i * 5 + 2] = wz; a[i * 5 + 3] = v.getUint8(p + 4) * .2; a[i * 5 + 4] = v.getUint8(p + 5); }
     if (this.t.size > 60) this.t.delete(this.t.keys().next().value); this.t.set(k, a); return a;
   }
   /** Rehace los búferes si el foco se movió lo suficiente */

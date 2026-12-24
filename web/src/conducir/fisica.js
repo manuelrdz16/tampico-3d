@@ -77,7 +77,7 @@ export class Lancha {
     const s = Math.sin(this.h), c = -Math.cos(this.h), vel = { x: s * u - c * w, z: c * u + s * w }; // derecha = (-c, s)
     const ab2 = .028 * (1 - .5 * planea); this.x += (vel.x + mundo.corriente.x + vi.x * vi.U * ab2) * dt; this.z += (vel.z + mundo.corriente.z + vi.z * vi.U * ab2) * dt;
     this.golpe = 0; for (const q of [2.1, -1.9]) { const p = { x: this.x + s * q, z: this.z + c * q }; this.golpe = Math.max(this.golpe, chocar(p, 1.15, mundo.orillas, vel, .25, this)); }
-    for (const o of mundo.pilas ?? []) { const dx = this.x - o.x, dz = this.z - o.z, d = Math.hypot(dx, dz) || 1, R = o.r + 2; if (d < R) { const nx = dx / d, nz = dz / d, vn = vel.x * nx + vel.z * nz; this.x = o.x + nx * R; this.z = o.z + nz * R; if (vn < 0) { this.golpe = Math.max(this.golpe, -vn); vel.x -= vn * nx * 1.3; vel.z -= vn * nz * 1.3; } } }
+    for (const o of mundo.pilas ?? []) { const dx = this.x - o.x, dz = this.z - o.z, d = Math.hypot(dx, dz) || 1, R = o.r + (o.m ?? 2); if (d < R) { const nx = dx / d, nz = dz / d, vn = vel.x * nx + vel.z * nz; this.x = o.x + nx * R; this.z = o.z + nz * R; if (vn < 0) { this.golpe = Math.max(this.golpe, -vn); vel.x -= vn * nx * 1.3; vel.z -= vn * nz * 1.3; } } }
     u = vel.x * s + vel.z * c; w = vel.x * -c + vel.z * s; this.u = u; this.w = w; this.v = u; this.curva += ((ab > 1.5 ? this.r / Math.max(2, ab) : 0) - this.curva) * (1 - Math.exp(-dt * 1.1));
     // olas bajo proa, popa y bandas: el casco es un resorte amortiguado sobre ellas
     const pr = mundo.ola(this.x + s * 2.7, this.z + c * 2.7), po = mundo.ola(this.x - s * 2.6, this.z - c * 2.6), es = mundo.ola(this.x - c * 1, this.z + s * 1), bb = mundo.ola(this.x + c * 1, this.z - s * 1);

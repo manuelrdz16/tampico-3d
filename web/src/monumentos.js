@@ -7,7 +7,7 @@ import { aLocal } from './marco.js';
 import { CIELO } from './cielo.js';
 
 export const FICHAS = __FICHAS__.filter(f => Array.isArray(f.centro));
-const PRESENTES = new Set(__MONUMENTOS__), PRIORIDAD = ['catedral', 'puente-tampico', 'aduana-maritima', 'faro-ciudad-madero', 'rueda-tampico', 'espacio-cultural-metropolitano', 'estadio-tamaulipas', 'piramide-las-flores', 'edificio-la-luz', 'kiosco-plaza-de-armas', 'palacio-municipal', 'estacion-ferrocarril'];
+const PRESENTES = new Set(__MONUMENTOS__), PRIORIDAD = ['catedral', 'puente-tampico', 'aduana-maritima', 'faro-ciudad-madero', 'rueda-tampico', 'espacio-cultural-metropolitano', 'puente-de-las-artes', 'estadio-tamaulipas', 'piramide-las-flores', 'edificio-la-luz', 'kiosco-plaza-de-armas', 'palacio-municipal', 'estacion-ferrocarril'];
 const CORTOS = { 'catedral': 'Catedral', 'kiosco-plaza-de-armas': 'Quiosco', 'aduana-maritima': 'Aduana Marítima', 'faro-ciudad-madero': 'Faro de la Barra', 'espacio-cultural-metropolitano': 'METRO', 'rueda-tampico': 'La Rueda', 'piramide-las-flores': 'Pirámide de Las Flores', 'edificio-la-luz': 'Edificio de la Luz', 'palacio-municipal': 'Palacio Municipal', 'estacion-ferrocarril': 'Estación' };
 const v = new THREE.Vector3(), v4 = new THREE.Vector4();
 
@@ -17,7 +17,7 @@ export class Monumentos {
     this.l = FICHAS.map(f => { const p = aLocal(...f.centro), e = { ...f, x: p.x, z: p.z, y: 0, corto: CORTOS[f.id] ?? f.nombre, prio: (PRIORIDAD.indexOf(f.id) + 99) % 99, hay: PRESENTES.has(f.id), nodo: new THREE.Group(), lod: [null, null] }; e.nodo.matrixAutoUpdate = false; this.grupo.add(e.nodo); return e; }).sort((a, b) => a.prio - b.prio);
     this.anclar(); relieve.oyentes.push(() => { this.anclar(); this.alCambiar(); });
   }
-  anclar() { for (const e of this.l) { e.y = Math.max(0, this.relieve.altura(e.x, e.z)); if (e.id === 'puente-tampico') e.y = 0; e.nodo.position.set(e.x, e.y, e.z); e.nodo.updateMatrix(); e.nodo.updateMatrixWorld(true); } }
+  anclar() { for (const e of this.l) { e.y = Math.max(0, this.relieve.altura(e.x, e.z)); if (e.id.startsWith('puente-')) e.y = 0; e.nodo.position.set(e.x, e.y, e.z); e.nodo.updateMatrix(); e.nodo.updateMatrixWorld(true); } }
   async cargar(e, n) {
     if (!e.hay || e.lod[n]) return; e.lod[n] = 'pide';
     try { const b = await (await fetch(urlPublica(`monumentos/${e.id}/lod${n}.glb`))).arrayBuffer(), g = await this.lector.parseAsync(b, ''); g.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; o.geometry.deleteAttribute('_PANEL'); o.geometry.deleteAttribute('_panel'); o.material = this.material(o.material); });
@@ -38,7 +38,7 @@ export class Monumentos {
   actualizar(ojo, camara, vp, ancho, alto) {
     const puestos = this.puestos ??= []; puestos.length = 0; const esc = 2 * Math.tan(camFov(camara) / 2) / alto;
     for (const e of this.l) {
-      const d = Math.hypot(ojo.x - e.x, ojo.y - e.y, ojo.z - e.z), cerca = d < Math.max(420, (e.altura_m ?? 20) * 11), rango = Math.max(6000, (e.altura_m ?? 20) * 220), ve = d < rango && e.hay; e.d = d;
+      const d = Math.hypot(ojo.x - e.x, ojo.y - e.y, ojo.z - e.z), cerca = d < (e.id === 'puente-de-las-artes' ? 520 : Math.max(420, (e.altura_m ?? 20) * 11)), rango = Math.max(6000, (e.altura_m ?? 20) * 220), ve = d < rango && e.hay; e.d = d;
       if (ve) { this.cargar(e, 0); if (cerca) this.cargar(e, 1); } const [a, b] = e.lod, l1 = cerca && b?.isObject3D; if (a?.isObject3D) a.visible = ve && !l1; if (b?.isObject3D) b.visible = ve && !!l1;
       if (!e.rotulo) this.rotular(e); const s = e.rotulo, tallo = Math.min(40, Math.max(5, d * .018)); v4.set(e.x, e.punta + tallo, e.z, 1).applyMatrix4(vp); const px = (v4.x / v4.w * .5 + .5) * ancho, py = (.5 - v4.y / v4.w * .5) * alto; let si = this.muestra && v4.w > 0 && d < 15000 && px > -60 && px < ancho + 60 && py > 10 && py < alto + 40;
       if (si && e.id !== this.elegido) for (const o of puestos) if (Math.abs(o.x - px) < (o.w + e.w) / 2 + 4 && Math.abs(o.y - py) < e.h + 5) { si = false; break; }

@@ -1,5 +1,4 @@
 // Lo que el vehículo necesita saber del mundo: calles, orillas, muros, piso y profundidad. Sale de las mismas teselas que dibuja el atlas.
-import * as THREE from 'three';
 import { tesela } from '../datos.js';
 import { pedir } from '../hilo.js';
 import { lado, esquinaX, esquinaZ, rango, OX, OY, E } from '../marco.js';
@@ -8,29 +7,19 @@ const Z = 14, K = 2 ** Z, CEL = 64, MITAD = [6.3, 5.4, 4, 2.7, 2.2], VACIO = new
 const SOLIDOS = { catedral: 1, 'aduana-maritima': 1, 'edificio-la-luz': 1, 'palacio-municipal': 1, 'estacion-ferrocarril': 1, 'espacio-cultural-metropolitano': 1, 'estadio-tamaulipas': 1, 'piramide-las-flores': 1, 'kiosco-plaza-de-armas': 1, 'faro-ciudad-madero': 1, 'rueda-tampico': 1 };
 
 export class Terreno {
-  constructor({ relieve, mar, monumentos }) { Object.assign(this, { relieve, mar, monumentos, t: new Map(), muros: VACIO, orillas: VACIO, cm: null, co: null, ventana: null, tableros: new THREE.Group() }); this.matTablero = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); this.r = rango(Z); this.S = lado(Z); }
+  constructor({ relieve, mar, monumentos, puentes }) { Object.assign(this, { relieve, mar, monumentos, puentes, t: new Map(), muros: VACIO, orillas: VACIO, cm: null, co: null, ventana: null }); this.r = rango(Z); this.S = lado(Z); }
   /** Baja las teselas de alrededor. Resuelve cuando está la del centro. */
   async cargar(x, z) {
     const cx = Math.floor((x * E + OX) * K), cy = Math.floor((z * E + OY) * K); if (this.cx === cx && this.cy === cy) return this.t.get(`${cx}/${cy}`)?.p; this.cx = cx; this.cy = cy; let centro;
     for (const [i, j] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const a = cx + i, b = cy + j, k = `${a}/${b}`; if (a < this.r[0] || b < this.r[1] || a > this.r[2] || b > this.r[3]) continue; let e = this.t.get(k); if (!e) { e = { a, b, d: null }; e.p = this.traer(e, k); this.t.set(k, e); } if (!i && !j) centro = e.p; }
-    for (const [k, e] of this.t) if (Math.abs(e.a - cx) > 2 || Math.abs(e.b - cy) > 2) { this.quitarTablero(e); this.t.delete(k); } return centro;
+    for (const [k, e] of this.t) if (Math.abs(e.a - cx) > 2 || Math.abs(e.b - cy) > 2) this.t.delete(k); return centro;
   }
   async traer(e, k) {
     try {
       const b = await tesela('base', Z, e.a, e.b); if (!b) return; const d = await pedir({ tipo: 'vias', clave: k, bytes: b, S: this.S, x0: esquinaX(Z, e.a), z0: esquinaZ(Z, e.b) }, [b]), g = new Map(), P = d.p;
       for (let i = 0; i < d.c.length; i++) { const ax = P[i * 4], az = P[i * 4 + 1], bx = P[i * 4 + 2], bz = P[i * 4 + 3], x0 = Math.floor(Math.min(ax, bx) / CEL), x1 = Math.floor(Math.max(ax, bx) / CEL), z0 = Math.floor(Math.min(az, bz) / CEL), z1 = Math.floor(Math.max(az, bz) / CEL); for (let a = x0; a <= x1; a++) for (let c = z0; c <= z1; c++) { const q = clave(a, c); let l = g.get(q); if (!l) g.set(q, l = []); l.push(i); } }
-      d.rejilla = g; e.d = d; this.co = null; if (this.t.get(k) === e) this.tender(e);
+      d.rejilla = g; e.d = d; this.co = null;
     } catch (x) { console.warn('manejo', k, x); this.t.delete(k); this.cx = null; }
-  }
-  quitarTablero(e) { if (e.malla) { this.tableros.remove(e.malla); e.malla.geometry.dispose(); e.malla = null; } }
-  /** Tablero sencillo para los puentes chicos: el mapa los deja bajo el agua. El Puente Tampico tiene su propio modelo. */
-  tender(e) {
-    const { p, c, f } = e.d, V = [], K = [], I = [], pon = (x, y, z, k) => { V.push(x, y, z); K.push(...k); return V.length / 3 - 1; }, GRIS = [.33, .34, .36], ORILLA = [.72, .69, .63], LADO = [.55, .53, .49];
-    for (let i = 0; i < c.length; i++) {
-      if (!f[i] || c[i] > 4) continue; const ax = p[i * 4], az = p[i * 4 + 1], dx = p[i * 4 + 2] - ax, dz = p[i * 4 + 3] - az, L = Math.hypot(dx, dz), n = Math.max(1, Math.ceil(L / 7)), ux = dx / L, uz = dz / L, w = MITAD[c[i]] + .5; if (sobre(ax + dx / 2, az + dz / 2)) continue; let antes = null;
-      for (let k = 0; k <= n; k++) { const s = k === 0 ? -.6 : k === n ? L + .6 : L * k / n, x = ax + ux * s, z = az + uz * s, t = this.relieve.altura(x, z), y = Math.max(t, 1.6) + .06, q = [[-w, y - .75, LADO], [-w, y + .16, ORILLA], [-w + .5, y + .16, ORILLA], [-w + .5, y, GRIS], [w - .5, y, GRIS], [w - .5, y + .16, ORILLA], [w, y + .16, ORILLA], [w, y - .75, LADO]].map(([l, h, g]) => pon(x - uz * l, h, z + ux * l, g)), seco = t > 2.2; if (antes && !(seco && antes.seco)) for (let j = 0; j < 7; j++) I.push(antes.q[j], q[j], q[j + 1], antes.q[j], q[j + 1], antes.q[j + 1]); antes = { q, seco }; }
-    }
-    if (!I.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); g.setIndex(I); g.computeVertexNormals(); const m = e.malla = new THREE.Mesh(g, this.matTablero); m.receiveShadow = true; this.tableros.add(m);
   }
   /** Calle más cercana a (x, z): { d, x, z, dx, dz, c, w, n, puente }. Prefiere las que se puede circular. */
   via(x, z, max = 45, clases = 4, hx = 0, hz = 0) {
@@ -52,7 +41,7 @@ export class Terreno {
     if (!l.length) return s; const r = new Float32Array(s.length + l.length); r.set(s); r.set(l, s.length); return r;
   }
   /** Altura del piso para un auto que va a la altura y: arriba o abajo del puente según de dónde venga */
-  piso = (x, z, y) => { const t = this.relieve.altura(x, z), p = sobre(x, z); if (p && (p.y - y < 2.2 || p.y - t < 1.2)) return Math.max(p.y, t); return (t < 1.3 && this.seco ? Math.max(t, this.sobrePuente ? 1.6 : .5) : t) + .1; };
+  piso = (x, z, y) => { const t = this.relieve.altura(x, z), p = sobre(x, z); if (p && (p.y - y < 2.2 || p.y - t < 1.2)) return Math.max(p.y, t); const q = this.puentes.calzada(x, z); if (q) return Math.max(q.y, t) + .02; return (t < 1.3 && this.seco ? Math.max(t, this.sobrePuente ? 1.6 : .5) : t) + .1; };
   enPuente(a) { const p = sobre(a.x, a.z); return p && p.y - a.y < 2.5 && p.y - this.relieve.altura(a.x, a.z) > -.5 ? barreras : null; }
   /** Carril del puente por el que se va, con la misma forma que via() */
   carrilPuente(x, z) { const p = sobre(x, z), e = eje(p.s), l = p.u < 0 ? -3.8 : 3.8, s = Math.sin(e.a), c = Math.cos(e.a); return { d: Math.abs(p.u - l), x: e.x - s * l, z: e.z + c * l, dx: c, dz: s, c: 0, w: 2.4, n: 'Puente Tampico', puente: true }; }

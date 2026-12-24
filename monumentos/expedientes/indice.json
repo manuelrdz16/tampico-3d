@@ -98,6 +98,26 @@
   ]
  },
  {
+  "id": "puente-de-las-artes",
+  "nombre": "Puente de las Artes",
+  "centro": [
+   -97.855803,
+   22.234133
+  ],
+  "altura_m": 9,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://bnamx.org.mx/participante/parque-laguna-del-carpintero/",
+  "anio": 2021,
+  "medida": {
+   "t": "Largo",
+   "v": "Más de 280 m, según el municipio",
+   "corto": "280 m de largo"
+  },
+  "frase": "Cruza a pie la Laguna del Carpintero, del bulevar Fidel Velázquez a la plaza que comparten el METRO y la Expo.",
+  "fuente_frase": "https://www.milenio.com/estilo/conoce-plaza-artes-laguna-carpintero-tampico",
+  "huellas": []
+ },
+ {
   "id": "rueda-tampico",
   "nombre": "La Rueda de Tampico",
   "centro": [

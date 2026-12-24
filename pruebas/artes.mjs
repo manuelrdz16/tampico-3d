@@ -1,0 +1,9 @@
+// La lancha pasa bajo el Puente de las Artes por los claros altos y se detiene donde el tablero va bajo: node pruebas/artes.mjs
+import { EJE, PILOTES } from '../web/src/artes.js'; import { Lancha } from '../web/src/conducir/fisica.js';
+const V = new Float32Array(0), dt = 1 / 90, topes = [], pilas = PILOTES.map(([x, z]) => ({ x, z, r: .25, m: 1.2 })); let mal = 0;
+for (let i = 0; i < EJE.length - 1; i++) { const a = EJE[i], b = EJE[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; if ((a[2] + b[2]) / 2 - .42 > 2.35) continue; for (const k of [-1, 1]) topes.push(a[0] - dz * a[3] * k, a[1] + dx * a[3] * k, b[0] - dz * b[3] * k, b[1] + dx * b[3] * k); }
+const mundo = { ola: () => 0, viento: { x: 0, z: 0, U: 0 }, corriente: { x: 0, z: 0 }, hondo: 60, orillas: Float32Array.from(topes), pilas };
+for (const lado of [1, -1]) for (const i of [2, 5, 9, 15, 20, 25, 30, 36, 40]) { const a = EJE[i], b = EJE[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, nx = -dz * lado, nz = dx * lado, h = Math.atan2(-nx, nz); let pasan = 0; const n = 13, det = [];
+  for (let k = 0; k < n; k++) { const o = k * .5, L = new Lancha(); L.poner(a[0] + dx * o + nx * 40, a[1] + dz * o + nz * 40, h); let g = 0; for (let t = 0; t < 90 * 14; t++) { L.paso(dt, { giro: 0, gas: .7, freno: 0 }, mundo); g = Math.max(g, L.golpe); } const u = (L.x - a[0]) * nx + (L.z - a[1]) * nz; if (u < -12) pasan++; det.push(u < -12 ? (g > .5 ? 'roza' : 'pasa') : 'no'); }
+  const alto = a[2] - .42 > 2.35, bien = alto ? pasan >= n * .7 : pasan === 0; if (!bien) mal++; console.log(bien ? 'bien ' : 'MAL  ', `lado ${lado}, a ${i * 5} m, duela ${a[2]} m: pasan ${pasan} de ${n}`, det.join(' ')); }
+console.log(mal ? mal + ' mal' : 'todas bien', 'topes', topes.length / 4); process.exit(mal ? 1 : 0);

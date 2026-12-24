@@ -14,6 +14,7 @@ import { Edificios } from './edificios.js';
 import { Arboles } from './arboles.js';
 import { Monumentos } from './monumentos.js';
 import { Mar } from './mar.js';
+import { Puentes } from './puentes.js';
 import { crearEstilo, rotulosDe, COLOR_SUELO } from './estilo.js';
 import { porId, encender } from './capas.js';
 import { crearInterfaz } from './interfaz.js';
@@ -37,12 +38,12 @@ async function arrancar() {
   const mapa = window.mapa = new Mapa({ container: 'mapa', style: crearEstilo(estado), center: [vlon, vlat], zoom: vz, pitch: vp, bearing: vb, minZoom: 9.6, maxZoom: 21.4, maxPitch: 80, maxBounds: [[LIMITES[0] - M, LIMITES[1] - M], [LIMITES[2] + M * 1.6, LIMITES[3] + M]], canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' }, attributionControl: false, pixelRatio: Math.min(devicePixelRatio || 1, niveles().dpr), fadeDuration: 200, cancelPendingTileRequestsWhileZooming: false, renderWorldCopies: false, dragRotate: true, localIdeographFontFamily: false });
   mapa.on('error', e => console.warn('mapa', e.error?.message ?? e)); mapa.touchZoomRotate.enableRotation(); mapa.keyboard.enable();
   mapa.addImage('alfiler', alfiler());
-  const relieve = new Relieve(), edificios = new Edificios(niveles), monumentos = new Monumentos({ relieve }), arboles = new Arboles({ calidad: niveles, relieve, edificios }), mar = new Mar({ calidad: () => estado.calidad, niveles });
+  const relieve = new Relieve(), edificios = new Edificios(niveles), monumentos = new Monumentos({ relieve }), arboles = new Arboles({ calidad: niveles, relieve, edificios }), mar = new Mar({ calidad: () => estado.calidad, niveles }), puentes = new Puentes({ relieve });
   const escena = new Escena({ mapa, relieve, calidad: niveles }), repintar = () => mapa.triggerRepaint();
-  escena.escena.add(mar.grupo, edificios.grupo, arboles.grupo, monumentos.grupo, mar.faroles); escena.reflejables = [edificios.grupo, monumentos.grupo, arboles.grupo]; escena.agua = mar; escena.antesReflejo = si => { edificios.soloCerca(si, estado.calidad === 'alta' ? 1400 : 500); for (const l of Object.values(arboles.lotes)) for (const [i, x] of l.entries()) x.m.visible = si ? i === 0 && l.length > 1 && x.n > 0 : x.n > 0; };
+  escena.escena.add(mar.grupo, edificios.grupo, arboles.grupo, monumentos.grupo, puentes.grupo, mar.faroles); escena.reflejables = [edificios.grupo, monumentos.grupo, puentes.grupo, arboles.grupo]; escena.agua = mar; escena.antesReflejo = si => { edificios.soloCerca(si, estado.calidad === 'alta' ? 1400 : 500); for (const l of Object.values(arboles.lotes)) for (const [i, x] of l.entries()) x.m.visible = si ? i === 0 && l.length > 1 && x.n > 0 : x.n > 0; };
   const estadoAgua = () => ({ solDir: escena.luz.dir, solColor: escena.luz.sol.clone().multiplyScalar(Math.max(1.2, escena.luz.fuerza)), cieloAlto: escena.luz.alto, cieloHorizonte: escena.luz.hor, niebla: { color: escena.luz.hor, densidad: escena.escena.fog.density }, viento: estado.viento, hora: estado.hora });
   escena.alIniciar = r => { mar.iniciar(r, estadoAgua()).catch(e => { console.error('agua', e); mar.fallo = true; mar.listo = true; }); };
-  const ensuciar = () => { sucio = true; repintar(); }; edificios.alCambiar = e => { escena.sombraSucia ||= e.z === 14; if (e.z === 14) arboles.ultima = null; ensuciar(); }; monumentos.alCambiar = () => { escena.sombraSucia = true; ensuciar(); }; mar.alCambiar = ensuciar; arboles.alCambiar = ensuciar; relieve.oyentes.push(() => { arboles.t.clear(); arboles.ultima = null; escena.sombraClave = ''; ensuciar(); });
+  const ensuciar = () => { sucio = true; repintar(); }; edificios.alCambiar = e => { escena.sombraSucia ||= e.z === 14; if (e.z === 14) arboles.ultima = null; ensuciar(); }; monumentos.alCambiar = () => { escena.sombraSucia = true; ensuciar(); }; puentes.alCambiar = monumentos.alCambiar; mar.alCambiar = ensuciar; arboles.alCambiar = ensuciar; relieve.oyentes.push(() => { arboles.t.clear(); arboles.ultima = null; escena.sombraClave = ''; ensuciar(); });
 
   // Antes de cada cuadro: qué teselas, árboles y rótulos tocan. Solo se recalcula si la cámara se movió.
   let manejo = null; const ult = { x: 0, z: 0, d: 0, b: 0, p: 0 }, reloj = { value: 0 }; let densidad = 0;
@@ -83,13 +84,13 @@ async function arrancar() {
     satelite(si) { estado.satelite = si; if (mapa.getLayer('satelite')) mapa.setLayoutProperty('satelite', 'visibility', si ? 'visible' : 'none'); calles(); repintar(); },
     calidad(c) { estado.calidad = c; guardar(c); mapa.setPixelRatio(Math.min(devicePixelRatio || 1, niveles().dpr)); mar.fijarCalidad(c); mar.fijar(estadoAgua()); arboles.armar(); escena.sombraSucia = true; sucio = true; repintar(); },
     /** tipo: auto | lancha. desde: [lon, lat, rumbo] o null para empezar donde está la vista. Contesta un texto si no se pudo. */
-    async manejar(tipo, desde = null) { giro.detener(); mapa.stop(); soltar(); if (!manejo) { const { Manejo } = await import('./conducir/index.js'); manejo ??= new Manejo({ mapa, escena, relieve, mar, monumentos, api, alSalir: () => { sucio = true; ui.alSalirDeManejar(); repintar(); } }); window.atlas.manejo = manejo; } return manejo.entrar(tipo, desde); },
+    async manejar(tipo, desde = null) { giro.detener(); mapa.stop(); soltar(); if (!manejo) { const { Manejo } = await import('./conducir/index.js'); manejo ??= new Manejo({ mapa, escena, relieve, mar, monumentos, puentes, api, alSalir: () => { sucio = true; ui.alSalirDeManejar(); repintar(); } }); window.atlas.manejo = manejo; } return manejo.entrar(tipo, desde); },
     pinchar(l) { mapa.getSource('lugares').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { n: l.n }, geometry: { type: 'Point', coordinates: [l.lon, l.lat] } }] }); },
     elegir(id) { monumentos.elegido = id; repintar(); },
     enlace() { const u = new URL(location.href.split(/[?#]/)[0]), c = mapa.getCenter(), p = u.searchParams; p.set('vista', [c.lng.toFixed(5), c.lat.toFixed(5), mapa.getZoom().toFixed(2), mapa.getPitch().toFixed(0), mapa.getBearing().toFixed(0)].join(',')); p.set('hora', estado.hora.toFixed(1)); if (estado.capa !== 'ciudad') p.set('capa', estado.capa); if (estado.viento !== 'brisa') p.set('viento', estado.viento); if (estado.satelite) p.set('satelite', '1'); return u.href.replaceAll('%2C', ','); },
   };
   const ui = crearInterfaz(api); await ui.capa(estado.capa); if (estado.satelite) api.satelite(true);
-  window.atlas = { escena, edificios, monumentos, arboles, mar, relieve, estado, api, ui, THREE, aLocal, aLonLat };
+  window.atlas = { escena, edificios, monumentos, puentes, arboles, mar, relieve, estado, api, ui, THREE, aLocal, aLonLat };
   const t0 = performance.now(), mira = setInterval(() => { const ok = edificios.lista && monumentos.listos && mar.listo && mapa.areTilesLoaded() && escena.cuadros > 3; if (ok || performance.now() - t0 > 30000) { if (ok && !mar.fallo && mapa.getLayer('agua')) mapa.setPaintProperty('agua', 'fill-color', ['match', ['get', 'tipo'], 'mar', '#e0cb9f', 'laguna', '#6f9896', 'canal', '#62807f', '#66878a']); /* bajo el mar 3D va arena: la orilla no deja ver una franja azul */ ui.cargado(); if (ok) { window.listo = true; clearInterval(mira); repintar(); if (['auto', 'lancha'].includes(q.get('modo'))) ui.manejar(q.get('modo'), null); } } else repintar(); }, 250);
 }
 function alfiler() { const c = document.createElement('canvas'); c.width = 56; c.height = 72; const g = c.getContext('2d'); g.fillStyle = '#e4572e'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(28, 68); g.bezierCurveTo(6, 42, 4, 34, 4, 27); g.arc(28, 27, 24, Math.PI, 0); g.bezierCurveTo(52, 34, 50, 42, 28, 68); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(28, 27, 9, 0, 7); g.fill(); return g.getImageData(0, 0, 56, 72); }

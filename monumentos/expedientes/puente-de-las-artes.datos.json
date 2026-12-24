@@ -1,0 +1,51 @@
+{
+ "id": "puente-de-las-artes",
+ "datos": [
+  {
+   "t": "Ancho",
+   "v": "8 metros, para pasear y sentarse además de cruzar",
+   "fuente": "https://bnamx.org.mx/participante/parque-laguna-del-carpintero/",
+   "sitio": "Bienal de Arquitectura Mexicana"
+  },
+  {
+   "t": "Proyecto",
+   "v": "Daniel Jesús Holguera Llerena, del despacho Holler",
+   "fuente": "https://bnamx.org.mx/participante/parque-laguna-del-carpintero/",
+   "sitio": "Bienal de Arquitectura Mexicana"
+  },
+  {
+   "t": "Apertura",
+   "v": "Marzo de 2021, con la primera etapa del parque",
+   "fuente": "https://tampico.gob.mx/blog/2021/03/29/aperturan-primera-etapa-del-proyecto-de-laguna-del-carpintero/",
+   "sitio": "Gobierno de Tampico"
+  },
+  {
+   "t": "Quién pasa",
+   "v": "Solo peatones",
+   "fuente": "https://tampico.gob.mx/ruta-laguna-del-carpintero",
+   "sitio": "Gobierno de Tampico"
+  }
+ ],
+ "mira": [
+  {
+   "v": "El puente se curva en dos sentidos: de lado y hacia arriba, para abrir la vista a la laguna",
+   "fuente": "https://bnamx.org.mx/participante/parque-laguna-del-carpintero/",
+   "sitio": "Bienal de Arquitectura Mexicana"
+  },
+  {
+   "v": "Lo sostienen patas de acero en forma de V sobre pilotes de concreto claro",
+   "fuente": "https://bnamx.org.mx/participante/parque-laguna-del-carpintero/",
+   "sitio": "Bienal de Arquitectura Mexicana"
+  },
+  {
+   "v": "Bancas, macetones y faroles a lo largo de la duela rojiza",
+   "fuente": "https://www.hoytamaulipas.net/notas/450659/Anuncia-Chucho-Nader-apertura-de-puente-peatonal-y-jardin-de-las-artes-en-Laguna-del-Carpintero.html",
+   "sitio": "Hoy Tamaulipas"
+  }
+ ],
+ "historia": {
+  "v": "Sustituyó al antiguo puente de madera, que ya unía el parque con la Expo y el METRO y se empezó a desmontar en octubre de 2020. El nuevo es la pieza central del Parque Laguna del Carpintero.",
+  "fuente": "https://www.milenio.com/politica/comunidad/tampico-desmantelan-puente-de-laguna-del-carpintero",
+  "sitio": "Milenio"
+ }
+}

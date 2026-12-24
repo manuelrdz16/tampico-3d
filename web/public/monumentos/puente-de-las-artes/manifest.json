@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "puente-de-las-artes",
+  "name": "Puente de las Artes",
+  "city_id": "tampico-3d",
+  "center": [
+    -97.855803,
+    22.234133
+  ],
+  "height_m": 8.91,
+  "height_source": "https://bnamx.org.mx/participante/parque-laguna-del-carpintero/",
+  "author": "Tampico 3D",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "duela",
+    "1": "duela_clara",
+    "2": "duela_oscura",
+    "3": "acero",
+    "4": "barandal",
+    "5": "concreto",
+    "6": "farol",
+    "7": "lampara",
+    "8": "maceta",
+    "9": "banca",
+    "10": "tronco",
+    "11": "hoja",
+    "12": "planta"
+  }
+}
