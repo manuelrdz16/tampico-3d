@@ -13,5 +13,5 @@ function crear() {
   const p = new Uint8Array(N * N * 4), byte = v => Math.min(255, Math.max(0, Math.round(v * 255))); for (let i = 0; i < N * N; i++) { for (let c = 0; c < 3; c++) p[i * 4 + c] = byte(.5 + f[c][i] * .2); p[i * 4 + 3] = byte(Math.max(0, 1 - Math.abs(f[3][i] - .15) * 14) * (f[0][i] > -.3 ? 1 : 0)); }
   const t = new THREE.DataTexture(p, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapNearestFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
 }
-/** Uniformes compartidos. uDetalle: 0 en la calidad ligera, sobre el satélite y en las capas de datos; 1 en lo demás. */
-export const TEXTURA = { uRuido: { value: crear() }, uDetalle: { value: 1 } };
+/** Uniformes compartidos. uDetalle (muros, azoteas, monumentos, árboles) y uPiso (suelo y calles): 0 en la calidad ligera y en las capas de datos; el piso también se apaga sobre el satélite. */
+export const TEXTURA = { uRuido: { value: crear() }, uDetalle: { value: 1 }, uPiso: { value: 1 } };

@@ -39,7 +39,7 @@ void main() {
       c = mix( c, vec3( .92, .91, .87 ), raya * usada * .8 ); }
   }
   // De noche: charcos de luz de los arbotantes, uno cada 28 m
-  float foco = cos( s / 28. * 6.2832 ) * .5 + .5; c = mix( c, c * vec3( 1.32, 1.0, .6 ) * ( .72 + .5 * foco * foco ), uNoche );
+  float foco = cos( s / 28. * 6.2832 ) * .5 + .5; c = mix( c, c * mix( vec3( 1.04, .8, .5 ), vec3( .95, .86, .72 ), vTipo.x == 1. ? .6 : 0. ) * ( .78 + .34 * foco * foco ), uNoche );
   gl_FragColor = vec4( c, alfa ); }`;
 
 export class Calles {
@@ -50,7 +50,7 @@ export class Calles {
   material(X, Zz) { const m = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...this.base, uEsquina: { value: new THREE.Vector2(X, Zz) } }, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, stencilWrite: true, stencilFunc: THREE.NotEqualStencilFunc, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp }); return m; }
   /** Teselas a la vista de cerca. Espera a que estén los edificios: solo hay banqueta donde hay casas. */
   actualizar(foco, dist, visible) {
-    const si = this.activa = this.visible && TEXTURA.uDetalle.value > 0 && dist < LEJOS; if (!si) return; const cx = Math.floor((foco.x * E + OX) * K), cy = Math.floor((foco.z * E + OY) * K);
+    const si = this.activa = this.visible && TEXTURA.uPiso.value > 0 && dist < LEJOS; if (!si) return; const cx = Math.floor((foco.x * E + OX) * K), cy = Math.floor((foco.z * E + OY) * K);
     for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) {
       if (x < this.r[0] || y < this.r[1] || x > this.r[2] || y > this.r[3]) continue; const k = `14/${x}/${y}`, X = esquinaX(Z, x), Zz = esquinaZ(Z, y), S = this.S, d = Math.hypot(Math.max(X - foco.x, 0, foco.x - X - S), Math.max(Zz - foco.z, 0, foco.z - Zz - S)); let e = this.t.get(k); const ve = d < 900 && visible(X, Zz, S); if (e) { if (e.m) e.m.visible = ve; if (ve) e.visto = performance.now(); continue; } if (!ve || this.pide || (this.edificios.t.has(k) && this.edificios.t.get(k).estado !== 'lista')) continue;
       e = { x, y, X, Z: Zz, visto: performance.now() }; this.t.set(k, e); this.pide = true; tesela('base', Z, x, y).then(b => b ? pedir({ tipo: 'pavimento', clave: k, bytes: b, S, x0: X, z0: Zz }, [b]) : null).then(r => { if (r?.idx?.length) this.armar(e, r); }).catch(err => console.warn('pavimento', k, err)).finally(() => { this.pide = false; this.alCambiar(); });
