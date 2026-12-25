@@ -3,12 +3,13 @@
 import * as THREE from 'three';
 import { json, hay } from './datos.js';
 import { aLocal } from './marco.js';
-import { OJO, CIELO } from './cielo.js';
-import { Obra, chica, grande, patio, cajones, carritos, postes, pares, dentro, esquinas, azar, alturas, lados, pisoAzotea, CADENAS } from './tiendas/forma.js';
+import { OJO, FRENTE, CIELO } from './cielo.js';
+import { Obra, chica, grande, patio, cajones, carritos, pares, dentro, esquinas, azar, alturas, lados, pisoAzotea, CADENAS } from './tiendas/forma.js';
 import { material, rotulos, suelo } from './tiendas/material.js';
 const CEL = 400, G = Math.PI / 180, triangula = p => THREE.ShapeUtils.triangulateShape(p.map(([x, z]) => new THREE.Vector2(x, z)), []);
 /** Distancias en metros: cerca (detalle de cadenas), grande (detalle de plazas), lejos (cadenas simples), autos y su tope */
-const NIVEL = { alta: { cerca: 420, grande: 1000, lejos: 6000, autos: 560, tope: 900 }, media: { cerca: 230, grande: 620, lejos: 3800, autos: 340, tope: 420 }, ligera: { cerca: 130, grande: 300, lejos: 2200, autos: 150, tope: 90 } };
+const NIVEL = { alta: { cerca: 420, grande: 1000, lejos: 6000, autos: 700, tope: 900 }, media: { cerca: 230, grande: 620, lejos: 3800, autos: 460, tope: 500 }, ligera: { cerca: 130, grande: 300, lejos: 2200, autos: 150, tope: 90 } };
+const bola = new THREE.Sphere(), v3 = new THREE.Vector3();
 const PINTURAS = [0xf2f2ef, 0xf2f2ef, 0xd9dbdc, 0xb4b8bb, 0x8c9296, 0x33373b, 0x1d2023, 0x8e1f22, 0x24477a, 0x6b2a24, 0xc9bfa8];
 
 export class Tiendas {
@@ -50,20 +51,20 @@ export class Tiendas {
   soltar(g) { for (const [i, m] of g.n.entries()) if (m) { g.g.remove(m); m.geometry.dispose(); g.n[i] = null; } if (g.piso?.isMesh) { this.piso.remove(g.piso); g.piso.geometry.dispose(); } g.piso = null; }
   rehacer() { for (const q of [...(this.grandes ?? []), ...this.celdas.values()]) this.soltar(q.g); this.clave = null; this.alCambiar(); }
   /** Antes de cada cuadro. Arma lo que falta con un presupuesto de tiempo y enciende el nivel que toca. */
-  actualizar(nivel, manejando) {
+  actualizar(nivel, vista) {
     if (!this.grandes) return false; const N = NIVEL[nivel] ?? NIVEL.media, si = this.grupo.visible = this.piso.visible = this.visible; if (!si) return false; const t0 = performance.now(); let cambio = false, falta = false; const ox = OJO.x, oz = OJO.z, oy = OJO.y;
     const pon = (q, d, cerca, lejos) => { const g = q.g; let n = d < cerca ? 1 : d < lejos ? 0 : -1; if (n >= 0 && !g.n[n]) { if (performance.now() - t0 < 7) this.armar(q, n); else { falta = true; if (g.n[1 - n]) n = 1 - n; else n = -1; } } for (const i of [0, 1]) { const m = g.n[i]; if (m && m.visible !== (i === n)) { m.visible = i === n; cambio = true; } } if (g.piso?.isMesh) g.piso.visible = d < cerca * 1.6; };
     for (const e of this.grandes) pon(e, Math.max(0, Math.hypot(e.x - ox, e.z - oz, oy) - e.r), N.grande, 15000); for (const c of this.celdas.values()) pon(c, Math.hypot(Math.max(c.x - ox, 0, ox - c.x - CEL), Math.max(c.z - oz, 0, oz - c.z - CEL), oy), N.cerca, N.lejos);
-    const k = `${nivel}/${Math.round(ox / 25)}/${Math.round(oz / 25)}/${Math.round(oy / 40)}`; if (k !== this.clave) { this.clave = k; this.estacionar(N); cambio = true; } if (falta) this.alCambiar(); void manejando; return cambio;
+    const k = `${nivel}/${Math.round(ox / 25)}/${Math.round(oz / 25)}/${Math.round(oy / 40)}/${Math.round(Math.atan2(FRENTE.x, FRENTE.z) * 6)}`; if (k !== this.clave) { this.clave = k; this.estacionar(N, vista); cambio = true; } if (falta) this.alCambiar(); return cambio;
   }
   // ---------- autos estacionados: cuáles cajones están ocupados y de qué color es dibujo
   ocupados(q) {
     if (q.car) return q.car; const l = []; if (q.p) { if (q.est) { const no = carritos(q); for (const [i, f] of q.est.f.entries()) for (const [x, z, a, k] of cajones(f)) { const h = azar(i * 1009 + k * 31 + (q.i + 1) * 7919); if (h > .52 || no.has(i * 1000 + k)) continue; l.push(x, z, a + (h < .12 ? 180 : 0), h, NaN); } } if (q.azo) { const y = pisoAzotea(q, this.y); for (const [i, f] of q.azo.entries()) for (const [x, z, a, k] of cajones(f)) { const h = azar(i * 701 + k * 37 + 5); if (h < .3) l.push(x, z, a, h, y); } } }
     else if (q.caj) for (let k = 0; k < q.caj; k++) { const h = azar(k * 331 + q.i * 7919); if (h > .42) continue; const u = (k - (q.caj - 1) / 2) * 2.6, s = Math.sin(q.a * G), c = Math.cos(q.a * G); l.push(q.x + c * u + s * 3.62, q.z + s * u - c * 3.62, q.a + 180, h, NaN); } return q.car = l;
   }
-  estacionar(N) {
-    const M = this.autos, m = new THREE.Matrix4(), c = new THREE.Color(), cand = []; if (OJO.y < N.autos) for (const q of this.l) { if (Math.hypot(q.x - OJO.x, q.z - OJO.z) > N.autos + q.r + 160) continue; const l = this.ocupados(q); for (let i = 0; i < l.length; i += 5) { const d = Math.hypot(l[i] - OJO.x, l[i + 1] - OJO.z, OJO.y); if (d < N.autos) cand.push([d, l[i], l[i + 1], l[i + 2], l[i + 3], l[i + 4]]); } }
-    if (cand.length > N.tope) { cand.sort((a, b) => a[0] - b[0]); cand.length = N.tope; } let n = 0; for (const [, x, z, a, h, y] of cand) { const s = Math.sin(a * G), k = Math.cos(a * G), dx = (azar(h * 1e6 | 0) - .5) * .3, y0 = Number.isNaN(y) ? this.y(x, z) + .1 : y, y1 = Number.isNaN(y) ? (this.y(x + s * 2, z - k * 2) - this.y(x - s * 2, z + k * 2)) / 4 : 0; m.set(-k, s * -y1, s, x + k * dx, 0, 1, y1, y0, -s, -k * -y1, -k, z + s * dx, 0, 0, 0, 1); M.setMatrixAt(n, m); M.setColorAt(n, c.set(PINTURAS[azar(h * 9e6 | 0) * PINTURAS.length | 0])); n++; }
+  estacionar(N, vista) { // solo los que caben en la vista, con holgura; si pasan del tope se ralean los de lejos
+    const M = this.autos, m = new THREE.Matrix4(), c = new THREE.Color(), cand = []; if (OJO.y < N.autos) for (const q of this.l) { if (Math.hypot(q.x - OJO.x, q.z - OJO.z) > N.autos + q.r + 160) continue; const l = this.ocupados(q); for (let i = 0; i < l.length; i += 5) { const d = Math.hypot(l[i] - OJO.x, l[i + 1] - OJO.z, OJO.y); if (d < N.autos && (!vista || d < 60 || vista.intersectsSphere(bola.set(v3.set(l[i], this.y(l[i], l[i + 1]), l[i + 1]), 40)))) cand.push([d, l[i], l[i + 1], l[i + 2], l[i + 3], l[i + 4]]); } }
+    if (cand.length > N.tope) { const c0 = q => q[0] < 80 ? q[0] : 80 + azar(q[4] * 7e6 | 0) * 300 + q[0] * .2; cand.sort((a, b) => c0(a) - c0(b)); cand.length = N.tope; } let n = 0; for (const [, x, z, a, h, y] of cand) { const s = Math.sin(a * G), k = Math.cos(a * G), dx = (azar(h * 1e6 | 0) - .5) * .3, y0 = Number.isNaN(y) ? this.y(x, z) + .1 : y, y1 = Number.isNaN(y) ? (this.y(x + s * 2, z - k * 2) - this.y(x - s * 2, z + k * 2)) / 4 : 0; m.set(-k, s * -y1, s, x + k * dx, 0, 1, y1, y0, -s, -k * -y1, -k, z + s * dx, 0, 0, 0, 1); M.setMatrixAt(n, m); M.setColorAt(n, c.set(PINTURAS[azar(h * 9e6 | 0) * PINTURAS.length | 0])); n++; }
     M.count = n; M.visible = n > 0; M.instanceMatrix.clearUpdateRanges(); M.instanceMatrix.addUpdateRange(0, n * 16); M.instanceMatrix.needsUpdate = true; if (M.instanceColor) { M.instanceColor.clearUpdateRanges(); M.instanceColor.addUpdateRange(0, n * 3); M.instanceColor.needsUpdate = true; }
   }
   crearAutos() { // auto sencillo: carrocería, cabina con vidrios oscuros y llantas
@@ -98,4 +99,3 @@ export class Tiendas {
   }
   altos(e) { if (e.p) { const A = alturas(e, this.y); return [A.piso, A.top]; } const y = this.frente(e); return [y, y + CADENAS[e.c].alto]; }
 }
-void postes;

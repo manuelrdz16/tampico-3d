@@ -29,17 +29,20 @@ ag = pq.read_table(W+'tmp_p2/agua.parquet').to_pydict(); AGUA = loc(shapely.from
 EST = [loc(shapely.from_wkb(x['geometry'])) for x in pq.read_table(W+'raw/infrastructure.parquet').to_pylist() if x['class'] == 'parking']; EST = P([p for g in EST if g.geom_type in ('Polygon', 'MultiPolygon') for p in shapely.get_parts(g)]); TE = shapely.STRtree(EST)
 lug = pq.read_table(W+'raw/place.parquet').to_pylist(); nm = lambda x: ((x['names'] or {}).get('primary') or '')
 
-def calle(p, max_=70):
+VACIAS = set('calle avenida boulevard blvd ave del las los prolongacion prol sur norte carretera carr esq col colonia zona centro tampico madero ciudad altamira esquina general doctor licenciado num tamaulipas oriente poniente entre'.split())
+pal = lambda s: {q for q in re.findall('[a-z0-9]{3,}', sin(s)) if q not in VACIAS and not q.isdigit()}
+pv = [pal(n) for n in nomv]
+def calle(p, max_=70, dirp=frozenset()):
     """Calle a la que mira algo que está en p: pesa la distancia al arroyo y la clase. (punto, distancia al borde, clase, nombre, dirección)"""
     m = None
     for i in TV.query(p.buffer(max_)):
         d = via[i].distance(p)
         if d > max_: continue
-        w = d-MITAD[cl[i]]+RANGO[cl[i]]
+        w = d-MITAD[cl[i]]+RANGO[cl[i]]-(14+RANGO[cl[i]] if dirp & pv[i] else 0)   # la calle que dice la dirección manda
         if m is None or w < m[0]: m = (w, i, d)
     if m is None: return None
     _, i, d = m; s = via[i].project(p); q = via[i].interpolate(s); a, b = via[i].interpolate(max(0, s-3)), via[i].interpolate(min(via[i].length, s+3)); u = P([b.x-a.x, b.y-a.y]); u = u/(np.hypot(*u) or 1)
-    return dict(q=P([q.x, q.y]), d=d-MITAD[cl[i]], c=cl[i], n=nomv[i], u=u)
+    return dict(q=P([q.x, q.y]), d=d-MITAD[cl[i]], c=cl[i], n=nomv[i], u=u, si=bool(dirp & pv[i]))
 def rect(x, z, w, d, az):
     """Rectángulo con el centro del FRENTE en x, z. az: hacia dónde mira, grados desde el norte."""
     r = shapely.box(-w/2, 0, w/2, d); return af.translate(af.rotate(r, az, origin=(0, 0)), x, z)   # en el marco z crece al sur: girar az horario = ángulo positivo
@@ -65,10 +68,11 @@ def estacionamiento(p, az, n, amplio=75):
         zona = shapely.union_all([s.buffer(9.5, cap_style='flat') for s in l]).buffer(3).buffer(-3); origen = 'pasillos'
     zona = zona.difference(p.buffer(4.5)); v = [via[i].buffer(MITAD[cl[i]]+1.6) for i in TV.query(zona)]
     if v: zona = zona.difference(shapely.union_all(v))
-    toldos, estorbo = [], []
+    toldos, estorbo, motas = [], [], []
     for k in otras:
         if not zona.intersects(H[k]): continue
         r = H[k].minimum_rotated_rectangle; c = P(r.exterior.coords); l1, l2 = np.hypot(*(c[1]-c[0])), np.hypot(*(c[2]-c[1])); L, A = max(l1, l2), min(l1, l2)
+        if ha[k] < 75 and hh[k] < 4.6 and H[k].within(zona): motas.append(int(hid[k])); continue   # manchas de auto o carritos que la detección tomó por casa
         if L/A > 2.3 and hh[k] <= 4.6 and 3 < A < 13 and H[k].intersection(zona).area > .7*ha[k]: u = c[1]-c[0] if l1 >= l2 else c[2]-c[1]; toldos.append((r.centroid, L, A, math.degrees(math.atan2(u[1], u[0])), int(hid[k])))
         else: estorbo.append(H[k].buffer(.8))
     red = [s.intersection(zona.buffer(4)) for s in pas]; red = [g for s in red for g in shapely.get_parts(s) if g.geom_type == 'LineString' and g.length > 5]
@@ -103,6 +107,7 @@ def estacionamiento(p, az, n, amplio=75):
                     corre = None
     tol = [[*dm([c.x, c.y]), int(L*10), int(A*10), int(round(an*10))] for c, L, A, an, _ in toldos if any(shapely.box(c.x-6, c.y-6, c.x+6, c.y+6).intersects(h) for h in hechas)]
     quita = [i for c, L, A, an, i in toldos if any(shapely.box(c.x-6, c.y-6, c.x+6, c.y+6).intersects(h) for h in hechas)]
+    quita += motas
     if sum(f[3] for f in filas) < 20: return None
     zona = zona.simplify(.6); po = [q for q in shapely.get_parts(zona) if q.geom_type == 'Polygon' and q.area > 300 and any(q.intersects(h) for h in hechas)]
     return dict(p=[[dm(q.exterior.coords[:-1]), *[dm(r.coords[:-1]) for r in q.interiors if shapely.Polygon(r).area > 12]] for q in po], f=filas, t=tol, q=quita, de=origen, n=sum(f[3] for f in filas))
@@ -155,19 +160,20 @@ MAN = {'tresb': [dict(lon=-97.8624, lat=22.21582, dir='Dr. Carlos Canseco 304, C
 cuenta = collections.OrderedDict(); fuera = []
 def poner(c, x0, z0, W0, D0, rango, tope, info):
     """Busca huella y calle para un punto. Devuelve la tienda o None."""
-    p = shapely.Point(x0, z0); R = 40; cand = []
+    dp = pal(info.get('dir')); p = shapely.Point(x0, z0); cerca = any(dp & pv[i] for i in TV.query(p.buffer(75)) if via[i].distance(p) < 75); R = 58 if cerca else 40; cand = []
     for k in TH.query(p.buffer(R)):
         if hid[k] in usadas: continue
         d = H[k].distance(p)
         if d > R or ha[k] < rango[0]*.8: continue
         if any(o.intersects(H[k].centroid) for o in ocup): continue
-        via_ = calle(H[k].centroid if ha[k] < rango[1]*1.3 else p, 90)
+        via_ = calle(H[k].centroid if ha[k] < rango[1]*1.3 else p, 90, dp)
         if not via_: continue
         q = shapely.Point(via_['q']); fr = H[k].distance(q)-MITAD[via_['c']]
-        w = d+max(0, fr-14)*.7+RANGO[via_['c']]*.9+(max(0, rango[0]-ha[k])*.12)+max(0, ha[k]-rango[1])/rango[1]*5
+        w = d+max(0, fr-14)*.7+(0 if via_['si'] else RANGO[via_['c']]*.9+(20 if cerca else 0))+(max(0, rango[0]-ha[k])*.12)+max(0, ha[k]-rango[1])/rango[1]*5
         cand.append((w, k, via_))
     cand.sort(key=lambda q: q[0])
-    for w, k, v in cand[:6]:
+    def tapado(m, q, k): l = shapely.LineString([m, q]); return any(j != k and H[j].intersection(l).length > 1.5 for j in TH.query(l) if hid[j] not in usadas)   # otra casa entre la tienda y su calle
+    for w, k, v, estricto in [(*q, e) for e in (True, False) for q in cand[:7]]:
         g = simplifica(H[k], .4); q = shapely.Point(v['q'])
         if ha[k] <= rango[1]:
             r = P(g.minimum_rotated_rectangle.exterior.coords)[:4]; mejor = None
@@ -177,7 +183,7 @@ def poner(c, x0, z0, W0, D0, rango, tope, info):
             _, m, nn, an, fo = mejor; an2, fo2 = min(an, tope), min(fo, tope*1.35)
             if an2 < W0*.45 or fo2 < 4: continue
             az = math.degrees(math.atan2(nn[0], -nn[1])) % 360; R_ = rect(*m, an2, fo2, az)
-            if not libre_calle(R_) or en_agua(R_) or any(o.intersects(R_) for o in ocup): continue
+            if not libre_calle(R_) or en_agua(R_) or any(o.intersects(R_) for o in ocup) or (estricto and tapado(m, v['q'], k)): continue
             # otras huellas que el modelo tapa casi por completo salen también
             q2 = [int(hid[k])]; malo = False
             for j in TH.query(R_):
@@ -194,19 +200,19 @@ def poner(c, x0, z0, W0, D0, rango, tope, info):
             if L < min(W0*.7, 7): continue
             u = (b-a)/L; nn = P([u[1], -u[0]]); 
             if g.contains(shapely.Point((a+b)/2+nn*.5)): nn = -nn
-            W1 = min(W0, L-.6); s = np.clip((P([x0, z0])-a)@u, W1/2+.3, L-W1/2-.3); m = a+u*s; de = calle(shapely.Point(m+nn*2), 70)
+            W1 = min(W0, L-.6); s = np.clip((P([x0, z0])-a)@u, W1/2+.3, L-W1/2-.3); m = a+u*s; de = calle(shapely.Point(m+nn*2), 70, dp)
             if not de: continue
             h_ = de['q']-m; dl = np.hypot(*h_); co = nn@h_/(dl or 1)
             if co < .5: continue
-            pun = np.hypot(*(m-[x0, z0]))+RANGO[de['c']]*1.2+dl*.25
+            pun = np.hypot(*(m-[x0, z0]))+(0 if de['si'] else RANGO[de['c']]*1.2+(10 if cerca else 0))+dl*.25
             if mejor is None or pun < mejor[0]: mejor = (pun, m, nn, W1, de)
         if mejor and mejor[0] < 75:
             _, m, nn, W1, de = mejor; m = m+nn*.7; az = math.degrees(math.atan2(nn[0], -nn[1])) % 360; D1 = 5; R_ = rect(*m, W1, D1, az)
-            if not libre_calle(R_) or en_agua(R_) or any(o.intersects(R_) for o in ocup): continue
+            if not libre_calle(R_) or en_agua(R_) or any(o.intersects(R_) for o in ocup) or (estricto and tapado(m, de['q'], k)): continue
             if any(H[j].intersection(R_).area > 4 for j in TH.query(R_) if j != k and hid[j] not in usadas): continue
             return dict(como='local', x=m[0], z=m[1], w=W1, d=D1, a=az, q=[], h=float(hh[k]), via=de, R=R_, ed=int(hid[k]))
     # sin huella: junto a la calle, donde quepa
-    v = calle(p, 60)
+    v = calle(p, 75, dp)
     if not v: return None
     for ds in (0, 4, -4, 8, -8, 13, -13, 19, -19, 26, -26, 34, -34):
         for lado in ((1, -1) if (P([-v['u'][1], v['u'][0]])@(P([x0, z0])-v['q'])) >= 0 else (-1, 1)):
