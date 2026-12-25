@@ -13,7 +13,7 @@ export class Escena {
     Object.assign(this, { mapa, relieve, calidad, id: 'ciudad3d', type: 'custom', renderingMode: '3d' });
     this.escena = new THREE.Scene(); this.escena.matrixWorldAutoUpdate = false; this.camara = new THREE.PerspectiveCamera(); this.camara.matrixAutoUpdate = false; this.camara.matrixWorldAutoUpdate = false;
     this.luz = nuevaLuz(); this.sol = new THREE.DirectionalLight('#fff', 3); this.sol.castShadow = true; this.sol.matrixAutoUpdate = false; this.sol.target.matrixAutoUpdate = false; this.hemi = new THREE.HemisphereLight('#fff', '#988', 1.3); this.escena.fog = new THREE.FogExp2('#fff', 5e-5);
-    this.fondo = [tinte(), bruma(), boveda()]; this.receptor = this.crearReceptor(); this.escena.add(this.sol, this.sol.target, this.hemi, this.receptor, ...this.fondo);
+    this.fondo = [tinte(), bruma(), boveda()]; this.uMancha = { value: 1 }; this.receptor = this.crearReceptor(); this.escena.add(this.sol, this.sol.target, this.hemi, this.receptor, ...this.fondo);
     this.foco = { x: 0, y: 0, z: 0 }; this.dist = 2000; this.frustum = new THREE.Frustum(); this.antes = []; this.reflejables = []; this.agua = null; this.sombraSucia = true; this.sombraClave = ''; this.t0 = performance.now(); this.cuadros = 0; this.rango = null; this.estadisticas = {};
   }
   onAdd(mapa, gl) {
@@ -22,8 +22,8 @@ export class Escena {
   }
   crearReceptor() { // malla que sigue al relieve y solo recibe la sombra
     const N = 72, g = new THREE.PlaneGeometry(1, 1, N, N); g.rotateX(-Math.PI / 2); g.deleteAttribute('uv'); const m = new THREE.ShadowMaterial({ color: '#0c1a33', opacity: .4, fog: false, depthTest: false, depthWrite: false }); m.transparent = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor;
-    m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vL; varying vec2 vS; void main() { vL = position.xz * 2.; vS = ( modelMatrix * vec4( position, 1. ) ).xz;'); Object.assign(s.uniforms, TEXTURA); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec2 vL; varying vec2 vS; uniform highp sampler2D uRuido; uniform float uPiso; void main() {').replace('#include <tonemapping_fragment>', `gl_FragColor.a *= 1. - smoothstep( .72, .98, length( vL ) );
-if ( uPiso > 0. ) { // textura del suelo: manchones, matas y grano que oscurecen o asolean lo que pintó el mapa; se junta con la sombra en una sola pasada
+    m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec2 vL; varying vec2 vS; void main() { vL = position.xz * 2.; vS = ( modelMatrix * vec4( position, 1. ) ).xz;'); Object.assign(s.uniforms, TEXTURA, { uMancha: this.uMancha }); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec2 vL; varying vec2 vS; uniform highp sampler2D uRuido; uniform float uPiso; uniform float uMancha; void main() {').replace('#include <tonemapping_fragment>', `gl_FragColor.a *= 1. - smoothstep( .72, .98, length( vL ) );
+if ( uPiso * uMancha > 0. ) { // de lejos, donde no llega suelo.js: manchones, matas y grano que oscurecen o asolean lo que pintó el mapa; se junta con la sombra en una sola pasada
   float mp = min( length( dFdx( vS ) ), length( dFdy( vS ) ) ), n = ( texture( uRuido, vS * .029 ).r - .5 ) * .5, z = log2( max( mp, 1e-4 ) * 256. );
   if ( mp < .22 ) n += ( textureLod( uRuido, vS * .61, max( z - .2, 0. ) ).g - .5 ) * .7 * ( 1. - smoothstep( .05, .22, mp ) ); n *= uPiso * ( 1. - smoothstep( .6, .95, length( vL ) ) );
   float a = n < 0. ? min( - n * .62, .22 ) : min( n * .16, .07 ), s = gl_FragColor.a, k = 1. - ( 1. - a ) * ( 1. - s ); gl_FragColor = vec4( ( ( n < 0. ? vec3( .05, .055, .03 ) : vec3( 1., .95, .82 ) ) * a * ( 1. - s ) + gl_FragColor.rgb * s ) / max( k, 1e-4 ), k ); }`); };
@@ -51,7 +51,7 @@ if ( uPiso > 0. ) { // textura del suelo: manchones, matas y grano que oscurecen
     if (d > 7000) { if (this.sol.castShadow) { this.sol.castShadow = false; this.receptor.visible = false; } return; }
     if (!this.sol.castShadow) { this.sol.castShadow = this.receptor.visible = true; this.sombraSucia = true; }
     if (clave !== this.sombraClave) { this.sombraClave = clave; this.sombraSucia = true; const y0 = this.relieve.altura(cx, cz), p = this.receptor.geometry.attributes.position, N = this.receptor.userData.N, L = R * 2.05; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { const k = i * (N + 1) + j; p.array[k * 3 + 1] = Math.max(0, this.relieve.altura(cx + p.array[k * 3] * L, cz + p.array[k * 3 + 2] * L)) + .15; } p.needsUpdate = true; this.receptor.matrix.makeScale(L, 1, L).setPosition(cx, 0, cz); this.receptor.matrixWorld.copy(this.receptor.matrix); this.centroSombra = [cx, y0, cz, R]; }
-    if (!this.sombraSucia) return; this.sombraSucia = false;
+    if (!this.sombraSucia || this.ahorro && clave === this.claveHecha && performance.now() - this.ultSombra < 450 * this.ahorro) return; this.sombraSucia = false; this.claveHecha = clave; this.ultSombra = performance.now();
     if (s.mapSize.x !== n.sombra) { s.mapSize.set(n.sombra, n.sombra); s.map?.dispose(); s.map = null; }
     const [x, y, z, rr] = this.centroSombra, l = this.luz.dirLuz, c = s.camera, F = 3200; c.left = c.bottom = -rr * 1.05; c.right = c.top = rr * 1.05; c.near = 50; c.far = F * 2; c.updateProjectionMatrix(); s.bias = -.00012 - rr * 6e-8; s.normalBias = rr / n.sombra * .7; s.radius = 1.6;
     // Anclar al texel para que la sombra no tiemble al moverse

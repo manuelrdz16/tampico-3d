@@ -182,7 +182,7 @@ export class Agua {
     const q = this.q, R = this.reflejo, U = this.U; if (!R || !this.teselas.size) { U.uRef.value.x = 0; return false; }
     const m = camara.matrixWorld.elements, h = m[13], k = 1 - suave(q.altoReflejo * 0.6, q.altoReflejo, h); if (k <= 0.01 || h < 0.3) { U.uRef.value.x = 0; return false; }
     const moviendo = !this._mv || this._difiere(camara); // con la cámara quieta basta refrescar de vez en cuando
-    if (R.activo && this._cuadro % (moviendo ? q.cadaReflejo : 30)) { U.uRef.value.x = k; return false; }
+    if (R.activo && this._cuadro % (moviendo ? q.cadaReflejo * (1 + (this.ahorro ?? 0)) : 30)) { U.uRef.value.x = k; return false; }
     R.pintar(renderer, escena, camara, objetosReflejables, this.grupo); U.tReflejo.value = R.rt.texture; U.uMatReflejo.value.copy(R.mat); U.uRef.value.set(k, R.alto * Math.abs(camara.projectionMatrix.elements[5]) * 0.5, q.nivelRef, q.alcanceReflejo); return true;
   }
   _difiere(c) { const a = c.matrixWorldInverse.elements, p = c.projectionMatrix.elements, b = this._mv ??= new Float64Array(20); let d = 0; for (let i = 0; i < 16; i++) { d = Math.max(d, Math.abs(a[i] - b[i])); b[i] = a[i]; } d = Math.max(d, Math.abs(p[0] - b[16]), Math.abs(p[8] - b[17]), Math.abs(p[9] - b[18])); b[16] = p[0]; b[17] = p[8]; b[18] = p[9]; return d > 1e-5; }
