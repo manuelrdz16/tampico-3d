@@ -1,7 +1,7 @@
 // Formas de las tiendas: cajas, lonas, marquesinas y letreros hechos por código. Sin Three ni mapa: se prueba solo en Node (pruebas/tiendas.mjs).
 // Marco de cada fachada: u a la derecha de quien mira de frente, y arriba, f hacia afuera. Medidas en metros.
 /** Clases de acabado que entiende el sombreador (material.js) */
-export const K = { LISO: 0, VIDRIO: 1, LAMINA: 2, PANEL: 3, AZOTEA: 4, LUZ: 6, CORTINA: 7, NIVELES: 8, TRAGALUZ: 9, CELOSIA: 10, LETRA: 16 };
+export const K = { LISO: 0, VIDRIO: 1, LAMINA: 2, PANEL: 3, AZOTEA: 4, LUZ: 6, CORTINA: 7, NIVELES: 8, TRAGALUZ: 9, CELOSIA: 10, CONCRETO: 11, FOLLAJE: 12, LADRILLO: 13, REJA: 14, CRISTAL: 15, LETRA: 16, LOSA: 5 };
 /** Colores de letra del atlas de rótulos: LETRA + índice */
 export const LETRAS = ['#ffffff', '#d6177c', '#c4202c', '#1c3f7a', '#f07a22', '#ffd23c', '#1f7a43', '#26343b'];
 const B = K.LETRA, [BLANCA, ROSA, ROJA, AZUL, NARANJA, AMARILLA, VERDE, TINTA] = LETRAS.map((_, i) => B + i);

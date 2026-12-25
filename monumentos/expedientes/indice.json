@@ -218,5 +218,21 @@
   "huellas": [
    "cf430e02-1dbd-4fa5-b71b-7cdad137de9e"
   ]
+ },
+ {
+  "id": "iest-anahuac",
+  "nombre": "IEST Anáhuac",
+  "centro": [
+   -97.879786,
+   22.324309
+  ],
+  "altura_m": 18,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://sites.research.google/gr/open-buildings/temporal/",
+  "anio": 1984,
+  "frase": "La universidad nació en 1974 y da clases en este campus desde septiembre de 1984.",
+  "fuente_frase": "https://www.anahuac.mx/iest/nosotros",
+  "nota": "Los edificios siguen fotos de 2022 a 2025, una foto aérea anterior a 2018 y alturas de satélite de 2023, con un margen de 2 a 3 metros. El techo curvo junto al gimnasio, los interiores, las partes traseras, el mobiliario y los autos son aproximados. No se dibujan el escudo ni la letra de la universidad, ni los paneles solares anunciados en 2024, porque no encontré dónde quedaron. El atlas no tiene relación con la universidad.",
+  "huellas": []
  }
 ]

@@ -23,7 +23,7 @@ const rep = []; { const v = new Set(); for (const e of L) for (const q of [...e.
 if (process.argv[2] !== 'sinvisor') {
   const { abrir } = await import('./arnes.mjs'), e = L[2], [lon, lat] = [e.lon, e.lat], p = await abrir({ raiz: RAIZ, html: 'index.html', consulta: `?congelado=1&calidad=media&vista=${lon},${lat},16.8,62,60`, ancho: 390, alto: 700, dpr: 1, silencio: true });
   try { await p.esperar(undefined, 4); await p.evaluar('for(let i=0;i<400&&!window.listo;i++) await dormir(150); await window.atlas.relieve.resto;');
-    const r = await p.evaluar(`const A=window.atlas,T=A.tiendas,o={}; const q=e=>T.y(e.x,e.z); o.n=T.l.length; for(const e of T.grandes) for(const n of [0,1]) if(!e.g.n[n]) T.armar(e,n); for(const c of T.celdas.values()) if(!c.g.n[1]) T.armar(c,1);
+    const r = await p.evaluar(`const A=window.atlas,T=A.tiendas,o={}; const q=e=>T.y(e.x,e.z); o.n=T.l.filter(e=>!e.campus).length; for(const e of T.grandes) for(const n of [0,1]) if(!e.g.n[n]) T.armar(e,n); for(const c of T.celdas.values()) if(!c.g.n[1]) T.armar(c,1);
       o.malY=[]; for(const c of T.celdas.values()){ for(const e of c.l){ const y=T.frente(e), m=[...e.cont.slice(0,2)].map(p=>T.y(p[0],p[1])); if(y<Math.max(...m)-1.2||y>Math.min(...m)+1.2) o.malY.push(e.nombre+' '+(y-m[0]).toFixed(1)+' '+(y-m[1]).toFixed(1)); } }
       o.flota=[]; for(const e of T.grandes){ const b=e.g.n[1].geometry.boundingBox, m=Math.min(...e.p.map(p=>T.y(p[0],p[1]))); if(b.min.y>m-1) o.flota.push(e.nombre); }
       o.tri=T.grandes.map(e=>[e.nombre,e.g.n[1].userData.tri,e.g.n[0].userData.tri]); o.pisado=[]; for(const e of T.l){ if(!e.q.length) continue; const m=e.p??e.cont, x=e.p?e.x:(m[0][0]+m[2][0])/2, z=e.p?e.z:(m[0][1]+m[2][1])/2; }

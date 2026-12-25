@@ -1,0 +1,51 @@
+{
+ "id": "iest-anahuac",
+ "datos": [
+  {
+   "t": "Dirección",
+   "v": "Av. Dr. Burton E. Grossman 501 Poniente, Altamira",
+   "fuente": "https://www.anahuac.mx/iest/nosotros",
+   "sitio": "Universidad Anáhuac"
+  },
+  {
+   "t": "Ciencias de la Salud",
+   "v": "Primera etapa en diciembre de 2014, con 18 salones y más de 5,000 m²",
+   "fuente": "https://sie.iest.edu.mx/pontelabata",
+   "sitio": "IEST Anáhuac"
+  },
+  {
+   "t": "Auditorio",
+   "v": "Mtro. David Gómez, inaugurado en abril de 2019",
+   "fuente": "https://www.anahuac.mx/iest/noticias/50-anos-de-excelencia-educativa",
+   "sitio": "Universidad Anáhuac"
+  },
+  {
+   "t": "Lo más nuevo",
+   "v": "Networking Center, abierto el 5 de septiembre de 2025",
+   "fuente": "https://www.anahuac.mx/iest/noticias/networking-center",
+   "sitio": "Universidad Anáhuac"
+  }
+ ],
+ "mira": [
+  {
+   "v": "El edificio principal de concreto, con su cilindro en la esquina, el arco de ladrillo de la entrada y las jardineras de la explanada, como en agosto de 2024",
+   "fuente": "https://www.anahuac.mx/iest/noticias/maravillosa-bienvenida-al-iest-anahuac",
+   "sitio": "Universidad Anáhuac"
+  },
+  {
+   "v": "El techo de vidrio sobre el que era el jardín interior de la biblioteca, hoy Networking Center",
+   "fuente": "https://www.anahuac.mx/iest/noticias/networking-center",
+   "sitio": "Universidad Anáhuac"
+  },
+  {
+   "v": "Ciencias de la Salud, con sus fajas azul gris, y el auditorio blanco junto a la plaza de sombrillas, como en septiembre de 2025",
+   "fuente": "https://www.anahuac.mx/iest/noticias/un-dia-de-diversion-e-integracion",
+   "sitio": "Universidad Anáhuac"
+  }
+ ],
+ "historia": {
+  "v": "La universidad se fundó el 9 de septiembre de 1974. La primera piedra de este campus se puso en noviembre de 1983.",
+  "fuente": "https://www.anahuac.mx/iest/nosotros",
+  "sitio": "Universidad Anáhuac"
+ }
+}

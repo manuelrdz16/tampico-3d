@@ -9,7 +9,7 @@ import { TEXTURA } from './textura.js';
 import { conRelieve } from './relieves.js';
 
 export const FICHAS = __FICHAS__.filter(f => Array.isArray(f.centro));
-const PRESENTES = new Set(__MONUMENTOS__), PRIORIDAD = ['catedral', 'puente-tampico', 'aduana-maritima', 'faro-ciudad-madero', 'rueda-tampico', 'espacio-cultural-metropolitano', 'puente-de-las-artes', 'estadio-tamaulipas', 'piramide-las-flores', 'edificio-la-luz', 'kiosco-plaza-de-armas', 'palacio-municipal', 'estacion-ferrocarril'];
+const PRESENTES = new Set(__MONUMENTOS__), PRIORIDAD = ['catedral', 'puente-tampico', 'aduana-maritima', 'faro-ciudad-madero', 'rueda-tampico', 'espacio-cultural-metropolitano', 'puente-de-las-artes', 'estadio-tamaulipas', 'piramide-las-flores', 'edificio-la-luz', 'kiosco-plaza-de-armas', 'palacio-municipal', 'estacion-ferrocarril', 'iest-anahuac'];
 const CORTOS = { 'catedral': 'Catedral', 'kiosco-plaza-de-armas': 'Quiosco', 'aduana-maritima': 'Aduana Marítima', 'faro-ciudad-madero': 'Faro de la Barra', 'espacio-cultural-metropolitano': 'METRO', 'rueda-tampico': 'La Rueda', 'piramide-las-flores': 'Pirámide de Las Flores', 'edificio-la-luz': 'Edificio de la Luz', 'palacio-municipal': 'Palacio Municipal', 'estacion-ferrocarril': 'Estación' };
 const v = new THREE.Vector3(), v4 = new THREE.Vector4();
 

@@ -11,7 +11,7 @@ let indice = null;
 export async function preparar(fichas, sitios) {
   if (indice) return indice; const l = await json('lugares.json', []), a = Array.isArray(l) ? l : l.lugares ?? [], S = await sitios?.cargar().catch(() => []) ?? [];
   const arma = (n, t, lon, lat, z, mas) => { const p = plano(n); return { n, t, lon, lat, z, p, w: p.split(' '), o: '', ...mas }; };
-  const L = S.map(s => { const e = arma(s.n, s.t, s.lon, s.lat, s.r < 3 ? 16.5 : 17.3, { s, r: s.r }); e.o = [plano(s.t), ...OTRAS.filter(([k]) => k.test(e.p)).map(x => x[1])].join(' ').trim().split(' '); return e; });
+  const L = S.filter(s => !fichas.some(f => f.nombre === s.n)).map(s => { const e = arma(s.n, s.t, s.lon, s.lat, s.r < 3 ? 16.5 : 17.3, { s, r: s.r }); e.o = [plano(s.t), ...OTRAS.filter(([k]) => k.test(e.p)).map(x => x[1])].join(' ').trim().split(' '); return e; });
   const celda = new Map(); for (const e of L) { const k = `${Math.round(e.lon * 200)}/${Math.round(e.lat * 200)}`; (celda.get(k) ?? celda.set(k, []).get(k)).push(e); }
   const CLASE = new Set(['escuela', 'hospital', 'comercio', 'cultura', 'deporte', 'parque', 'plaza', 'playa', 'puerto', 'industria', 'aeropuerto', 'lugar']);
   const ya = x => { if (!CLASE.has(x[1])) return false; const p = plano(x[0]), i = Math.round(x[2] * 200), j = Math.round(x[3] * 200); for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) for (const e of celda.get(`${i + u}/${j + v}`) ?? []) { const d = Math.hypot((e.lon - x[2]) * KX, (e.lat - x[3]) * KY); if (d < 60 && e.r < 3 || d < 400 && (e.p === p || e.p.includes(p) || p.includes(e.p))) return true; } return UNICOS.some(u => p.startsWith(u) && L.some(e => e.p.startsWith(u))); };
