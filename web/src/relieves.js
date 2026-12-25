@@ -29,8 +29,8 @@ function crear() {
   }
   const t = new THREE.DataArrayTexture(d, N, N, C.length); t.format = THREE.RGBAFormat; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 }
-/** Uniformes compartidos. uFino: 1 con relieve y brillo, 0 en la calidad ligera y en las capas de datos. */
-export const RELIEVE = { uRelieve: { value: crear() }, uFino: { value: 1 } };
+/** Uniformes compartidos. uFino: 1 con relieve y brillo, 0 en la calidad ligera y en las capas de datos. uBrilla: 1 solo en alta, para el brillo de lo que no es metal ni vidrio. */
+export const RELIEVE = { uRelieve: { value: crear() }, uFino: { value: 1 }, uBrilla: { value: 1 } };
 
 /** Brillo del sol y reflejo del cielo, para pegar en el fragment shader. V, N y L unitarios y en el mismo marco; R es el reflejo en coordenadas del mundo. */
 export const BRILLO = /* glsl */`

@@ -33,7 +33,7 @@ vPosM = ( modelMatrix * vec4( transformed, 1. ) ).xyz; vNorM = normalize( mat3( 
 `;
 const FRAG_PARS = /* glsl */`
 varying vec2 vUV; varying vec3 vPosM; varying vec3 vNorM; flat varying vec4 vInfo; flat varying vec4 vDato; flat varying vec3 vTinte;
-uniform float uNoche; uniform highp sampler2D uRuido; uniform float uDetalle; uniform int uModo; uniform vec3 uAltura[6]; uniform float uCortes[6]; uniform vec3 uUso[11]; uniform vec3 uAnios[8]; uniform float uFiltro; uniform vec3 uAlto; uniform vec3 uHor; uniform vec3 uSolDir; uniform vec3 uSolCol; uniform highp sampler2DArray uRelieve; uniform float uFino; uniform float uCuarto;
+uniform float uNoche; uniform highp sampler2D uRuido; uniform float uDetalle; uniform int uModo; uniform vec3 uAltura[6]; uniform float uCortes[6]; uniform vec3 uUso[11]; uniform vec3 uAnios[8]; uniform float uFiltro; uniform vec3 uAlto; uniform vec3 uHor; uniform vec3 uSolDir; uniform vec3 uSolCol; uniform highp sampler2DArray uRelieve; uniform float uFino; uniform float uBrilla; uniform float uCuarto;
 float azar( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * .1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
 // franja a..b dentro de una celda periódica, con filtro de caja del ancho del pixel; de lejos da el promedio
 float franja( float x, float a, float b, float w ) { float s = clamp( ( x - a ) / w + .5, 0., 1. ) * clamp( ( b - x ) / w + .5, 0., 1. ); return mix( s, b - a, smoothstep( .45, 1.1, w ) ); }
@@ -49,7 +49,7 @@ const vec2 METROS_CAPA[8] = vec2[8]( ${METROS.map(m => `vec2( ${m[0].toFixed(2)}
 vec4 cuarto( vec2 p, vec2 D, vec3 d, float h, float h2, int uso, float foco ) {
   float P = uso == 1 ? 5.5 : uso == 2 ? 6. : 3. + 1.6 * h2; d = vec3( abs( d.x ) < 1e-3 ? 1e-3 : d.x, abs( d.y ) < 1e-3 ? 1e-3 : d.y, max( d.z, .02 ) );
   vec3 k = vec3( ( step( 0., d.x ) * D.x - p.x ) / d.x, ( step( 0., d.y ) * D.y - p.y ) / d.y, P / d.z ); float t = min( k.x, min( k.y, k.z ) ); vec3 q = vec3( p, 0. ) + d * t, c, pared = uso > 0 ? mix( vec3( .66, .65, .6 ), vec3( .5, .57, .6 ), h ) : h < .3 ? vec3( .66, .6, .47 ) : h < .55 ? vec3( .42, .56, .52 ) : h < .8 ? vec3( .68, .66, .62 ) : vec3( .6, .4, .32 ); float som = 1.;
-  if ( t == k.z ) { c = pared; float x = q.x / D.x; if ( uso == 1 ) { vec2 g = vec2( q.x * 3.2, q.y * 2.3 ); float hp = azar( floor( g ) + h * 57. ), e = step( .12, fract( g.y ) ) * step( .1, fract( g.x ) ) * step( q.y, 2.1 ); c = mix( pared * .5, mix( vec3( .55, .16, .09 ), mix( vec3( .1, .3, .45 ), vec3( .7, .6, .3 ), step( .4, hp ) ), step( .25, hp ) ) * ( .5 + .6 * fract( hp * 7. ) ), e ); }
+  if ( t == k.z || uso == 1 && t == k.x ) { c = pared; float x = q.x / D.x; if ( uso == 1 ) { vec2 g = vec2( ( t == k.z ? q.x : q.z + 7. ) * 3.2, q.y * 2.3 ); float hp = azar( floor( g ) + h * 57. ), e = step( .12, fract( g.y ) ) * step( .1, fract( g.x ) ) * step( q.y, 2.1 ); c = mix( pared * .5, mix( vec3( .55, .16, .09 ), mix( vec3( .1, .3, .45 ), vec3( .7, .6, .3 ), step( .4, hp ) ), step( .25, hp ) ) * ( .5 + .6 * fract( hp * 7. ) ), e ); }
     else { float x0 = .1 + .5 * h2; c = mix( c, vec3( .27, .17, .1 ), caja( x, x0, x0 + .75 / D.x ) * step( q.y, 2.05 ) ); float y0 = fract( h2 * 5. ) * .5 + .05; c = mix( c, mix( vec3( .12, .22, .3 ), vec3( .6, .45, .2 ), fract( h * 9. ) ), caja( x, y0, y0 + .22 ) * caja( q.y, 1.35, 1.95 ) * step( .4, fract( h * 5. ) ) ); } som = .85; }
   else if ( t == k.y ) { c = d.y < 0. ? ( uso == 0 ? mix( vec3( .5, .42, .32 ), vec3( .34, .2, .13 ), step( .5, h2 ) ) : vec3( .5, .49, .46 ) ) * ( .85 + .15 * mod( floor( q.x * 2.2 ) + floor( q.z * 2.2 ), 2. ) ) : vec3( .74, .73, .7 ); if ( d.y > 0. && uso == 0 ) { vec2 lz = q.xz - vec2( D.x, P ) * .5; float rl = length( lz ), an = atan( lz.y, lz.x ); c *= .8 + .2 * smoothstep( .0, .06, abs( fract( q.z / 1.1 ) - .5 ) ); if ( h2 < .5 ) c = mix( c, vec3( .3, .22, .15 ), caja( rl, .1, .62 ) * step( .55, cos( an * 4. + h * 6. ) ) ); som = rl < .13 ? 1.2 + 4. * foco : 1. - .3 * foco * smoothstep( .3, 1.8, rl ); } if ( d.y > 0. && uso > 0 ) som = 1. + 5. * foco * caja( fract( q.x / 1.6 ), .3, .7 ) * caja( fract( q.z / 1.9 ), .35, .55 ); }
   else c = pared * .84;
@@ -100,12 +100,12 @@ vec2 mUV = vec2( 0. ), mN = vec2( 0. ); float mAsp = 1., mMet = 0., mFu = 0.; in
       if ( gris ) c = mix( c, cem, .82 ); else if ( tipo != 2 && tipo != 4 && fract( obra * 7. + sem ) < .5 ) c = mix( c, sem < .3 ? c * vec3( .62, .5, .46 ) : sem < .6 ? c * .55 : mix( c, cem, .7 ), 1. - borde( v, .55 + .5 * fract( obra * 13. ), dv ) );
       float baja = tipo == 4 ? 0. : 1. - smoothstep( .2, .9, v - .1 - 1.5 * ( T.r - .35 ) ); c = mix( c, c * vec3( .72, .7, .66 ), baja * .55 ); c = mix( c, c * .55, smoothstep( .5, .85, T.b ) * ( 1. - smoothstep( .1, .6 + 4. * T.r * obra, H - v ) ) * ( tipo == 4 ? .05 : tipo == 2 ? .2 : .34 ) );
       if ( det > .01 && tipo != 4 ) {
-        vec4 F = textureLod( uRuido, vec2( u * .71 + sem, v * .71 + rs ), log2( max( mp * 182., 1. ) ) ); c *= 1. + det * .16 * ( F.g - .5 ); c *= 1. - det * .1 * ( 1. - smoothstep( 0., .5, min( u, L - u ) ) );
+        c *= 1. - det * .1 * ( 1. - smoothstep( 0., .5, min( u, L - u ) ) );
         if ( gris ) { // block con juntas, castillos y cerramiento
           float y = v / .2, x = u / .4 + .5 * mod( floor( y ), 2. ), wb = dv / .2, cc = L / max( 1., floor( L / 3. ) ), col = max( franja( fract( u / cc + .5 / cc * .16 ), 0., .16 / cc, du / cc ), franja( fy, .93, 1., wy ) ), jun = max( franja( fract( y ), 0., .08, wb ), franja( fract( x ), 0., .04, du / .4 ) );
           c *= 1. - det * ( 1. - col ) * ( .26 * jun - .16 * ( azar( vec2( floor( x ), floor( y ) ) + rs * 40. ) - .5 ) * ( 1. - smoothstep( .3, .9, wb ) ) ); c *= 1. + .1 * col * det;
         } else if ( tipo != 2 ) { // grietas y aplanado caído que deja ver el cemento
-          c *= 1. - det * .3 * T.a * step( .35, obra ); float cae = smoothstep( .69, .71, T.r + .16 * ( 1. - v * .35 ) - ( obra < .7 ? .12 : 0. ) ); c = mix( c, cem * ( .8 + .4 * F.r ), cae * det * .75 );
+          c *= 1. - det * .3 * T.a * step( .35, obra ); float cae = smoothstep( .69, .71, T.r + .16 * ( 1. - v * .35 ) - ( obra < .7 ? .12 : 0. ) ); c = mix( c, cem * ( .8 + .4 * T.g ), cae * det * .75 );
           if ( tipo > 4 ) c *= 1. - .14 * det * franja( fx, 0., .02, wx ); }
       }
     }
@@ -176,9 +176,9 @@ if ( mFu > .01 ) normal = normalize( mat3( viewMatrix ) * ( normalize( vNorM ) +
 `;
 const FRAG_LUZ = /* glsl */`
 #include <lights_fragment_end>
-if ( uFino > 0. && ( mMet > .02 || mFu > .02 ) ) { vec3 V = normalize( vViewPosition ), W = normalize( cameraPosition - vPosM ), N = normalize( vNorM + mT * mN.x + mB * mN.y ), R = reflect( - W, N ); float f = fresnel( W, N, mix( .03, .4, mMet ) );
+if ( uFino > 0. && ( mMet > .02 || uBrilla > .5 && mFu > .02 ) ) { vec3 V = normalize( vViewPosition ), W = normalize( cameraPosition - vPosM ), N = normalize( vNorM + mT * mN.x + mB * mN.y ), R = reflect( - W, N ); float f = fresnel( W, N, mix( .03, .4, mMet ) );
 #if NUM_DIR_LIGHTS > 0
-  reflectedLight.directDiffuse += directLight.color * destello( V, normal, directLight.direction, mAsp ) * mix( vec3( .035 ), .16 + diffuseColor.rgb * .45, mMet );
+  reflectedLight.directDiffuse += directLight.color * destello( V, normal, directLight.direction, mAsp ) * mix( vec3( .035 ), .1 + diffuseColor.rgb * .36, mMet );
 #endif
   reflectedLight.directDiffuse *= 1. - .3 * mMet; reflectedLight.indirectDiffuse += mix( uHor, uAlto, clamp( R.y * 1.7, 0., 1. ) ) * smoothstep( - .15, .3, R.y ) * f * ( 1. - mAsp * .75 ) * mix( .5, .55, mMet ); }
 `;
@@ -228,7 +228,7 @@ export class Edificios {
     const q = new Set(this.deseadas.map(t => t.clave)); let tri = 0, casas = 0, dMin = Infinity;
     for (const t of this.deseadas) if (t.z === 14 && this.t.get(t.clave)?.estado !== 'lista') dMin = Math.min(dMin, t.d);
     this.u.uRadio.value = Math.max(300, this.radio ?? 3000);
-    for (const e of this.t.values()) { if (!e.malla) continue; const si = q.has(e.clave), fin = this.calidad().dpr > 1.8 ? 760 : 460, corta = e.z === 13 || this.u.uDetalle.value === 0; for (const m of e.malla) { const c = m.userData; m.visible = si; m.material = corta || Math.hypot(Math.max(c.x - OJO.x, 0, OJO.x - c.x - c.s), OJO.y, Math.max(c.z - OJO.z, 0, OJO.z - c.z - c.s)) > fin ? this.matLejos : this.mat; if (si && e.z === 13) { const h = this.t.get(`14/${e.x * 2 + (m.userData.cuad & 1)}/${e.y * 2 + (m.userData.cuad >> 1)}`); if (h?.estado === 'lista' && q.has(h.clave)) m.visible = false; } if (m.visible) tri += m.userData.n; } if (si) casas += e.casas; }
+    for (const e of this.t.values()) { if (!e.malla) continue; const si = q.has(e.clave), fin = this.calidad().dpr > 1.8 ? 560 : 320, corta = e.z === 13 || this.u.uDetalle.value === 0; for (const m of e.malla) { const c = m.userData; m.visible = si; m.material = corta || Math.hypot(Math.max(c.x - OJO.x, 0, OJO.x - c.x - c.s), OJO.y, Math.max(c.z - OJO.z, 0, OJO.z - c.z - c.s)) > fin ? this.matLejos : this.mat; if (si && e.z === 13) { const h = this.t.get(`14/${e.x * 2 + (m.userData.cuad & 1)}/${e.y * 2 + (m.userData.cuad >> 1)}`); if (h?.estado === 'lista' && q.has(h.clave)) m.visible = false; } if (m.visible) tri += m.userData.n; } if (si) casas += e.casas; }
     this.triangulos = tri; this.casas = casas; this.completas = !this.pidiendo && this.deseadas.every(t => this.t.get(t.clave)?.estado === 'lista');
   }
   /** En el reflejo del agua basta la ciudad cercana: se apagan las teselas lejanas mientras se dibuja */

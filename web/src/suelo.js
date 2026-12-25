@@ -12,10 +12,11 @@ const FRAG = /* glsl */`
 varying vec2 vL; varying vec2 vS; uniform highp sampler2D uRuido; uniform highp sampler2DArray uRelieve; uniform sampler2D uSat; uniform vec3 uCaja; uniform float uPiso; uniform vec3 uSolDir; uniform float uNoche;
 void main() {
   float mp = min( length( dFdx( vS ) ), length( dFdy( vS ) ) ), ve = uPiso * ( 1. - smoothstep( .2, .75, mp ) ) * ( 1. - smoothstep( .62, .95, length( vL ) ) );
-  vec3 S = uCaja.z > 0. ? texture( uSat, ( vS - uCaja.xy ) / uCaja.z ).rgb : vec3( .62, .6, .55 ); vec4 T = texture( uRuido, vS * .023 ), F = texture( uRuido, vS.yx * .131 ); float A = texture( uRuido, vS * .0083 + .37 ).r;
-  float claro = ( S.r + S.g + S.b ) / 3., verde = smoothstep( - .025, .09, S.g - max( S.r, S.b ) ), n = ( T.r - .5 ) * .75 + ( F.r - .5 ) * .55, pasto = smoothstep( .4, .62, .16 + verde * .72 + n ), firme = ( 1. - pasto ) * smoothstep( .5, .525, .44 + ( claro - .55 ) * .3 - verde * .45 + ( A - .5 ) * .8 + ( T.r - .5 ) * .3 + ( F.r - .5 ) * .05 );
+  if ( ve < .01 ) discard;
+  vec3 S = uCaja.z > 0. ? texture( uSat, ( vS - uCaja.xy ) / uCaja.z ).rgb : vec3( .62, .6, .55 ); vec4 T = texture( uRuido, vS * .023 ), F = texture( uRuido, vS.yx * .131 );
+  float claro = ( S.r + S.g + S.b ) / 3., verde = smoothstep( - .025, .09, S.g - max( S.r, S.b ) ), n = ( .5 - T.r ) * .75 + ( F.r - .5 ) * .5, pasto = smoothstep( .4, .62, .16 + verde * .72 + n ), firme = ( 1. - pasto ) * smoothstep( .5, .525, .44 + ( claro - .55 ) * .3 - verde * .45 + ( T.r - .5 ) * .85 + ( F.r - .5 ) * .06 );
   vec4 M = texture( uRelieve, vec3( vS / 2.7, firme > .5 ? 6. : 7. ) );
-  vec3 tierra = mix( vec3( .77, .715, .635 ), vec3( .93, .89, .815 ), smoothstep( .3, .8, claro + ( F.r - .5 ) * .35 ) ), mata = mix( vec3( .73, .69, .43 ), vec3( .5, .6, .32 ), smoothstep( .25, .95, verde + ( T.g - .5 ) * .7 ) );
+  vec3 tierra = mix( vec3( .765, .72, .65 ), vec3( .925, .89, .83 ), smoothstep( .3, .8, claro + ( F.r - .5 ) * .35 ) ), mata = mix( vec3( .73, .69, .43 ), vec3( .5, .6, .32 ), smoothstep( .25, .95, verde + ( T.g - .5 ) * .7 ) );
   vec3 c = mix( tierra, mata * ( .84 + .36 * F.g ), pasto * .92 ); c = mix( c, vec3( .84, .845, .85 ) * ( .93 + .12 * T.g ), firme ); c *= 1. - .2 * firme * F.a;
   c *= 1. + ( M.b - .5 ) * mix( .42, .16, firme ); vec2 q = M.rg * 2. - 1.; c *= 1. + clamp( dot( q, uSolDir.xz ) / max( uSolDir.y, .4 ), - .5, .5 ) * mix( .55, .3, firme ) * ( 1. - uNoche ); c *= mix( vec3( 1. ), vec3( 1., .83, .6 ), uNoche * .85 );
   gl_FragColor = vec4( mix( vec3( 1. ), clamp( c, 0., 1. ), ve ), 1. ); }`;

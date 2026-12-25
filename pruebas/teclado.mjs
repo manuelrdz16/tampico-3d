@@ -1,7 +1,7 @@
 // Teclado, ratón y avisos en una página de laptop simulada (jsdom, sin dibujo del DOM): node pruebas/teclado.mjs
 import { abrir } from './arnes.mjs';
 const p = await abrir({ raiz: process.env.RAIZ ?? 'web/dist', html: 'index.html', consulta: '?congelado=1&calidad=ligera', ancho: 640, alto: 400, dpr: 1, silencio: true, medios: { pointer: 'fine', hover: 'hover' } });
-let mal = 0; const ok = (n, c, d = '') => { console.log(c ? 'bien ' : 'MAL  ', n, d); if (!c) mal++; };
+let mal = 0; const di = (...a) => process.stdout.write(a.join(' ') + '\n'), ok = (n, c, d = '') => { di(c ? 'bien ' : 'MAL  ', n, d); if (!c) mal++; };
 await p.esperar(undefined, 4); await p.evaluar('for(let i=0;i<300&&!window.listo;i++) await dormir(150); mapa.triggerRepaint = () => { };');
 ok('entra a manejar', !(await p.evaluar("return await window.atlas.api.manejar('auto',[-97.859052,22.216324,-154])")));
 const r = await p.evaluar(`const M = atlas.manejo, m = M.mando, w = window, s = {}, tec = (t, key, o = {}, en = document.body) => { const e = new w.KeyboardEvent(t, { key, bubbles: true, cancelable: true, ...o }); en.dispatchEvent(e); return e; }, leer = () => { const v = { ...m.leer(.5) }; for (let i = 0; i < 8; i++) Object.assign(v, m.leer(.1)); return v; };
@@ -15,4 +15,4 @@ for (const [k, v] of Object.entries(r)) ok('  ' + k, v);
 const q = await p.evaluar(`const s = {}, A = atlas; A.ui.abrir('luz'); const b = [...document.querySelectorAll('[data-calidad]')]; s.cuatro = b.map(x => x.textContent).join() === 'Auto,Alta,Media,Ligera'; s.marcada = b.find(x => x.getAttribute('aria-checked') === 'true')?.dataset.calidad === 'ligera'; b[2].click(); s.media = A.estado.calidad === 'media' && A.estado.manual && localStorage.getItem('tampico3d.calidad') === 'media'; b[0].click(); s.auto = !A.estado.manual && localStorage.getItem('tampico3d.calidad') === null; s.controles = [...document.querySelectorAll('.controles button')].every(x => x.title);
   const c = mapa.getCanvas(); s.sinPausa = !document.querySelector('.pausa'); sessionStorage.setItem('tampico3d.recarga.contexto', String(Date.now())); const h = window.HTMLElement; const e = new window.Event('webglcontextlost', { cancelable: true }); mapa.painter = new Proxy(mapa.painter, { get: (o, k) => k === 'destroy' ? () => { } : o[k] }); c.dispatchEvent(e); s.pausa = !!document.querySelector('.pausa .boton') && /misma vista/.test(document.querySelector('.pausa p').textContent) && e.defaultPrevented; return s;`);
 for (const [k, v] of Object.entries(q)) ok('  ' + k, v);
-for (const e of [...new Set(p.errores)].slice(0, 5)) console.log('error', e.slice(0, 600)); console.log(mal ? `${mal} pruebas mal` : 'todas bien'); process.exit(mal ? 1 : 0);
+for (const e of [...new Set(p.errores)].slice(0, 5)) di('error', e.slice(0, 600)); di(mal ? `${mal} pruebas mal` : 'todas bien'); process.exit(mal ? 1 : 0);
