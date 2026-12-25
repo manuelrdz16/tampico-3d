@@ -1,0 +1,51 @@
+{
+ "id": "uat-centro-sur",
+ "datos": [
+  {
+   "t": "Biblioteca Central",
+   "v": "7,925 m² construidos, para mil lectores a la vez",
+   "fuente": "https://www.uat.edu.mx/TRANS/Solicitudes%20de%20Informacin%20Atendidas/Solicitudes%20de%20Informaci%C3%B3n%202016/RSI-057-2016.pdf",
+   "sitio": "Informe 2006 de la UAT"
+  },
+  {
+   "t": "Visitas a la Biblioteca",
+   "v": "86,576 en 2025",
+   "fuente": "https://www.uat.edu.mx/TRANS/Informerectoral/2026%20Segundo%20Informe/Libro%20y%20Anexo%20Estadi%CC%81stico%202do%20Informe%20DAA.pdf",
+   "sitio": "Informe 2026 de la UAT"
+  },
+  {
+   "t": "Lo más nuevo",
+   "v": "Preparatoria UAT Tampico, en clases desde el 17 de agosto de 2026 donde estaba el Laboratorio Experimental de Ingeniería",
+   "fuente": "https://cntamaulipas.mx/2026/08/12/todo-listo-para-dar-arranque-a-la-nueva-preparatoria-uat-tampico",
+   "sitio": "Centro Noticias Tamaulipas"
+  },
+  {
+   "t": "Obras de 2026",
+   "v": "Edificio E de Odontología terminado",
+   "fuente": "https://expreso.press/2026/11/30/concluye-uat-23-obras-en-siete-campus",
+   "sitio": "Expreso"
+  }
+ ],
+ "mira": [
+  {
+   "v": "La Biblioteca: escalones rojos que suben por el arco, el volumen rojo de la entrada y las tabletas de la cara sur, como en una foto publicada en marzo de 2025",
+   "fuente": "https://www.posta.com.mx/tamaulipas/la-uat-abrira-13-nuevas-carreras-y-recibira-a-5-mil-alumnos-mas-en-agosto/vl2012522",
+   "sitio": "POSTA"
+  },
+  {
+   "v": "La plaza redonda de Ingeniería, con su murete naranja y las velas de sombra, como en una foto subida en febrero de 2026",
+   "fuente": "https://fiuat.mx/wp-content/uploads/2026/02/Ingenieria.jpg",
+   "sitio": "Facultad de Ingeniería"
+  },
+  {
+   "v": "Comercio y Administración, con sus marcos rojos sobre columnas y el cuerpo de vidrio",
+   "fuente": "https://commons.wikimedia.org/wiki/File:Fachadaa.jpg",
+   "sitio": "Wikimedia Commons"
+  }
+ ],
+ "historia": {
+  "v": "La UAT se fundó el 30 de octubre de 1950. La Facultad de Ingeniería abrió cursos el 22 de noviembre de 1956.",
+  "fuente": "https://fiuat.mx/historia",
+  "sitio": "Facultad de Ingeniería"
+ }
+}

@@ -234,5 +234,21 @@
   "fuente_frase": "https://www.anahuac.mx/iest/nosotros",
   "nota": "Los edificios siguen fotos de 2022 a 2025, una foto aérea anterior a 2018 y alturas de satélite de 2023, con un margen de 2 a 3 metros. El techo curvo junto al gimnasio, los interiores, las partes traseras, el mobiliario y los autos son aproximados. No se dibujan el escudo ni la letra de la universidad, ni los paneles solares anunciados en 2024, porque no encontré dónde quedaron. El atlas no tiene relación con la universidad.",
   "huellas": []
+ },
+ {
+  "id": "uat-centro-sur",
+  "nombre": "UAT Centro Universitario Sur",
+  "centro": [
+   -97.861208,
+   22.276393
+  ],
+  "altura_m": 18,
+  "altura_tipo": "estimada",
+  "altura_fuente": "https://sites.research.google/gr/open-buildings/temporal/",
+  "anio": 2006,
+  "frase": "La Biblioteca Central, con su escalinata sobre el arco, abrió en octubre de 2006 y es la pieza más reconocible del campus.",
+  "fuente_frase": "https://www.uat.edu.mx/TRANS/Solicitudes%20de%20Informacin%20Atendidas/Solicitudes%20de%20Informaci%C3%B3n%202016/RSI-057-2016.pdf",
+  "nota": "La Biblioteca, Derecho, Ingeniería, Comercio, el edificio del mural, Enfermería, Odontología y el Gimnasio Multidisciplinario siguen fotos, varias sin fecha. Las plantas salen de mapas abiertos y las alturas, de satélite de 2023, con un margen de 2 a 4 metros. Lo demás repite el estilo de su facultad y es aproximado: fachadas traseras, Gimnasio Olímpico, Centro de Excelencia, guardería, accesos, cajones y autos. El lugar de la preparatoria se dedujo, no lo encontré escrito. Los murales se sugieren con colores, sin copiar la obra, y no se dibuja el escudo. El atlas no tiene relación con la universidad.",
+  "huellas": []
  }
 ]

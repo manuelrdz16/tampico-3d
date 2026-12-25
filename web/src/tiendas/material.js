@@ -39,7 +39,7 @@ const FRAG = /* glsl */`
       else if ( k == 8 ) { // niveles abiertos: antepecho de concreto y hueco en sombra con columnas
         float y = fract( v / 3.5 ), h = step( 0., v ) * step( v, 10.5 ) * franja( y, .33, .9, dv / 3.5 ) * ( 1. - franja( fract( u / 8. ), 0., .075, du / 8. ) ); c = mix( c, vec3( .07, .07, .068 ) * ( .6 + 1.2 * smoothstep( .9, .33, y ) ), h ); c *= 1. - .12 * franja( y, .3, .33, dv / 3.5 ); totalEmissiveRadiance += uNoche * h * vec3( .85, .8, .62 ) * .42 * smoothstep( .2, 1., y ); }
       else if ( k == 9 ) { c = mix( c, vec3( .86, .92, .93 ), .4 ) * ( .92 + .12 * T.r ); totalEmissiveRadiance += uNoche * c * .55; }
-      if ( k != 9 ) { float s = ( T.r - .5 ) * ( k == 4 ? .1 : .2 ) + ( F.g - .5 ) * .09 * det - ( piso ? 0. : ( distance( vPosM.xz, vec2( -2309., -12070. ) ) < 175. ? .05 : .16 ) * smoothstep( .55, .85, T.b ) * step( v, 8.9 ) ); c *= 1. + s * uDetalle; }
+      if ( k != 9 ) { float s = ( T.r - .5 ) * ( k == 4 ? .1 : .2 ) + ( F.g - .5 ) * .09 * det - ( piso ? 0. : ( ( distance( vPosM.xz, vec2( -2309., -12070. ) ) < 175. || distance( vPosM.xz, vec2( -500., -6680. ) ) < 680. ) ? .05 : .16 ) * smoothstep( .55, .85, T.b ) * step( v, 8.9 ) ); c *= 1. + s * uDetalle; }
       if ( k == 6 ) totalEmissiveRadiance += uNoche * c * .5; else if ( k != 9 && ! piso ) { c *= v > 8.9 ? 1. : mix( .76, 1., smoothstep( - .4, 2.6, v ) ); totalEmissiveRadiance += uNoche * c * vec3( 1., .8, .55 ) * .3 * smoothstep( 9., 0., v ); } else if ( k != 9 ) totalEmissiveRadiance += uNoche * c * .025;
     }
   }
@@ -79,10 +79,12 @@ void main() { float mp = min( length( dFdx( vM ) ), length( dFdy( vM ) ) ), a = 
     vec2 p = vP.xy, w = max( fwidth( p ), vec2( 1e-4 ) ); int k = int( vP.z + .5 ); float grano = 1. - smoothstep( .03, .12, mp );
     if ( k == 3 ) { vec2 q = p / 4.6, d = w / 4.6; float j = max( franja( fract( q.x ), 0., .012, d.x ), franja( fract( q.y ), 0., .012, d.y ) ); c = mix( vec3( .56, .475, .41 ), vec3( .63, .54, .465 ), T.r ) * ( .93 + .14 * F.g ) * ( 1. + ( texture( uRuido, vM * .9 ).r - .5 ) * .35 * grano ); c *= 1. - .22 * j; }
     else if ( k == 4 ) { vec2 q = vec2( p.x / 1.1, p.y / .72 ), d = w / vec2( 1.1, .72 ); q.x += .37 * floor( q.y ); float j = max( franja( fract( q.x ), 0., .035, d.x ), franja( fract( q.y ), 0., .05, d.y ) ); c = mix( vec3( .74, .5, .42 ), vec3( .82, .6, .5 ), T.r ) * ( .92 + .16 * F.g ) * ( 1. - .2 * j ); }
-    else if ( k == 5 || k == 7 ) { c = mix( vec3( .47, .56, .3 ), vec3( .57, .64, .37 ), T.r ); c *= .88 + .24 * F.g; c *= 1. + ( texture( uRuido, vM * .7 ).g - .5 ) * .5 * grano; if ( k == 7 ) { c *= .96 + .08 * step( .5, fract( p.y / 12. ) ); c = mix( c, vec3( .68, .56, .4 ), smoothstep( .62, .8, T.g + .55 * smoothstep( 7., 0., p.x + 116. ) - .12 ) * .8 ); } }
+    else if ( k == 5 || k == 7 || k == 12 ) { c = mix( vec3( .47, .56, .3 ), vec3( .57, .64, .37 ), T.r ); c *= .88 + .24 * F.g; c *= 1. + ( texture( uRuido, vM * .7 ).g - .5 ) * .5 * grano; if ( k == 12 ) c *= .95 + .1 * step( .5, fract( p.x / 11. ) ); if ( k == 7 ) { c *= .96 + .08 * step( .5, fract( p.y / 12. ) ); c = mix( c, vec3( .68, .56, .4 ), smoothstep( .62, .8, T.g + .55 * smoothstep( 7., 0., p.x + 116. ) - .12 ) * .8 ); } }
     else if ( k == 6 ) { vec2 q = p / 2.4, d = w / 2.4; float j = max( franja( fract( q.x ), 0., .015, d.x ), franja( fract( q.y ), 0., .015, d.y ) ); c = mix( vec3( .74, .7, .63 ), vec3( .81, .77, .7 ), T.r ) * ( .95 + .1 * F.g ) * ( 1. - .16 * j ); }
     else if ( k == 8 ) { vec2 q = p / 3.6, d = w / 3.6; float j = max( franja( fract( q.x ), 0., .01, d.x ), franja( fract( q.y ), 0., .01, d.y ) ); c = mix( vec3( .66, .645, .61 ), vec3( .74, .725, .69 ), T.r ) * ( .94 + .12 * F.g ) * ( 1. - .2 * j ); c *= 1. - .05 * smoothstep( .4, .95, T.g ); }
+    else if ( k == 10 ) c = mix( vec3( .62, .33, .27 ), vec3( .7, .4, .33 ), T.r ) * ( .93 + .14 * F.g );
+    else if ( k == 11 ) { vec2 q = p / vec2( .9, .45 ), d = w / vec2( .9, .45 ); q.x += .5 * floor( q.y ); float j = max( franja( fract( q.x ), 0., .05, d.x ), franja( fract( q.y ), 0., .09, d.y ) ); c = mix( vec3( .47, .47, .465 ), vec3( .57, .565, .55 ), T.r ) * ( .92 + .16 * F.g ) * ( 1. - .2 * j ); }
     else c = vec3( .87, .71, .2 ) * ( .9 + .2 * F.g );
   }
-  vec2 q = ( fract( vM / 27. ) - .5 ) * 27.; c = mix( c, c * mix( vec3( .95, .82, .62 ), vec3( 1.75, 1.6, 1.3 ), smoothstep( 13., 0., length( q ) ) ), uNoche ); gl_FragColor = vec4( c, a ); }` });
+  vec2 q = ( fract( vM / 27. ) - .5 ) * 27.; float pz = vP.z > 4.5 && vP.z < 5.5 || vP.z > 11.5 ? .22 : 1.; c = mix( c, c * mix( vec3( .95, .82, .62 ), vec3( 1.75, 1.6, 1.3 ), pz * smoothstep( 13., 0., length( q ) ) ), uNoche ); gl_FragColor = vec4( c, a ); }` });
 }

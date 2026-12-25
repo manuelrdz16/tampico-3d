@@ -9,7 +9,7 @@ import { TEXTURA } from './textura.js';
 import { E, OX, OY, aLocal, lado, esquinaX, esquinaZ, rango } from './marco.js';
 
 // Ningún árbol crece dentro de un monumento
-const RADIO = { 'estadio-tamaulipas': 86, 'espacio-cultural-metropolitano': 52, 'catedral': 26, 'aduana-maritima': 34, 'palacio-municipal': 22, 'edificio-la-luz': 20, 'estacion-ferrocarril': 18, 'rueda-tampico': 22, 'kiosco-plaza-de-armas': 14, 'puente-tampico': 0, 'puente-de-las-artes': 0, 'iest-anahuac': 0 };
+const RADIO = { 'estadio-tamaulipas': 86, 'espacio-cultural-metropolitano': 52, 'catedral': 26, 'aduana-maritima': 34, 'palacio-municipal': 22, 'edificio-la-luz': 20, 'estacion-ferrocarril': 18, 'rueda-tampico': 22, 'kiosco-plaza-de-armas': 14, 'puente-tampico': 0, 'puente-de-las-artes': 0, 'iest-anahuac': 0, 'uat-centro-sur': 0 };
 const azar = n => { n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); n = Math.imul(n ^ n >>> 12, 0x297a2d39); return ((n ^ n >>> 15) >>> 0) / 4294967296; };
 function pintar(g, c, y0 = 0, oscuro = .62) { // color por vértice, más oscuro abajo: da volumen sin texturas
   if (g.index) g = g.toNonIndexed(); g.deleteAttribute('uv'); g.computeBoundingBox(); const b = g.boundingBox, p = g.attributes.position, k = new THREE.Color(c), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const t = oscuro + (1 - oscuro) * Math.min(1, Math.max(0, (p.getY(i) - b.min.y) / (b.max.y - b.min.y || 1))); a.set([k.r * t, k.g * t, k.b * t], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g;

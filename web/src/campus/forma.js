@@ -3,13 +3,9 @@
 // Plantas: medidas sobre una foto aérea del plantel (posición de la cámara resuelta con 19 puntos, error de 2 a 3 m) y sobre las alturas de Google Open Buildings 2.5D de 2023.
 // Lo que cambió después de la aérea sale de fotos fechadas y de la presencia de edificios por año: ver monumentos/expedientes/iest-anahuac.md
 import { K, azar } from '../tiendas/forma.js';
-const G = Math.PI / 180, TH = 3.1, S0 = Math.sin(TH * G), C0 = Math.cos(TH * G), OX = -2289.5, OZ = -12042;
-/** De la retícula del campus al marco local */
-export const W = (e, n) => [OX + e * C0 - n * S0, OZ - e * S0 - n * C0];
-export const aCampus = (x, z) => { const a = x - OX, b = z - OZ; return [a * C0 - b * S0, -a * S0 - b * C0]; };
-const SUR = 180 - TH, NTE = 360 - TH, ORI = 90 - TH, PON = 270 - TH;
-const rec = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]], area = p => p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q[0] * r[1] - r[0] * q[1]; }, 0) / 2, orden = p => area(p) < 0 ? [...p].reverse() : p;
-const COL = { concreto: 0xd5cbb8, claro: 0xe6dfcf, crema: 0xefe5c8, blanco: 0xf1efe8, gris: 0xb9b4a8, techo: 0xdcd8cd, vidrio: 0x1b2429, ladrillo: 0xa0705c, block: 0xc4a47c, azulado: 0x7d92a2, verdoso: 0x3e5d64, marfil: 0xefe6cf, amarillo: 0xe8c64a, naranja: 0xe5602a, hoja: 0x5f8f3a, seto: 0x4d7d33, acero: 0x9aa0a1, negro: 0x23282a };
+import { G, rec, orden, COL, enPoli, reticula } from './piezas.js';
+const TH = 3.1, OX = -2289.5, OZ = -12042;
+export const { W, aCampus } = reticula(OX, OZ, TH); const { SUR, NTE, ORI, PON, pon, caja, curvo, prisma, bloque, bola, palo, ala, hilera, barda: bardaDe } = reticula(OX, OZ, TH);
 const FACHADA = [[-17, 88.5], [-2, 117]], AUDI = [[-2.5, 116.2], [6.5, 113.4], [17, 116.8], [20, 122], [20, 134.4], [-2.5, 134.4]], SALUD = [[-46.5, 88.5], ...FACHADA, [-2, 133.6], [-46.5, 133.6]], CUNA = [[-18.4, 12], [-18.4, 5], [-29.3, -7.6], [-33.6, -3.4], [-33.6, 12]];
 /** Ovalo del auditorio viejo de la esquina suroeste */
 const OVALO = { e: -114, n: -73.5, a: 13.2, b: 9.3, h: 13 }, ovalo = (o, k = 28) => Array.from({ length: k }, (_, i) => [o.e + o.a * Math.cos(i / k * 2 * Math.PI), o.n + o.b * Math.sin(i / k * 2 * Math.PI)]);
@@ -34,42 +30,10 @@ const JARDINERAS = [[-32, -26], [-26.4, -26.6], [-21, -26], [-32.4, -18.6], [-26
 export const ARBOLES = [...Array.from({ length: 12 }, (_, i) => [-118.4 + azar(i * 7) * 1.6, 44 + i * 8, 12 + azar(i * 13 + 3) * 4, 2]), ...Array.from({ length: 15 }, (_, i) => [-110 + i * 6.1, 139.5 + azar(i * 5) * 2, 11 + azar(i * 17 + 1) * 5, 2]), ...Array.from({ length: 6 }, (_, i) => [-30 + i * 10.4, 140 + azar(i * 9), 12 + azar(i * 3) * 4, 2]),
   [-39, -33, 11, 1], [-37.5, -14, 12, 1], [-39.5, -4, 10, 2], [-93, -62, 14, 1], [-100, -14.6, 9, 1], [-62, -52.5, 7, 2], [-49, 8, 9, 2], [-41, -80, 9, 1], [5.4, 57, 8, 6], [5, 46, 7, 6], [29, 78, 8, 6], [61.5, 77.4, 7, 6], [64.6, 73.6, 8, 6], [-29, 85.6, 6, 6], [82.6, -80.6, 6, 6], [86.8, -79.6, 7, 6], ...[-22, -16, -10, -4, 2, 7].map((e, i) => [e, -77.8 - (i % 2) * .8, 5.5 + i % 3, 6])];
 export const huellasFuera = [87090, 87055, 87091, 87056, 87057, 87058, 87059, 87179, 87180, 87204, 87205, 87260, 87366, 87342, 87367, 87368, 87423, 87467, 87504, 87505, 87605, 87633, 87667, 87711, 87712, 87785, 87786, 87826, 87857, 87893, 87894, 87895];
-const enPoli = (p, x, z) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > z !== p[j][1] > z && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) d = !d; return d; };
 /** Un árbol del mapa: false si estorba a un edificio o cae en piso duro */
 export function cabeArbol(x, z) { const [e, n] = aCampus(x, z); if (!enPoli(PREDIO, e, n)) return true; for (const [, p] of CUERPOS) for (const [a, b] of [[0, 0], [1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6]]) if (enPoli(p, e + a, n + b)) return false; return !LIMPIO.some(p => enPoli(p, e, n)); }
 /** Bardas y rejas donde topa el auto: segmentos en el marco local, con hueco en el acceso */
 export const BARDAS = [[[-128.6, -85.6], [PUERTA.e0, -83.2]], [[PUERTA.e1, -83.2], [89.6, -83.2]], [[89.6, -83.2], [91.6, 60]], [[91.6, 60], [91.6, 143.6]], [[91.6, 143.6], [-126, 143.6]], [[-126, 143.6], [-128, 20.5]], [[-128.4, -55], [-128.6, -85.6]], [[72.2, -83], [75.4, -83]], [[72.2, -83], [72.2, -79]], [[75.4, -83], [75.4, -79]]].map(s => s.map(q => W(...q)));
-
-// ---------- piezas
-const pon = (o, e, n, az, y) => { const [x, z] = W(e, n); return o.marco(x, z, az, y); };
-/** Caja de la retícula: oriente e0..e1, norte n0..n1 */
-const caja = (o, Y, e0, e1, n0, n1, y0, y1, c, k = K.LISO, menos = 'b', kt = K.LISO, ct = c) => { pon(o, 0, 0, SUR, Y); o.caja(e0, e1, y0, y1, -n1, -n0, c, k, menos, kt, ct); };
-/** Muro curvo: centro, radios, de a0 a a1 grados (0 oriente, 90 norte), con normales suaves */
-function curvo(o, Y, e, n, a, b, y0, y1, c, k, a0 = 0, a1 = 360, N = 24, tapa = 0, ct = c, kt = K.AZOTEA) {
-  const p = (g, y) => { const [x, z] = W(e + a * Math.cos(g), n + b * Math.sin(g)); return [x - o.ox, Y + y, z - o.oz]; }, L = Math.PI * (a + b) * (a1 - a0) / 360;
-  for (let i = 0; i < N; i++) { const q = [i, i + 1].map(t => (a0 + (a1 - a0) * t / N) * G), M = o.n; for (const [j, y] of [[0, y0], [1, y0], [1, y1], [0, y1]]) { const g = q[j], u = Math.cos(g) / a, v = Math.sin(g) / b, m = Math.hypot(u, v), [x, z] = [u / m * C0 - v / m * S0, -u / m * S0 - v / m * C0]; o.v(p(g, y), x, 0, z, c, k, (i + j) / N * L, y); } o.idx.push(M, M + 1, M + 2, M, M + 2, M + 3); }
-  if (tapa) { const M = o.n, m = W(e, n); o.v([m[0] - o.ox, Y + y1, m[1] - o.oz], 0, 1, 0, ct, kt, m[0], m[1]); for (let i = 0; i <= N; i++) { const q = p((a0 + (a1 - a0) * i / N) * G, y1); o.v(q, 0, 1, 0, ct, kt, q[0] + o.ox, q[2] + o.oz); } for (let i = 1; i <= N; i++) o.idx.push(M, M + i, M + i + 1); }
-}
-/** Prisma de contorno libre. El techo baja `pretil` metros del borde. */
-function prisma(o, Y, p, h, c, k, tri, { y0 = -2, techo = COL.techo, pretil = 0, omite = [] } = {}) { p = orden(p); const w = p.map(q => W(...q)); for (let i = 0; i < w.length; i++) if (!omite.includes(i)) o.muro(w[i], w[(i + 1) % w.length], Y + y0, Y + h, c, k, Y); o.tapa(w, tri(w), Y + h - pretil, techo, K.AZOTEA); }
-/** Edificio de caja con pretil */
-function bloque(o, Y, [a, b, c, d], h, col, k = K.LISO, fino = true, techo = COL.techo, pr = .7) { if (!fino) { caja(o, Y, a, c, b, d, -2, h, col, k, 'b', K.AZOTEA, techo); return; } caja(o, Y, a, c, b, d, -2, h, col, k, 'bt'); caja(o, Y, a + .2, c - .2, b + .2, d - .2, h - pr - .1, h - pr, techo, K.AZOTEA, 'faidb', K.AZOTEA); for (const [x, y, z, t] of [[a, c, b, b + .22], [a, c, d - .22, d], [a, a + .22, b + .22, d - .22], [c - .22, c, b + .22, d - .22]]) { caja(o, Y, x, y, z, t, h - pr, h + .04, col, K.LISO, 'b'); } }
-/** Follaje recortado: tambor con hombros redondos */
-function bola(o, Y, e, n, r, y0, y1, s = 1, N = 9, c = COL.hoja) {
-  const h = y1 - y0, P = [[.7, 0], [1, .24], [1.02, .66], [.74, .94], [0, 1.02]], [X, Z] = W(e, n), v = (i, j) => { const a = (i % N) / N * 2 * Math.PI + s, [q, t] = P[j], k = q ? r * q * (.93 + .14 * azar((i % N) * 71 + j * 13 + (s * 100 | 0))) : 0; return [X + Math.cos(a) * k - o.ox, Y + y0 + h * t, Z + Math.sin(a) * k - o.oz]; };
-  for (let j = 0; j < 4; j++) for (let i = 0; i < N; i++) { const q = [[i + 1, j], [i, j], [i, j + 1], [i + 1, j + 1]], M = o.n; for (const [a, b] of q) { const g = (a % N) / N * 2 * Math.PI + s, up = [-.55, .1, .5, .85, 1][b], m = Math.sqrt(1 - Math.min(.98, up * up)); o.v(v(a, b), Math.cos(g) * m, up, Math.sin(g) * m, c, K.FOLLAJE, a * r * .7, y0 + h * P[b][1]); } o.idx.push(M, M + 1, M + 2); if (j < 3) o.idx.push(M, M + 2, M + 3); }
-}
-const palo = (o, Y, e, n, r, y1, c = COL.acero, y0 = 0) => caja(o, Y, e - r, e + r, n - r, n + r, y0, y1, c, K.LISO, 'b');
-/** Ala de aulas de dos niveles: corredor con barandal al sur, aulas atrás, ventanas al norte y cabeceras ciegas */
-function ala(o, Y, [a, b, c, d], h, fino, { oeste = false } = {}) {
-  const f = 2.3, m = h / 2 - .25; if (!fino) { caja(o, Y, a, c, b + f, d, -1, h - 1, COL.block, K.NIVELES, 'b'); caja(o, Y, a, c, b, d, h - 1.15, h, COL.claro, K.LISO, '', K.AZOTEA, COL.techo); caja(o, Y, a, c, b, b + f, m - .15, m + .85, COL.claro, K.LISO, ''); return; }
-  caja(o, Y, a, c, b + f, d, -1, h - .9, 0xcfc3a9, K.LISO, 'bt'); caja(o, Y, a - .2, c + .35, b - .25, d + .5, h - 1.15, h, COL.claro, K.LISO, '', K.AZOTEA, COL.techo); caja(o, Y, a, c, b, b + f, m - .18, m + .06, COL.claro, K.LISO, ''); caja(o, Y, a, c, b - .05, b + .12, m - .3, m + .32, COL.claro, K.LISO, ''); // losa del corredor con su canto
-  for (const y of [m + .62, m + 1.02]) caja(o, Y, a, c, b, b + .06, y, y + .06, COL.acero, K.LISO, ''); caja(o, Y, c - .3, c + .02, b, d + .1, -1, h - .5, COL.crema, K.LISO, 'bt'); if (oeste) caja(o, Y, a, a + .3, b, d + .1, -1, h - .5, COL.crema, K.LISO, 'bt');
-  const n = Math.max(2, Math.round((c - a) / 6.4)), w = (c - a) / n; for (let i = 0; i < n; i++) { const u = a + i * w; for (const q of [-.42, .42]) caja(o, Y, u + .5 + q - .13, u + .5 + q + .13, b + .02, b + .4, -1, h - 1, COL.claro, K.LISO, 'bt'); pon(o, 0, 0, SUR, Y); for (const y of [.05, m + .1]) { o.placa(u + 1.2, u + w * .5, y + .95, y + 2.5, -b - f + .03, COL.vidrio, K.CRISTAL); o.placa(u + w * .5, u + w - 1.5, y, y + 2.6, -b - f + .03, COL.block, K.LADRILLO); o.placa(u + w - 1.3, u + w - .3, y, y + 2.2, -b - f + .05, 0x5b4a3a); } }
-  pon(o, 0, 0, NTE, Y); for (let i = 0; i < n; i++) { const u = -(a + (i + .5) * w); for (const y of [1.05, m + 1.15]) o.placa(u - w * .4, u + w * .4, y, y + 1.35, d + .03, COL.vidrio, K.CRISTAL); }
-}
-/** Ventanas en hilera sobre una fachada de la retícula: lado, de u0 a u1, a f metros afuera */
-const hilera = (o, Y, lado, f, u0, u1, y0, y1, paso, ancho = .72) => { pon(o, 0, 0, lado, Y); const n = Math.max(1, Math.round((u1 - u0) / paso)), w = (u1 - u0) / n; for (let i = 0; i < n; i++) { const u = u0 + (i + .5) * w; o.placa(u - w * ancho / 2, u + w * ancho / 2, y0, y1, f + .03, COL.vidrio, K.CRISTAL); } };
 
 // ---------- edificios
 function principal(o, Y, fino, tri) {
@@ -163,7 +127,7 @@ function exterior(o, y, fino, est) {
   { const Y = Yy(4.6, 102); caja(o, Y, 2.6, 6.6, 100.6, 103.4, -.2, .3, 0xb09d8e, K.LOSA, 'b', K.LOSA); if (fino) for (const [e, n] of [[9.8, 99], [8.6, 92.6], [14.4, 96.4], [15.6, 102.6], [-24, 86], [20.4, 108]]) { const Z = Yy(e, n), [x, z] = W(e, n); caja(o, Z, e - .85, e + .85, n - .4, n + .4, .72, .8, 0x5a4334); for (const s of [-1, 1]) caja(o, Z, e - .85, e + .85, n + s * .75 - .14, n + s * .75 + .14, .42, .48, 0x5a4334); palo(o, Z, e, n, .03, 2.7); o.marco(x, z, SUR, Z); for (let i = 0; i < 8; i++) { const a = i * 45 * G, b = a + 45 * G, q = (t, r, h) => o.p(Math.cos(t) * r, h, Math.sin(t) * r); o.cara(q(b, 1.5, 2.2), q(a, 1.5, 2.2), o.p(0, 2.75, 0), o.p(0, 2.75, 0), COL.naranja, K.LISO); } } }
   if (fino) for (const [e, n] of [[-1.6, 97], [9.6, 12], [9.6, 28], [9.6, 44], [9.6, -14], [9.6, -44], ...HILERAS.flatMap(q => [[27.4, q], [69.6, q]]), [87.6, -60], [87.6, -20], [87.6, 20], [44, 62.8]]) { const Y = Yy(e, n); palo(o, Y, e, n, .08, 7.4, 0xeef0ef); caja(o, Y, e - .9, e + .9, n - .14, n + .14, 7.3, 7.46, 0xe9efef, K.LUZ, ''); }
   // barda de la avenida: tramos de concreto y tramos de reja oscura, con seto atrás
-  const barda = ([a, b], h, c, k, reja) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 5.6)), g = Math.atan2(-(b[0] - a[0]), b[1] - a[1]) / G; for (let i = 0; i < n; i++) { const t = (i + .5) / n, e = a[0] + (b[0] - a[0]) * t, m = a[1] + (b[1] - a[1]) * t; pon(o, e, m, 90 - TH - g, Yy(e, m)); const w = L / n / 2; if (reja && i % 2) { o.caja(-w, w, -.5, .45, -.12, .12, c, K.LISO, 'b'); o.placa(-w, w, .45, h, 0, COL.negro, K.REJA); } else o.caja(-w, w, -.5, h, -.12, .12, c, k, 'b'); } };
+  const barda = (...a) => bardaDe(o, Yy, ...a);
   barda([[-128.6, -85.6], [PEATON.e0 - .5, -84.6]], 2.5, 0xc9c4b7, K.CONCRETO, true); barda([[PEATON.e1 + .5, -84.6], [PUERTA.e0, -83.2]], 2.5, 0xc9c4b7, K.CONCRETO, true); barda([[89.6, -83.2], [91.6, 60]], 2.7, 0xd3cdbd, K.LISO); barda([[91.6, 60], [91.6, 143.6]], 2.7, 0xd3cdbd, K.LISO); barda([[91.6, 143.6], [-126, 143.6]], 2.6, 0xd3cdbd, K.LISO); barda([[-126, 143.6], [-128, 20.5]], 2.6, 0xd3cdbd, K.LISO); barda([[-128.4, -55], [-128.6, -85.6]], 2.6, 0xd3cdbd, K.LISO);
   for (let n = -76; n < 38; n += 9.5) { const Y = Yy(88, n); caja(o, Y, 87.2 + (n + 83) / 140 * 2, 89.2 + (n + 83) / 140 * 2, n, n + 9.5, -.3, 2.3, COL.seto, K.FOLLAJE, 'b', K.FOLLAJE); } for (let e = 12; e < 62; e += 10) caja(o, Yy(e, -82), e + 4, e + 8, -82.8, -82, -.2, 1.1, COL.seto, K.FOLLAJE, 'b', K.FOLLAJE); for (let e = -36; e < 8; e += 11) caja(o, Yy(e, -30.6), e, e + 11, -31.4, -30.8, -.2, .7, COL.seto, K.FOLLAJE, 'b', K.FOLLAJE);
   // acceso de autos: caseta en forma de barca sobre un pilar, plumas, y el nombre en letra común
@@ -182,3 +146,6 @@ const R = (a, b, c, d, k) => ({ p: rec(a, b, c, d), k });
 export const PISOS = [...HILERAS.flatMap(n => [R(26.6, n - 5.4, 26.95, n + 5.4, 9), R(70, n - 5.4, 70.35, n + 5.4, 9), R(26.9, n - 5.4, 29, n + 5.4, 2), R(68, n - 5.4, 70, n + 5.4, 2), R(29, n - .3, 68, n + .3, 6)]), R(10.6, -56, 10.95, 60, 9), R(-20, 84.2, 24, 84.5, 9), R(-8, 63.6, 17, 63.9, 9),
   R(-9.2, -30.6, -8.4, -5, 6), R(9, -56, 10.7, 60, 6), R(-36.5, -30.6, 10.5, .5, 3), R(-19.6, -31, -10.6, 5, 3), { p: [[-17, 86.4], [22.6, 86.4], [22.6, 113], [6.5, 113.4], [-2.4, 116], [-17, 88.6]], k: 4 }, R(-46, 84.6, -17, 88.4, 4), R(-19, 84.4, 25, 86.4, 6), { p: [[-24, 64.4], [-20.5, 62], [16, 60.6], [24, 58], [24, 84.2], [-18, 84.2], [-23.6, 80]], k: 8 }, R(24, 62.4, 67, 80.6, 6), R(67, 62, 90.6, 131.4, 8), R(-118, -52.6, -43.5, -50.7, 6), R(-118, -29, -43, -27, 6), R(-94, -11, -42, -9, 6), R(-118, 9.5, -60, 11.5, 6), R(-43.4, -56.8, -40.6, 12, 6), R(-49, -57, -43.4, -52.6, 6), R(-51, -84.6, -41, -74, 6),
   R(-116, 37.6, -58.6, 136.4, 7), R(10.7, -82.6, 89, 62, 0), R(66.6, -88, 80, -82.6, 0), R(24, 58, 68, 62.4, 0), R(-128.4, -85.4, 10.7, -52, 5), R(-128, -52, -36.5, 37.6, 5), R(-36.5, -56.8, 10.7, -30.6, 5), R(-36.5, .5, 9, 64, 5), R(-126.4, 37.6, -24, 143.4, 5), R(-24, 84, 91, 143.4, 5), R(24, 80.6, 68, 95, 5), R(-24, 60, 24, 64.4, 5)];
+
+/** Lo que tiendas.js necesita de un campus */
+export const IEST = { id: 'iest-anahuac', clave: 'iest', nombre: 'IEST Anáhuac', W, aCampus, campus, PREDIO, centro: [-18, 28], CUERPOS, ABIERTOS: [{ p: rec(DOMO.e0, DOMO.n0, DOMO.e1, DOMO.n1), h: DOMO.centro }], BARDAS, ARBOLES, huellasFuera, filas, cabeArbol, PISOS, PASTO: [], cajonesEn: PISOS.findIndex(s => s.k === 3) };
