@@ -2,7 +2,7 @@
 // r: manchas suaves. g: grano fino. b: escurrimientos (estirados en vertical). a: grietas delgadas.
 import * as THREE from 'three';
 const N = 256;
-function red(px, py, s) { // ruido de valor que cierra en los bordes, con px por py celdas
+export function red(px, py, s) { // ruido de valor que cierra en los bordes, con px por py celdas
   const g = new Float32Array(px * py); for (let i = 0; i < g.length; i++) { s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0; let n = s ^ s >>> 12; n = Math.imul(n, 0x297a2d39); g[i] = ((n ^ n >>> 15) >>> 0) / 4294967296; }
   const e = t => t * t * (3 - 2 * t); return (x, y) => { const u = x / N * px, v = y / N * py, i = Math.floor(u), j = Math.floor(v), a = e(u - i), b = e(v - j), i1 = (i + 1) % px, j1 = (j + 1) % py; return (g[j * px + i] * (1 - a) + g[j * px + i1] * a) * (1 - b) + (g[j1 * px + i] * (1 - a) + g[j1 * px + i1] * a) * b; };
 }

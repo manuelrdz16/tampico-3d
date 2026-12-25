@@ -17,6 +17,7 @@ import { Mar } from './mar.js';
 import { Puentes } from './puentes.js';
 import { Calles } from './calles.js';
 import { TEXTURA } from './textura.js';
+import { RELIEVE } from './relieves.js';
 import { crearEstilo, rotulosDe, COLOR_SUELO } from './estilo.js';
 import { porId, encender } from './capas.js';
 import { crearInterfaz } from './interfaz.js';
@@ -49,11 +50,11 @@ async function arrancar() {
   const ensuciar = () => { sucio = true; repintar(); }; edificios.alCambiar = e => { escena.sombraSucia ||= e.z === 14; if (e.z === 14) arboles.ultima = null; ensuciar(); }; monumentos.alCambiar = () => { escena.sombraSucia = true; ensuciar(); }; puentes.alCambiar = monumentos.alCambiar; mar.alCambiar = ensuciar; arboles.alCambiar = ensuciar; relieve.oyentes.push(() => { arboles.t.clear(); arboles.ultima = null; escena.sombraClave = ''; ensuciar(); });
 
   // Antes de cada cuadro: qué teselas, árboles y rótulos tocan. Solo se recalcula si la cámara se movió.
-  const calles3d = new Calles({ relieve, edificios }); calles3d.alCambiar = ensuciar;
+  const calles3d = new Calles({ relieve, edificios, receptor: escena.receptor }); calles3d.alCambiar = ensuciar;
   let manejo = null, vida = null; const ult = { x: 0, z: 0, d: 0, b: 0, p: 0 }, reloj = { value: 0 }; let densidad = 0;
   escena.antes.push(t => {
     const c = escena.cerca, d = Math.max(escena.dist, escena.distMin ?? 0), b = mapa.getBearing(), p = mapa.getPitch(), F = Math.hypot(c.x - ult.x, c.z - ult.z) > d * .03 || Math.abs(d / ult.d - 1) > .04 || Math.abs(b - ult.b) > (manejo?.activo ? 7 : 3) || Math.abs(p - ult.p) > 2;
-    if (F || sucio) { sucio = false; Object.assign(ult, { x: c.x, z: c.z, d, b, p }); TEXTURA.uDetalle.value = estado.calidad === 'ligera' || porId(estado.capa).modo !== 'ciudad' ? 0 : 1; TEXTURA.uPiso.value = estado.satelite ? 0 : TEXTURA.uDetalle.value; edificios.actualizar(c, d, escena.visible); mar.actualizar(c, d, escena.visible); mar.alumbrar(escena.luz.noche, c); calles3d.actualizar(escena.foco, d, escena.visible); } if (arboles.actualizar(c, escena.camara, d)) escena.sombraSucia = true;
+    if (F || sucio) { sucio = false; Object.assign(ult, { x: c.x, z: c.z, d, b, p }); TEXTURA.uDetalle.value = estado.calidad === 'ligera' || porId(estado.capa).modo !== 'ciudad' ? 0 : 1; RELIEVE.uFino.value = TEXTURA.uDetalle.value; TEXTURA.uPiso.value = estado.satelite ? 0 : TEXTURA.uDetalle.value; edificios.actualizar(c, d, escena.visible); mar.actualizar(c, d, escena.visible); mar.alumbrar(escena.luz.noche, c); calles3d.actualizar(escena.foco, d, escena.visible); escena.uMancha.value = calles3d.activa ? 0 : 1; } if (arboles.actualizar(c, escena.camara, d)) escena.sombraSucia = true;
     if (!quieto.matches) { mar.reloj = arboles.reloj.value = t; } else mar.reloj ??= 10; escena.tAgua = quieto.matches ? 10 : t; vida?.paso(manejo?.congelado ? escena.tVida ?? t : t, quieto.matches, manejo?.activo && manejo.tipo === 'lancha' ? manejo.v : null);
     if (Math.abs(densidad - escena.escena.fog.density) > densidad * .02) { densidad = escena.escena.fog.density; mar.fijar({ niebla: { color: escena.luz.hor, densidad } }); }
     const L = mapa.getCanvas(); monumentos.actualizar(escena.camara.matrixWorld.elements && { x: escena.camara.matrixWorld.elements[12], y: escena.camara.matrixWorld.elements[13], z: escena.camara.matrixWorld.elements[14] }, escena.camara, escena.vp, L.clientWidth, L.clientHeight);
