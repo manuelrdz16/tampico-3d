@@ -22,6 +22,7 @@ El sitio no pide nada a otros servidores y funciona dentro de una subcarpeta (ru
 | `src/cielo.js` | Tinte del suelo por la hora, bruma y cielo |
 | `src/edificios.js`, `src/obrero.js` | Teselas a mallas en otro hilo, fachadas en el sombreador, selección con un rayo |
 | `src/arboles.js` | Árboles y tinacos por instancias |
+| `src/tiendas.js`, `src/tiendas/` | Tiendas y plazas de `datos/tiendas.json`: formas por código, dos niveles, estacionamiento, autos, choques y `atlas.tiendas.cerca(lon, lat)`. La huella que sustituyen se quita en `obrero.js` |
 | `src/monumentos.js` | GLB con dos niveles y rótulos |
 | `src/mar.js`, `src/agua.js` | Elige y triangula las teselas de agua; la clase Agua las dibuja |
 | `src/capas.js` | Capas temáticas con leyenda, fuente y fecha |
