@@ -69,7 +69,7 @@ Muestra al azar de 34 renglones automáticos, antes de corregir. No se guardó l
 
 ## Lo que falta
 
-- OXXO: hay 144. La prensa habla de unas 330 entre los tres municipios, así que falta más de la mitad después de limpiar.
+- OXXO: hay 145. La prensa habla de unas 330 entre los tres municipios, así que falta más de la mitad después de limpiar.
 - El hospital nuevo del ISSSTE (Colinas de San Gerardo, ago. 2026): no hay punto ni huella en los datos abiertos.
 - Nueve Tiendas 3B anunciadas para Ciudad Madero, sin dirección publicada.
 - La marca de 35 gasolineras: salen solo como "Gasolinera".
