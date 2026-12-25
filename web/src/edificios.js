@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { tesela, hay } from './datos.js';
 import { pedir, avisar } from './hilo.js';
 import { E, OX, OY, lado, esquinaX, esquinaZ, rango } from './marco.js';
-import { CIELO } from './cielo.js';
+import { CIELO, OJO } from './cielo.js';
 import { TEXTURA } from './textura.js';
 
 export const PALETA = {
@@ -36,6 +36,8 @@ uniform float uNoche; uniform sampler2D uRuido; uniform float uDetalle; uniform 
 float azar( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * .1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
 // franja a..b dentro de una celda periódica, con filtro de caja del ancho del pixel; de lejos da el promedio
 float franja( float x, float a, float b, float w ) { float s = clamp( ( x - a ) / w + .5, 0., 1. ) * clamp( ( b - x ) / w + .5, 0., 1. ); return mix( s, b - a, smoothstep( .45, 1.1, w ) ); }
+// lo mismo para algo que no se repite
+float tramo( float x, float a, float b, float w ) { return clamp( ( x - a ) / w + .5, 0., 1. ) * clamp( ( b - x ) / w + .5, 0., 1. ); }
 float borde( float x, float a, float w ) { return clamp( ( x - a ) / w + .5, 0., 1. ); }
 vec3 rampaAltura( float h ) { vec3 c = uAltura[0]; for ( int i = 1; i < 6; i++ ) c = mix( c, uAltura[i], smoothstep( uCortes[i-1], uCortes[i], h ) ); return c; }
 `;
@@ -46,15 +48,20 @@ const FRAG = /* glsl */`
   if ( uModo == 1 ) c = rampaAltura( H ); else if ( uModo == 2 ) c = vDato.y < .5 ? vec3( .56, .57, .57 ) : uAnios[ clamp( int( vDato.y ) - 6, 0, 7 ) ]; else if ( uModo == 3 ) c = uUso[ clamp( int( vDato.x ), 0, 10 ) ]; else if ( uModo == 4 ) c = mix( vec3( .78, .76, .72 ), c, .12 );
   bool datos = uModo > 0; float fuerza = datos ? .4 : 1.;
   // mp: metros por pixel. det: cuánto detalle fino cabe; a unos 400 m ya es cero y no se calcula
-  float mp = max( length( dFdx( vPosM ) ), length( dFdy( vPosM ) ) ), det = datos ? 0. : uDetalle * ( 1. - smoothstep( .07, .2, mp ) );
+  float mp = max( length( dFdx( vPosM ) ), length( dFdy( vPosM ) ) );
+#ifdef LEJOS
+  const float det = 0.;
+#else
+  float det = datos ? 0. : uDetalle * ( 1. - smoothstep( .07, .2, mp ) );
+#endif
   if ( vInfo.w > .5 ) { // azotea
-    float ca = cos( vInfo.x * .01 ), sa = sin( vInfo.x * .01 ); vec2 q = vec2( ca * vPosM.x + sa * vPosM.z, ca * vPosM.z - sa * vPosM.x ), w = max( fwidth( q ), vec2( 1e-4 ) ) * uFiltro; vec4 T = texture( uRuido, q * .043 + sem ), F = texture( uRuido, tipo == 2 ? q.yx * vec2( .21, .033 ) : q * .37 );
-    c *= mix( 1., .82 + .3 * T.r + .1 * ( F.r - .5 ), fuerza );
+    float ca = cos( vInfo.x * .01 ), sa = sin( vInfo.x * .01 ); vec2 q = vec2( ca * vPosM.x + sa * vPosM.z, ca * vPosM.z - sa * vPosM.x ), w = max( fwidth( q ), vec2( 1e-4 ) ) * uFiltro; vec4 T = texture( uRuido, q * .043 + sem ), F;
+    c *= mix( 1., .82 + .3 * T.r, fuerza );
     if ( tipo == 2 && ! datos ) { // lámina: canales, traslapes, hojas translúcidas y óxido
-      c *= 1. - .13 * franja( fract( q.y / .45 ), 0., .3, w.y / .45 ); c *= 1. - .2 * franja( fract( q.x / 6.1 + sem ), 0., .02, w.x / 6.1 ); vec2 hoja = vec2( floor( q.y / .9 ), floor( q.x / 6.1 + sem ) ), hw = w.yx / vec2( .9, 6.1 ); float h = azar( mod( hoja, 733. ) ), lejos = smoothstep( .35, .9, max( hw.x, hw.y ) );
+      F = textureLod( uRuido, q.yx * vec2( .21, .033 ), log2( max( mp * 30., 1. ) ) );      c *= 1. - .13 * franja( fract( q.y / .45 ), 0., .3, w.y / .45 ); c *= 1. - .2 * franja( fract( q.x / 6.1 + sem ), 0., .02, w.x / 6.1 ); vec2 hoja = vec2( floor( q.y / .9 ), floor( q.x / 6.1 + sem ) ), hw = w.yx / vec2( .9, 6.1 ); float h = azar( mod( hoja, 733. ) ), lejos = smoothstep( .35, .9, max( hw.x, hw.y ) );
       c *= mix( .95 + .1 * h, 1., lejos ); c = mix( c, vec3( .62, .7, .68 ), step( .955, h ) * ( 1. - lejos ) * .6 ); c = mix( c, vec3( .2, .085, .035 ), smoothstep( .62, 1., F.r * .7 + T.r * .4 + ( sem - .5 ) * .3 ) * .65 );
     } else if ( det > .01 && tipo != 3 ) { // losa: rollos de impermeabilizante o firme de cemento, parches, charcos secos y grietas
-      bool rollo = c.r > c.b * 1.75 || c.b > .5; float jun = rollo ? franja( fract( q.y ), 0., .05, w.y ) * .16 + franja( fract( q.x / 8. + azar( vec2( mod( floor( q.y ), 733. ), sem ) ) ), 0., .008, w.x / 8. ) * .16 : ( franja( fract( q.x / 3.1 ), 0., .012, w.x / 3.1 ) + franja( fract( q.y / 3.1 ), 0., .012, w.y / 3.1 ) ) * .2; c *= 1. - jun * det;
+      F = textureLod( uRuido, q * .37, log2( max( mp * 95., 1. ) ) );      bool rollo = c.r > c.b * 1.75 || c.b > .5; float jun = rollo ? franja( fract( q.y ), 0., .05, w.y ) * .16 + franja( fract( q.x / 8. + azar( vec2( mod( floor( q.y ), 733. ), sem ) ) ), 0., .008, w.x / 8. ) * .16 : ( franja( fract( q.x / 3.1 ), 0., .012, w.x / 3.1 ) + franja( fract( q.y / 3.1 ), 0., .012, w.y / 3.1 ) ) * .2; c *= 1. - jun * det;
       vec2 k = q / 4.7, i = mod( floor( k ), 733. ), f = fract( k ), wk = w / 4.7; float h = azar( i + sem * 7. ), h2 = azar( i.yx + 5.3 ), p = franja( f.x + ( F.r - .5 ) * .03, .12, .3 + h2 * .5, wk.x ) * franja( f.y + ( F.b - .5 ) * .03, .15, .95 - h2 * .5, wk.y ) * step( h, .2 ); c = mix( c, h < .07 ? vec3( .1, .098, .095 ) : h < .13 ? vec3( .4, .13, .085 ) : vec3( .66, .65, .62 ), p * ( .45 + .3 * h2 ) * det );
       float ch = smoothstep( .6, .66, T.r ); c *= 1. - det * ( .13 * ch + .12 * smoothstep( .58, .62, T.r ) * ( 1. - ch ) + .3 * T.a * step( .4, h2 ) ); c *= 1. + det * .12 * ( F.g - .5 );
     }
@@ -95,14 +102,14 @@ const FRAG = /* glsl */`
         else if ( tipo == 0 && nb > 1. && ix == floor( rs * nb ) ) { vent = 0.; vr = vec4( 0. ); puerta = franja( fx, .16, .84, wx ) * franja( fy, .0, .74, wy ); c = mix( c, mix( vec3( .16, .1, .07 ), vec3( .42, .42, .4 ), step( .5, sem ) ) * ( 1. - .35 * det * max( franja( fract( u / .19 ), 0., .16, du / .19 ), franja( fract( fy / .245 ), 0., .05, wy / .245 ) ) ), puerta * .85 * fuerza ); }
       }
       if ( det > .01 && vent > 0. && vr.y > 0. ) { // cancel de aluminio, cortina, reja y clima de ventana
-        vec2 D = vec2( ( vr.y - vr.x ) * bw, ( vr.w - vr.z ) * fh ), q = vec2( ( fx - vr.x ) * bw, ( fy - vr.z ) * fh ); float h = azar( vec2( ix * 3.1 + rs * 17., iy * 5.3 + sem * 29. ) ), h3 = fract( h * 13.7 ), hojas = max( 2., floor( D.x / .8 + .3 ) ), ph = q.x / D.x * hojas, alu = max( max( 1. - franja( q.x, .045, D.x - .045, du ), 1. - franja( q.y, .045, D.y - .045, dv ) ), franja( fract( ph + .5 ), .5 - .025 * hojas / D.x, .5 + .025 * hojas / D.x, du * hojas / D.x ) );
-        if ( h3 < .55 && vr.z > .05 ) { float cor = h3 < .3 ? max( 1. - borde( q.x, D.x * ( .1 + h3 ), du ), borde( q.x, D.x * ( .85 - h3 ), du ) ) : borde( q.y, D.y * h3, dv ); vid = mix( vid, vec3( .3, .275, .23 ) * ( .8 + .2 * cos( q.x * 45. ) * ( 1. - smoothstep( .02, .06, du ) ) ), cor * .75 * det ); }
+        vec2 D = vec2( ( vr.y - vr.x ) * bw, ( vr.w - vr.z ) * fh ), q = vec2( ( fx - vr.x ) * bw, ( fy - vr.z ) * fh ); float h = azar( vec2( ix * 3.1 + rs * 17., iy * 5.3 + sem * 29. ) ), h3 = fract( h * 13.7 ), hojas = max( 2., floor( D.x / .8 + .3 ) ), ph = q.x / D.x * hojas, alu = max( 1. - tramo( q.x, .045, D.x - .045, du ) * tramo( q.y, .045, D.y - .045, dv ), franja( fract( ph + .5 ), .5 - .025 * hojas / D.x, .5 + .025 * hojas / D.x, du * hojas / D.x ) );
+        if ( h3 < .55 && vr.z > .05 ) { float cor = h3 < .3 ? max( 1. - borde( q.x, D.x * ( .1 + h3 ), du ), borde( q.x, D.x * ( .85 - h3 ), du ) ) : borde( q.y, D.y * h3, dv ); vid = mix( vid, vec3( .26, .24, .2 ), cor * .75 * det ); }
         solido = alu * .85; cSol = sem < .55 ? vec3( .5, .5, .49 ) : vec3( .07, .065, .06 ); bool reja = vr.z < .05 ? false : tipo == 0 ? iy < .5 || rs > .7 : tipo == 1 && iy > .5 && rs > .75;
         if ( reja ) { float hie = max( franja( fract( q.x / .125 ), .4, .55, du / .125 ), franja( fract( q.y / .55 + .1 ), 0., .035, dv / .55 ) ); cSol = mix( cSol, sem < .5 ? vec3( .6, .59, .56 ) : vec3( .045, .043, .04 ), step( solido, hie ) ); solido = max( solido, hie * .9 ); }
-        if ( tipo != 5 && ( tipo != 0 || iy > .5 || ! reja ) && h < .24 && D.x > .9 && vr.z > .05 ) { float x0 = D.x * .5 - .33, cl = franja( q.x, x0, x0 + .66, du ) * franja( q.y, .0, .43, dv ); cSol = mix( cSol, vec3( .56, .55, .51 ) * ( 1. - .4 * franja( fract( q.y / .05 ), 0., .4, dv / .05 ) * franja( q.x, x0 + .05, x0 + .5, du ) ), cl ); solido = max( solido, cl ); sombra += .5 * franja( q.y, .43, .5, dv ); }
+        if ( tipo != 5 && ( tipo != 0 || iy > .5 || ! reja ) && h < .24 && D.x > .9 && vr.z > .05 ) { float x0 = D.x * .5 - .33, cl = tramo( q.x, x0, x0 + .66, du ) * tramo( q.y, .0, .43, dv ); cSol = mix( cSol, vec3( .56, .55, .51 ) * ( 1. - .4 * franja( fract( q.y / .05 ), 0., .4, dv / .05 ) * tramo( q.x, x0 + .05, x0 + .5, du ) ), cl ); solido = max( solido, cl ); sombra += .5 * tramo( q.y, .43, .5, dv ); }
         solido *= vent * det;
       }
-      if ( det > .01 && vr.y > 0. && tipo != 5 && vr.z > .2 ) { float b = franja( fx, vr.x - .03, vr.y + .03, wx ) * step( .16, tipo == 0 || tipo == 1 ? r : 1. ), y = ( vr.z - fy ) * fh; c = mix( c, marco * 1.12 + .03, b * franja( y, 0., .09, dv ) * det * .8 ); c *= 1. - det * b * ( .3 * franja( y, .09, .17, dv ) + .28 * smoothstep( .45, .75, T.b ) * borde( y, .1, dv ) * ( 1. - smoothstep( .3, 1.3, y ) ) ); } // repisón y su escurrimiento
+      if ( det > .01 && vr.y > 0. && tipo != 5 && vr.z > .2 ) { float b = franja( fx, vr.x - .03, vr.y + .03, wx ) * step( .16, tipo == 0 || tipo == 1 ? r : 1. ), y = ( vr.z - fy ) * fh; c = mix( c, marco * 1.12 + .03, b * tramo( y, 0., .09, dv ) * det * .8 ); c *= 1. - det * b * ( .3 * tramo( y, .09, .17, dv ) + .28 * smoothstep( .45, .75, T.b ) * borde( y, .1, dv ) * ( 1. - smoothstep( .3, 1.3, y ) ) ); } // repisón y su escurrimiento
       float jamba = franja( fx, .25, .75, wx ) * franja( fy, .29, .8, wy ) * ( tipo == 0 || tipo == 1 ? 1. : 0. ); c = mix( c, marco, jamba * .5 * step( .5, iy + float( tipo == 0 ) ) * fuerza );
     }
     float losa = nf > 1.5 && tipo != 2 && tipo != 4 ? franja( fy, .955, 1., wy ) + franja( fy, 0., .03, wy ) : 0.; c *= 1. - .16 * losa * fuerza;
@@ -126,11 +133,13 @@ export class Edificios {
   constructor(calidad) {
     this.calidad = calidad; this.grupo = new THREE.Group(); this.grupo.name = 'edificios'; this.t = new Map(); this.pidiendo = 0; this.triangulos = 0; this.casas = 0; this.hay = hay('edificios.pmtiles'); this.alCambiar = () => { };
     this.u = { uFoco: { value: new THREE.Vector2() }, uRadio: { value: 3000 }, uNoche: { value: 0 }, uModo: { value: 0 }, uAltura: { value: colores(PALETA.altura) }, uCortes: { value: PALETA.alturaCortes }, uUso: { value: colores(PALETA.uso) }, uAnios: { value: colores(PALETA.crecimiento) }, uFiltro: { value: 1.15 }, uAlto: CIELO.uAlto, uHor: CIELO.uHor, uSolDir: CIELO.uSolDir, uSolCol: CIELO.uSolCol, uRuido: TEXTURA.uRuido, uDetalle: TEXTURA.uDetalle };
-    this.mat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, shadowSide: THREE.BackSide }); this.mat.onBeforeCompile = s => {
+    const armar = s => {
       Object.assign(s.uniforms, this.u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VERT_PARS).replace('#include <begin_vertex>', VERT).replace('#include <project_vertex>', VERT_FIN);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG_PARS).replace('#include <color_fragment>', FRAG);
     };
+    // Dos versiones del mismo material: las teselas donde el detalle fino no se alcanza a ver llevan la corta
+    [this.mat, this.matLejos] = [{}, { LEJOS: '' }].map(d => { const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, shadowSide: THREE.BackSide }); Object.assign(m.defines ??= {}, d); m.onBeforeCompile = armar; return m; });
     // La sombra usa el mismo recorte de altura que el dibujo
     this.prof = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
     const [x0, y0, x1, y1] = rango(13); this.r13 = [x0, y0, x1, y1]; this.r14 = rango(14); this.deseadas = [];
@@ -155,17 +164,17 @@ export class Edificios {
       tesela('edificios', t.z, t.x, t.y).then(b => b ? pedir({ tipo: 'edificios', clave: t.clave, bytes: b, S: t.S, x0: t.X, z0: t.Z, lejos: t.z < 14 }, [b]) : { vacia: true }).then(r => { this.armar(e, r); }).catch(err => { console.warn('edificios', t.clave, err); e.estado = 'lista'; }).finally(() => { this.pidiendo--; this.bombear(); this.mostrar(); this.alCambiar(e); }); }
   }
   armar(e, r) {
-    e.estado = 'lista'; e.triangulos = r.triangulos ?? 0; e.casas = r.casas ?? 0; if (r.vacia) return; const at = (a, n, norm) => new THREE.BufferAttribute(a, n, norm), base = { position: at(r.pos, 4), normal: at(r.nor, 4, true), muro: at(r.muro, 4), tinte: at(r.col, 4, true), dato: at(r.dato, 4) }, idx = at(r.idx, 1), esfera = new THREE.Sphere(), caja = new THREE.Box3(new THREE.Vector3(-300, r.yMin * 10, -300), new THREE.Vector3(r.extent + 300, r.yMax * 10, r.extent + 300)); caja.getBoundingSphere(esfera);
+    e.estado = 'lista'; e.triangulos = r.triangulos ?? 0; e.casas = r.casas ?? 0; if (r.vacia) return; const at = (a, n, norm) => new THREE.BufferAttribute(a, n, norm), base = { position: at(r.pos, 4), normal: at(r.nor, 4, true), muro: at(r.muro, 4), tinte: at(r.col, 4, true), dato: at(r.dato, 4) }, idx = at(r.idx, 1), N = e.z === 14 ? 4 : 2, K = r.extent / N;
     for (const a of Object.values(base)) a.onUpload(function () { this.array = null; }); idx.onUpload(function () { this.array = null; });
-    e.tinacos = r.tinacos; e.malla = []; for (let i = 0; i < 4; i++) { const [o, n] = [r.partes[i * 2], r.partes[i * 2 + 1]]; if (!n) continue; const g = new THREE.BufferGeometry(); for (const k in base) g.setAttribute(k, base[k]); g.setIndex(idx); g.setDrawRange(o, n); g.boundingSphere = esfera; g.boundingBox = caja;
-      const m = new THREE.Mesh(g, this.mat); m.position.set(e.X, 0, e.Z); m.scale.set(e.S / r.extent, .1, e.S / r.extent); m.updateMatrixWorld(); m.matrixAutoUpdate = false; m.castShadow = e.z === 14; m.receiveShadow = true; m.visible = false; m.userData = { cuad: i, n: n / 3 }; m.customDepthMaterial = this.prof; this.grupo.add(m); e.malla.push(m); }
+    e.tinacos = r.tinacos; e.malla = []; for (let i = 0; i < N * N; i++) { const [o, n] = [r.partes[i * 2], r.partes[i * 2 + 1]]; if (!n) continue; const g = new THREE.BufferGeometry(); for (const k in base) g.setAttribute(k, base[k]); g.setIndex(idx); g.setDrawRange(o, n); const cx = i % N * K, cz = Math.floor(i / N) * K, caja = g.boundingBox = new THREE.Box3(new THREE.Vector3(cx - 400, r.yMin * 10, cz - 400), new THREE.Vector3(cx + K + 400, r.yMax * 10, cz + K + 400)); g.boundingSphere = caja.getBoundingSphere(new THREE.Sphere());
+      const m = new THREE.Mesh(g, this.mat); m.position.set(e.X, 0, e.Z); m.scale.set(e.S / r.extent, .1, e.S / r.extent); m.updateMatrixWorld(); m.matrixAutoUpdate = false; m.castShadow = e.z === 14; m.receiveShadow = true; m.visible = false; m.userData = { cuad: i, n: n / 3, x: e.X + cx * e.S / r.extent, z: e.Z + cz * e.S / r.extent, s: e.S / N }; m.customDepthMaterial = this.prof; this.grupo.add(m); e.malla.push(m); }
   }
   /** Enciende las teselas listas y apaga los cuartos lejanos que ya tapa el detalle. */
   mostrar() {
     const q = new Set(this.deseadas.map(t => t.clave)); let tri = 0, casas = 0, dMin = Infinity;
     for (const t of this.deseadas) if (t.z === 14 && this.t.get(t.clave)?.estado !== 'lista') dMin = Math.min(dMin, t.d);
     this.u.uRadio.value = Math.max(300, this.radio ?? 3000);
-    for (const e of this.t.values()) { if (!e.malla) continue; const si = q.has(e.clave); for (const m of e.malla) { m.visible = si; if (si && e.z === 13) { const h = this.t.get(`14/${e.x * 2 + (m.userData.cuad & 1)}/${e.y * 2 + (m.userData.cuad >> 1)}`); if (h?.estado === 'lista' && q.has(h.clave)) m.visible = false; } if (m.visible) tri += m.userData.n; } if (si) casas += e.casas; }
+    for (const e of this.t.values()) { if (!e.malla) continue; const si = q.has(e.clave), corta = e.z === 13 || this.u.uDetalle.value === 0; for (const m of e.malla) { const c = m.userData; m.visible = si; m.material = corta || Math.hypot(Math.max(c.x - OJO.x, 0, OJO.x - c.x - c.s), OJO.y, Math.max(c.z - OJO.z, 0, OJO.z - c.z - c.s)) > 460 ? this.matLejos : this.mat; if (si && e.z === 13) { const h = this.t.get(`14/${e.x * 2 + (m.userData.cuad & 1)}/${e.y * 2 + (m.userData.cuad >> 1)}`); if (h?.estado === 'lista' && q.has(h.clave)) m.visible = false; } if (m.visible) tri += m.userData.n; } if (si) casas += e.casas; }
     this.triangulos = tri; this.casas = casas; this.completas = !this.pidiendo && this.deseadas.every(t => this.t.get(t.clave)?.estado === 'lista');
   }
   /** En el reflejo del agua basta la ciudad cercana: se apagan las teselas lejanas mientras se dibuja */

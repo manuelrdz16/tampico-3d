@@ -26,17 +26,17 @@ const TINACO = () => { const g = new THREE.CylinderGeometry(.55, .55, 1.15, 8); 
 
 const EQUIPO = () => { const a = new THREE.BoxGeometry(2.1, 1.15, 1.35); a.translate(0, .75, 0); const b = new THREE.CylinderGeometry(.45, .45, .12, 8); b.translate(-.4, 1.38, 0); const c = new THREE.BoxGeometry(3.4, .35, .5); c.translate(2.4, .5, 0); return [pintar(a, '#c9cac6', 0, .8), pintar(b, '#6f7473', 0, 1), pintar(c, '#aeb2b0', 0, .85)]; };
 
-function material(tipo, reloj) {
+function material(tipo, reloj, hojas) {
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: tipo === 'palma' ? THREE.DoubleSide : THREE.FrontSide });
   m.onBeforeCompile = s => { s.uniforms.uT = reloj; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 inst; attribute vec2 giro; uniform float uT;')
     .replace('#include <beginnormal_vertex>', 'float ca = cos( giro.x ), sa = sin( giro.x ); mat2 gr = mat2( ca, sa, - sa, ca ); vec3 objectNormal = normal; objectNormal.xz = gr * objectNormal.xz;')
     .replace('#include <begin_vertex>', `vec3 transformed = position; transformed.xz = gr * transformed.xz; transformed *= inst.w; ${tipo === 'tinaco' || tipo === 'equipo' ? '' : 'transformed.x += sin( uT * 1.3 + inst.x * .05 + inst.z * .07 ) * .012 * transformed.y * position.y;'} transformed += inst.xyz; `)
     .replace('#include <color_vertex>', `#include <color_vertex>\n${tipo === 'tinaco' ? 'vColor.rgb *= giro.y < .72 ? vec3( .035, .035, .04 ) : giro.y < .88 ? vec3( .62, .56, .42 )   : vec3( .1, .24, .4 );' : tipo === 'equipo' ? '' : 'vColor.rgb *= vec3( .82 + .42 * giro.y, .86 + .24 * giro.y, .82 + .2 * giro.y );'}`);
-    if (tipo !== 'tinaco' && tipo !== 'equipo') { // hojarasca: claros y oscuros sobre cada cara
+    if (hojas) { // hojarasca: claros y oscuros sobre cada cara
       Object.assign(s.uniforms, TEXTURA); s.vertexShader = s.vertexShader.replace('uniform float uT;', 'uniform float uT; varying vec2 vHoja;').replace('transformed += inst.xyz;', 'vHoja = vec2( transformed.x + transformed.z * .45, transformed.y - transformed.z * .8 ) + inst.xz; transformed += inst.xyz;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vHoja; uniform sampler2D uRuido; uniform float uDetalle;').replace('#include <color_fragment>', '#include <color_fragment>\nif ( uDetalle > 0. ) { vec4 h = texture( uRuido, vHoja * .062 ); diffuseColor.rgb *= 1. + ( smoothstep( .3, .7, h.g ) - .5 ) * .5 + ( h.r - .5 ) * .5; }');
     } };
-  m.customProgramCacheKey = () => 'arbol' + tipo; return m;
+  m.customProgramCacheKey = () => 'arbol' + tipo + (hojas ? 1 : 0); return m;
 }
 const prof = () => { const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 inst; attribute vec2 giro;').replace('#include <begin_vertex>', 'float ca = cos( giro.x ), sa = sin( giro.x ); vec3 transformed = position; transformed.xz = mat2( ca, sa, - sa, ca ) * transformed.xz; transformed = transformed * inst.w + inst.xyz;'); }; return m; };
 
@@ -49,7 +49,7 @@ class Lote { // un búfer de instancias por malla
 export class Arboles {
   constructor({ calidad, relieve, edificios }) { Object.assign(this, { calidad, relieve, edificios }); this.grupo = new THREE.Group(); this.grupo.name = 'arboles'; this.reloj = { value: 0 }; this.t = new Map(); this.S = lado(14); this.r = rango(14); this.encendidos = true; this.listo = this.cargar(); this.armar(); }
   armar() {
-    const q = this.calidad(), d = prof(); this.grupo.clear(); this.lotes = {}; for (const [k, [cerca, lejos]] of Object.entries(ESPECIES)) { const m = material(k, this.reloj); this.lotes[k] = [new Lote(cerca(), m, d, true, q.arbolesCerca), new Lote(lejos(), m, d, false, q.arboles)]; } this.lotes.tinaco = [new Lote(TINACO(), material('tinaco', this.reloj), d, true, 6000)]; this.lotes.equipo = [new Lote(EQUIPO(), material('equipo', this.reloj), d, true, 2500)]; for (const l of Object.values(this.lotes).flat()) this.grupo.add(l.m); this.ultima = null;
+    const q = this.calidad(), d = prof(); this.grupo.clear(); this.lotes = {}; for (const [k, [cerca, lejos]] of Object.entries(ESPECIES)) { this.lotes[k] = [new Lote(cerca(), material(k, this.reloj, true), d, true, q.arbolesCerca), new Lote(lejos(), material(k, this.reloj), d, false, q.arboles)]; } this.lotes.tinaco = [new Lote(TINACO(), material('tinaco', this.reloj), d, true, 6000)]; this.lotes.equipo = [new Lote(EQUIPO(), material('equipo', this.reloj), d, true, 2500)]; for (const l of Object.values(this.lotes).flat()) this.grupo.add(l.m); this.ultima = null;
   }
   async cargar() {
     if (!hay('arboles.bin') || !hay('arboles.json')) return; this.indice = await json('arboles.json'); const r = await fetch(urlDato('arboles.bin')); if (r.ok) { this.bin = await r.arrayBuffer(); this.vista = new DataView(this.bin); } this.ultima = null; this.alCambiar?.();

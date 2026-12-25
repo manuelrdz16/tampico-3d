@@ -11,7 +11,7 @@ function crear() {
   const R = suma([[red(5, 5, 11), .42], [red(11, 11, 23), .28], [red(23, 23, 37), .17], [red(53, 53, 41), .13]]), G = suma([[red(64, 64, 5), .3], [red(128, 128, 7), .35], [red(256, 256, 9), .35]]), B = suma([[red(48, 3, 13), .45], [red(97, 5, 17), .3], [red(9, 6, 19), .25]]), A = suma([[red(6, 6, 29), .55], [red(17, 17, 31), .3], [red(43, 43, 43), .15]]);
   const f = [R, G, B, A].map(c => { const a = new Float32Array(N * N); let m = 0, d = 0; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) m += a[y * N + x] = c(x, y); m /= a.length; for (const v of a) d += (v - m) ** 2; d = Math.sqrt(d / a.length); for (let i = 0; i < a.length; i++) a[i] = (a[i] - m) / d; return a; });
   const p = new Uint8Array(N * N * 4), byte = v => Math.min(255, Math.max(0, Math.round(v * 255))); for (let i = 0; i < N * N; i++) { for (let c = 0; c < 3; c++) p[i * 4 + c] = byte(.5 + f[c][i] * .2); p[i * 4 + 3] = byte(Math.max(0, 1 - Math.abs(f[3][i] - .15) * 14) * (f[0][i] > -.3 ? 1 : 0)); }
-  const t = new THREE.DataTexture(p, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.needsUpdate = true; return t;
+  const t = new THREE.DataTexture(p, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapNearestFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
 }
 /** Uniformes compartidos. uDetalle: 0 en la calidad ligera, sobre el satélite y en las capas de datos; 1 en lo demás. */
 export const TEXTURA = { uRuido: { value: crear() }, uDetalle: { value: 1 } };
