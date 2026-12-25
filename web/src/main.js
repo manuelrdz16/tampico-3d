@@ -21,6 +21,7 @@ import { crearEstilo, rotulosDe, COLOR_SUELO } from './estilo.js';
 import { porId, encender } from './capas.js';
 import { crearInterfaz } from './interfaz.js';
 import { Giro } from './giro.js';
+import { Rutas } from './rutas.js';
 
 const q = new URLSearchParams(location.search), numero = (k, a, b, d) => { const v = parseFloat(q.get(k)); return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d; };
 export const INICIO = innerWidth < innerHeight ? [-97.8583, 22.2119, 16, 73, 241] : [-97.8575, 22.2122, 16.3, 74, 232];
@@ -65,7 +66,7 @@ async function arrancar() {
   let turno = 0; mapa.on('render', () => { if (turno || quieto.matches || document.hidden || !(mar.enPantalla() || vida?.mueve)) return; const ms = Math.max(1000 / niveles().fps, mar.enPantalla() ? mar.siguiente() : 0); if (!Number.isFinite(ms)) return; turno = setTimeout(() => { turno = 0; repintar(); }, ms * .8); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) repintar(); });
 
   await new Promise(s => mapa.once('style.load', s)); estiloListo = true; mapa.addLayer(escena, mapa.getLayer('ancla') ? 'ancla' : undefined); mapa.addLayer(escena.capaRotulos(monumentos.rotulos)); if (mapa.getLayer('nombre-calles')) mapa.moveLayer('nombre-calles', escena.id); mapa.addLayer(calles3d.capa(escena), mapa.getLayer('nombre-calles') ? 'nombre-calles' : escena.id); nocturno();
-  const ambito = { mapa, edificios, agua: mar, suelo: COLOR_SUELO };
+  const ambito = { mapa, edificios, agua: mar, suelo: COLOR_SUELO }, rutas = new Rutas(mapa, escena.id);
 
   // Selección
   const marcado = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#e4572e', transparent: true, opacity: .55, side: THREE.DoubleSide, fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); marcado.frustumCulled = false; marcado.visible = false; marcado.renderOrder = 40; marcado.matrixAutoUpdate = false; escena.escena.add(marcado);
@@ -73,15 +74,15 @@ async function arrancar() {
   function marcar(e) {
     const c = e.contorno, n = c.length / 2, P = [], I = [], y0 = e.base - .5, y1 = e.base + e.altura + .15; for (let i = 0; i < n; i++) P.push(c[i * 2], y0, c[i * 2 + 1], c[i * 2], y1, c[i * 2 + 1]); for (let i = 0; i < n; i++) { const a = i * 2, b = (i + 1) % n * 2; I.push(a, b, b + 1, a, b + 1, a + 1); } for (const t of e.tapa) I.push(t * 2 + 1); marcado.geometry.dispose(); const g = marcado.geometry = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); marcado.visible = true; repintar();
   }
-  mapa.on('click', async ev => { if (manejo?.activo) return; const { o, d } = escena.rayo(ev.point.x, ev.point.y), m = monumentos.tocar(ev.point.x, ev.point.y, o, d), e = m?.t === 0 ? null : await edificios.tocar(o.toArray(), d.toArray()); soltar(); if (m && !(e && e.t < m.t)) { ui.irMonumento(m.e.id); } else if (e) { marcar(e); ui.mostrarEdificio(e); } else ui.cerrarFicha(); });
+  mapa.on('click', async ev => { if (manejo?.activo) return; if (estado.capa === 'rutas') { const l = rutas.tocar(ev.point); if (l.length) { ui.mostrarRutas(l); return; } } const { o, d } = escena.rayo(ev.point.x, ev.point.y), m = monumentos.tocar(ev.point.x, ev.point.y, o, d), e = m?.t === 0 ? null : await edificios.tocar(o.toArray(), d.toArray()); soltar(); if (m && !(e && e.t < m.t)) { ui.irMonumento(m.e.id); } else if (e) { marcar(e); ui.mostrarEdificio(e); } else ui.cerrarFicha(); });
 
   const giro = new Giro({ mapa, fps: () => niveles().fps }), SIN = { top: 0, bottom: 0, left: 0, right: 0 };
   const volar = ([lon, lat, zoom, pitch, bearing], ms, padding = SIN) => { giro.detener(); const o = { center: [lon, lat], zoom, pitch, bearing, padding }; quieto.matches ? mapa.jumpTo(o) : mapa.flyTo({ ...o, duration: ms, maxDuration: 9000, curve: 1.3, essential: true }); };
   // Sobre la imagen de satélite o sobre una capa de datos, las calles se aclaran para dejar ver lo de abajo
   function calles() { const datos = porId(estado.capa).modo === 'maqueta', f = estado.satelite ? .38 : datos ? .5 : 1, g = estado.satelite ? 0 : datos ? .18 : 1; if (f === calles.f && g === calles.g) return; calles.f = f; calles.g = g; for (const [k, min] of [['local', 12.6], ['secundaria', 11], ['primaria', 9], ['mayor', 8]]) for (const [p, v] of [['calle-', f], ['borde-', g]]) if (mapa.getLayer(p + k)) mapa.setPaintProperty(p + k, 'line-opacity', ['interpolate', ['linear'], ['zoom'], min, 0, min + .6, v]); }
   const api = {
-    estado, mapa, monumentos, volar, soltar, giro, quieto, inicio: () => volar(INICIO),
-    async capa(id) { estado.capa = id; const c = await encender(id, ambito); calles(); sucio = true; repintar(); return c; },
+    estado, mapa, monumentos, rutas, volar, soltar, giro, quieto, inicio: () => volar(INICIO),
+    async capa(id) { estado.capa = id; const c = await encender(id, ambito); await rutas.ver(!!c.rutas).catch(e => console.warn('rutas', e)); calles(); sucio = true; repintar(); return c; },
     hora(h) { estado.hora = h; ponerLuz(); }, dia(d) { estado.dia = d; ponerLuz(); },
     viento(v) { estado.viento = v; mar.fijar({ viento: v }); repintar(); },
     satelite(si) { estado.satelite = si; if (mapa.getLayer('satelite')) mapa.setLayoutProperty('satelite', 'visibility', si ? 'visible' : 'none'); calles(); repintar(); },

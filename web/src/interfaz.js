@@ -8,6 +8,7 @@ import { ACERCA } from './acerca.js';
 import { cifras } from './cifras.js';
 import { NIVELES } from './calidad.js';
 import { FRENTE } from './giro.js';
+import { renglon, fichaRuta, fichaCalle } from './rutas.js';
 import { salidaPuesta } from './sol.js';
 const $ = s => document.querySelector(s), hhmm = h => { const m = Math.round(h * 60) % 1440; return `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], fechaDe = d => { const f = new Date(2026, 0, d); return `${f.getDate()} ${MESES[f.getMonth()]}`; };
@@ -46,20 +47,29 @@ export function crearInterfaz(api) {
 <div class="grupo"><h3 id="tc">Calidad</h3><div class="opciones" role="radiogroup" aria-labelledby="tc">${Object.entries(NIVELES).map(([k, n]) => `<button type="button" role="radio" data-calidad="${k}" aria-checked="${k === e.calidad}">${n.nombre}</button>`).join('')}</div><p class="nota" style="margin-top:6px">Baja la calidad si el mapa se siente lento o se calienta el teléfono.</p></div>`;
       const sp = panel.querySelector('#sp'), pon = ([a, b]) => { sp.textContent = `El sol sale a las ${hhmm(a)} y se pone a las ${hhmm(b)}.`; }; pon([s, p]); panel.querySelector('#h').addEventListener('input', ev => { api.hora(+ev.target.value); panel.querySelector('#ho').textContent = hhmm(e.hora); ctrl.querySelector('.hora').textContent = hhmm(e.hora); }); panel.querySelector('#d').addEventListener('input', ev => { api.dia(+ev.target.value); panel.querySelector('#do').textContent = fechaDe(e.dia); pon(salidaPuesta(e.dia)); });
     },
+    rutas() {
+      panel.innerHTML = cab('Rutas de transporte') + `<label class="nota" for="qr">Número, colonia o lugar</label><input id="qr" class="campo" type="search" autocomplete="off" enterkeyhint="search"><p class="nota" id="nr" style="margin:8px 2px 0"></p><ul class="lista" style="margin-top:4px"></ul>`;
+      const i = panel.querySelector('#qr'), ul = panel.querySelector('ul'), pintar = () => { const l = api.rutas.buscar(i.value); ul.innerHTML = l.map(renglon).join(''); panel.querySelector('#nr').textContent = i.value.trim() ? (l.length ? `${l.length} ${l.length === 1 ? 'ruta' : 'rutas'}` : 'Ninguna con ese nombre.') : `${l.length} rutas con concesión en 2026; ${l.filter(r => r.nivel).length} con recorrido en el mapa.`; };
+      api.rutas.cargar().then(() => { if (abierto === 'rutas') pintar(); }); i.addEventListener('input', pintar);
+    },
     cifras() { panel.innerHTML = cab('La ciudad en cifras') + '<div class="cuerpo"></div>'; cifras(panel.querySelector('.cuerpo')); },
     acerca() { panel.innerHTML = cab('Acerca de') + `<div class="acerca">${ACERCA}</div>`; },
   };
   function abrir(id, desde) {
-    if (id === 'recorrido') { cerrarPanel(); return parada >= 0 ? finTour() : irParada(0); } if (abierto === id) return cerrarPanel(true); origen = desde ?? origen; abierto = id; if (parada >= 0) finTour(); if (chico.matches) cerrarFicha(); panel.hidden = false; document.body.classList.add('con-panel'); panel.scrollTop = 0; panel.setAttribute('aria-label', HERRAMIENTAS.find(h => h[0] === id)[1]); VISTAS[id](); for (const b of dock.children) b.setAttribute('aria-expanded', String(b.dataset.abrir === id)); if (id !== 'buscar') panel.focus({ preventScroll: true });
+    if (id === 'recorrido') { cerrarPanel(); return parada >= 0 ? finTour() : irParada(0); } if (abierto === id) return cerrarPanel(true); origen = desde ?? origen; abierto = id; if (parada >= 0) finTour(); if (chico.matches) cerrarFicha(); panel.hidden = false; document.body.classList.add('con-panel'); panel.scrollTop = 0; panel.setAttribute('aria-label', HERRAMIENTAS.find(h => h[0] === id)?.[1] ?? 'Rutas de transporte'); VISTAS[id](); for (const b of dock.children) b.setAttribute('aria-expanded', String(b.dataset.abrir === (id === 'rutas' ? 'capas' : id))); if (id !== 'buscar') panel.focus({ preventScroll: true });
   }
   function cerrarPanel(foco) { if (!abierto) return; abierto = null; panel.hidden = true; document.body.classList.remove('con-panel'); panel.innerHTML = ''; for (const b of dock.children) b.setAttribute('aria-expanded', 'false'); if (foco) origen?.focus?.(); }
   function mostrarFicha(html) { if (chico.matches) cerrarPanel(); if (parada >= 0) finTour(); ficha.innerHTML = html; ficha.hidden = false; ficha.scrollTop = 0; }
-  function cerrarFicha() { if (ficha.hidden) return; ficha.hidden = true; ficha.innerHTML = ''; api.giro.detener(); api.giro.soltarMargen(); api.soltar(); }
+  function cerrarFicha() { if (ficha.hidden) return; ficha.hidden = true; ficha.innerHTML = ''; api.giro.detener(); api.giro.soltarMargen(); api.soltar(); if (e.capa === 'rutas') api.rutas.elegir(null); }
   function mostrarMonumento(f) { mostrarFicha(deMonumento(f)); api.elegir(f.id); }
   /** Elegir un lugar: vuela, lo encuadra según su tamaño y al llegar da la vuelta completa a su alrededor */
   function irMonumento(id) {
     const f = api.monumentos.l.find(m => m.id === id); if (!f) return; if (chico.matches) cerrarPanel(); mostrarMonumento(f);
     const { vista, margen } = api.giro.encuadre(f, chico.matches ? ficha.offsetHeight + 63 : 0); api.volar(vista, undefined, margen); if (!api.quieto.matches) api.giro.alLlegar();
+  }
+  async function irRuta(n) {
+    if (e.capa !== 'rutas') await capa('rutas'); if (chico.matches) cerrarPanel(); const r = api.rutas.por.get(String(n)); if (!r) return; mostrarFicha(fichaRuta(r)); const c = api.rutas.elegir(n); if (!c) return decir('Esta ruta no tiene recorrido en el mapa');
+    api.giro.detener(); const m = chico.matches ? { top: 150, bottom: ficha.offsetHeight + 85, left: 34, right: 60 } : { top: 60, bottom: 60, left: abierto ? 590 : 230, right: 440 }, o = api.mapa.cameraForBounds(c, { padding: m, maxZoom: 15.5, bearing: 0, pitch: 0 }); if (o) api.volar([o.center.lng ?? o.center[0], o.center.lat ?? o.center[1], o.zoom - .1, 28, 0], 1800);
   }
   function deCerca(id) { const f = api.monumentos.l.find(m => m.id === id); if (!f) return; api.giro.detener(); const { vista, margen } = api.giro.cerca(f, chico.matches ? Math.min(ficha.offsetHeight, innerHeight * .46) + 63 : 0); api.volar(vista, 2200, margen); }
   const botonGiro = si => { for (const b of document.querySelectorAll('[data-giro]')) { b.setAttribute('aria-pressed', String(si)); b.innerHTML = icono(si ? 'pausa' : 'giro') + (si ? 'Detener' : 'Girar 360'); } };
@@ -77,18 +87,18 @@ export function crearInterfaz(api) {
   }
   async function capa(id) {
     const c = await api.capa(id); for (const b of panel.querySelectorAll('[data-capa]')) marca(b, b.dataset.capa === id); if (id === 'ciudad') { leyenda.hidden = true; return; }
-    const l = c.leyenda ?? [], n = l.length; leyenda.innerHTML = `<h3>${c.nombre}</h3><p class="texto">${c.texto}</p>` + (c.rampa ? `<div class="rampa" style="background:linear-gradient(90deg,${l.map(x => x[0]).join(',')})"></div><div class="marcas"><span>${l[0][1]}</span>${n > 4 ? `<span>${l[n >> 1][1]}</span>` : ''}<span>${l[n - 1][1]}</span></div>` : `<ul>${l.map(([k, t]) => `<li><i style="background:${k}"></i>${t}</li>`).join('')}</ul>`) + `<p class="fuente">${c.fuente}. ${c.fecha}.</p>`; leyenda.hidden = false;
+    const l = c.leyenda ?? [], n = l.length; leyenda.innerHTML = `<h3>${c.nombre}</h3><p class="texto">${c.texto}</p>` + (c.rampa ? `<div class="rampa" style="background:linear-gradient(90deg,${l.map(x => x[0]).join(',')})"></div><div class="marcas"><span>${l[0][1]}</span>${n > 4 ? `<span>${l[n >> 1][1]}</span>` : ''}<span>${l[n - 1][1]}</span></div>` : `<ul>${l.map(([k, t]) => `<li><i style="background:${k}"></i>${t}</li>`).join('')}</ul>`) + `<p class="fuente">${c.fuente}. ${c.fecha}.</p>` + (c.rutas ? `<button type="button" class="boton claro" data-abrir="rutas">${icono('buscar')}Elegir una ruta</button>` : ''); leyenda.hidden = false;
   }
   async function compartir() { const u = api.enlace(); try { if (navigator.share && chico.matches) { await navigator.share({ title: 'Tampico 3D', url: u }); return; } await navigator.clipboard.writeText(u); decir('Enlace copiado'); } catch (x) { if (x?.name === 'AbortError') return; try { history.replaceState(null, '', u); decir('El enlace quedó en la barra de direcciones'); } catch { decir('No se pudo copiar el enlace'); } } }
 
   document.addEventListener('click', ev => {
     const b = ev.target.closest?.('button'); if (!b) return; const d = b.dataset;
-    if (d.abrir) abrir(d.abrir, b); else if (d.salida) manejar(vehiculo, +d.salida); else if (d.cerca) deCerca(d.cerca); else if (d.ir === 'puente-de-las-artes') manejar('lancha', [-97.855678, 22.233469, -7.3]); else if (d.ir) { const f = api.monumentos.l.find(m => m.id === d.ir), [a, , t] = FRENTE[f.id] ?? [180, 0, 60], r = a * Math.PI / 180, m = Math.min(75, t * .7 + (FRENTE[f.id]?.[3] ?? 0)); manejar('auto', f.id === 'puente-tampico' ? 1 : [f.centro[0] + Math.sin(r) * m / 103000, f.centro[1] + Math.cos(r) * m / 110700, (a + 180) % 360]); } else if ('cerrarPanel' in d) cerrarPanel(true); else if ('cerrar' in d) cerrarFicha(); else if (d.m) irMonumento(d.m); else if ('giro' in d) api.giro.activo ? api.giro.detener() : api.giro.girar(); else if (d.capa) { capa(d.capa); if (chico.matches) cerrarPanel(true); }
+    if (d.abrir) abrir(d.abrir, b); else if (d.salida) manejar(vehiculo, +d.salida); else if (d.cerca) deCerca(d.cerca); else if (d.ir === 'puente-de-las-artes') manejar('lancha', [-97.855678, 22.233469, -7.3]); else if (d.ir) { const f = api.monumentos.l.find(m => m.id === d.ir), [a, , t] = FRENTE[f.id] ?? [180, 0, 60], r = a * Math.PI / 180, m = Math.min(75, t * .7 + (FRENTE[f.id]?.[3] ?? 0)); manejar('auto', f.id === 'puente-tampico' ? 1 : [f.centro[0] + Math.sin(r) * m / 103000, f.centro[1] + Math.cos(r) * m / 110700, (a + 180) % 360]); } else if ('cerrarPanel' in d) cerrarPanel(true); else if ('cerrar' in d) cerrarFicha(); else if (d.m) irMonumento(d.m); else if (d.ruta) irRuta(d.ruta); else if ('giro' in d) api.giro.activo ? api.giro.detener() : api.giro.girar(); else if (d.capa) { capa(d.capa); if (chico.matches) cerrarPanel(true); }
     else if (d.viento) { api.viento(d.viento); for (const x of panel.querySelectorAll('[data-viento]')) marca(x, x === b); panel.querySelector('#vn').textContent = VIENTOS[d.viento][1]; } else if (d.calidad) { api.calidad(d.calidad); for (const x of panel.querySelectorAll('[data-calidad]')) marca(x, x === b); }
     else if (d.t) { if (d.t === 'fin' || (d.t === '1' && parada === PARADAS.length - 1)) finTour(); else irParada(parada + +d.t); }
     else if (d.c === 'mas') api.mapa.zoomIn(); else if (d.c === 'menos') api.mapa.zoomOut(); else if (d.c === 'norte') api.mapa.easeTo({ bearing: 0 }); else if (d.c === 'compartir') compartir(); else if (d.c === 'satelite') { const si = !e.satelite; api.satelite(si); b.setAttribute('aria-pressed', String(si)); }
   });
   document.addEventListener('keydown', ev => { if (ev.key !== 'Escape' || document.body.classList.contains('manejando')) return; if (abierto) cerrarPanel(true); else if (parada >= 0) finTour(); else cerrarFicha(); });
-  return { capa, abrir, manejar, SALIDAS, alSalirDeManejar() { ctrl.querySelector('.hora').textContent = hhmm(e.hora); }, mostrarMonumento, irMonumento, mostrarEdificio: x => mostrarFicha(deEdificio(x)), cerrarFicha, irParada, decir, cargado() { const c = $('.carga'); if (!c || c.classList.contains('fuera')) return; c.classList.add('fuera'); setTimeout(() => c.remove(), 600); } };
+  return { capa, irRuta, mostrarRutas: l => { api.rutas.elegir(null); l.length === 1 ? irRuta(l[0].n) : mostrarFicha(fichaCalle(l)); }, abrir, manejar, SALIDAS, alSalirDeManejar() { ctrl.querySelector('.hora').textContent = hhmm(e.hora); }, mostrarMonumento, irMonumento, mostrarEdificio: x => mostrarFicha(deEdificio(x)), cerrarFicha, irParada, decir, cargado() { const c = $('.carga'); if (!c || c.classList.contains('fuera')) return; c.classList.add('fuera'); setTimeout(() => c.remove(), 600); } };
 }
 void porId;

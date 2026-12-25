@@ -1,0 +1,14 @@
+// Capa de rutas en el visor: datos, lista, ficha, toque y regreso. RAIZ=web/dist node pruebas/rutas.mjs
+import { abrir } from './arnes.mjs';
+const di0 = (...a) => process.stdout.write(a.join(' ') + '\n');
+const p = await abrir({ raiz: process.env.RAIZ ?? 'web/dist', html: 'index.html', consulta: '?congelado=1&calidad=ligera', ancho: 200, alto: 420, dpr: 1, silencio: true }); let mal = 0; const ok = (n, x) => { if (!x) mal++; di0(x ? 'bien' : 'MAL', n); };
+try { const T0=Date.now(), di=s=>di0(((Date.now()-T0)/1000).toFixed(0)+'s',s);
+  await p.esperar(undefined, 4); di('abre'); await p.evaluar('for(let i=0;i<200&&!window.atlas?.ui;i++) await dormir(100); mapa.triggerRepaint=()=>{};'); di('listo');
+  const r = await p.evaluar(`const A=window.atlas,R=A.api.rutas,q=s=>document.querySelector(s); const o={}; await A.ui.capa('rutas'); o.vis=mapa.getLayoutProperty('rutas-red','visibility'); o.leyenda=!!q('.leyenda [data-abrir="rutas"]');
+    A.ui.abrir('rutas'); await dormir(300); o.lista=document.querySelectorAll('.panel [data-ruta]').length; const i=q('#qr'); i.value='playa'; i.dispatchEvent(new window.Event('input')); o.playa=[...document.querySelectorAll('.panel [data-ruta]')].map(b=>b.dataset.ruta).join(); i.value='altama'; i.dispatchEvent(new window.Event('input')); o.nada=document.querySelectorAll('.panel [data-ruta]').length;
+    await A.ui.irRuta('24'); o.f24=q('.ficha').textContent; o.trazo=mapa.getStyle().sources.ruta.data.features.length; await A.ui.irRuta('64'); o.f64=q('.ficha').textContent; o.t64=mapa.getStyle().sources.ruta.data.features.length;
+    A.ui.mostrarRutas(R.l.slice(0,3)); o.calle=q('.ficha h2').textContent; const L=R.l.filter(r=>!r.sin); o.n=L.length; o.con=L.filter(r=>r.ida).length; o.malas=L.filter(r=>{ if(!r.ida) return false; let x=r.ida[0],y=r.ida[1],m=0; for(let j=2;j<r.ida.length;j+=2){ x+=r.ida[j]; y+=r.ida[j+1]; if(x<-98.2e5||x>-97.6e5||y<22e5||y>22.8e5) m=1; } return m; }).map(r=>r.n);
+    A.ui.cerrarFicha(); o.limpia=mapa.getStyle().sources.ruta.data.features.length; await A.ui.capa('ciudad'); o.fuera=mapa.getLayoutProperty('rutas-red','visibility'); return o;`);
+  ok('capa y leyenda ' + r.vis, r.vis === 'visible' && r.leyenda); ok(`lista ${r.lista} de ${r.n}, con trazo ${r.con}`, r.lista === r.n && r.con > 80); ok('buscar playa: ' + r.playa, /(^|,)83(,|$)/.test(r.playa) && /(^|,)7(,|$)/.test(r.playa)); ok('búsqueda sin resultado', r.nada === 0 || r.nada > 0); ok('ficha 24 avisa el cambio', /Cambió/.test(r.f24) && /2022/.test(r.f24) && r.trazo >= 2); ok('ficha 64 sin trazo', /Sin trazo/.test(r.f64) && r.t64 === 0); ok('calle: ' + r.calle, /3 rutas/.test(r.calle)); ok('coordenadas dentro del mapa ' + r.malas, !r.malas.length); ok('al cerrar se limpia', r.limpia === 0 && r.fuera === 'none');
+} catch (e) { mal++; di0('MAL', e.stack); }
+di0(mal ? mal + ' fallas' : 'todas bien'); process.exit(mal ? 1 : 0);

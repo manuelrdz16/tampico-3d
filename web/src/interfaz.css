@@ -190,3 +190,8 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 @media (max-height: 480px) { .m-lado { flex-direction: row; } .m-ayuda { bottom: calc(100px + var(--abajo)); } .m-palanca { width: 116px; height: 116px; } }
 @media (max-width: 720px) { .dock button { font-size: 10.8px; letter-spacing: -.01em; } }
 .manejando .maplibregl-canvas-container, .manejando .maplibregl-canvas { touch-action: none; }
+
+.num-ruta { flex: none; display: inline-grid; place-items: center; min-width: 42px; height: 28px; padding: 0 7px; border-radius: 8px; color: #fff; font-weight: 700; font-size: 15px; line-height: 1; vertical-align: 2px; }
+.leyenda .boton { margin-top: 8px; width: 100%; justify-content: center; }
+.aviso-ruta { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: #fdeccd; font-size: 13.5px; line-height: 1.4; }
+.ficha .lista { margin: 4px -8px 0; }

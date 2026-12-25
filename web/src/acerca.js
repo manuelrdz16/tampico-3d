@@ -17,6 +17,7 @@ export const ACERCA = `
 <li>Agua 1984 a 2021: JRC Global Surface Water, Comisión Europea.</li>
 <li>Cobertura del suelo: © ESA WorldCover 2021, CC BY 4.0.</li>
 <li>Población y altura de los árboles: Meta y World Resources Institute, CC BY 4.0.</li>
+<li>Rutas de transporte: itinerarios del <a href="http://po.tamaulipas.gob.mx/wp-content/uploads/2018/10/cxxxvi-132-031111F-ANEXO-MATAMOROS.pdf" target="_blank" rel="noopener">Periódico Oficial de Tamaulipas, 3 de noviembre de 2011</a>, recorridos de 26 rutas del <a href="https://finanzas.tamaulipas.gob.mx/uploads/2026/proyecto-analisis-costo-beneficio/01/ACB_SIT_Publico_ZCTMA.pdf" target="_blank" rel="noopener">estudio estatal de 2022</a>, terminales de <a href="https://www.tamaulipas.gob.mx/datosabiertos/datos_abiertos/ruta-de-transporte-publico-en-tamaulipas" target="_blank" rel="noopener">datos abiertos de 2020</a> (Libre Uso MX) y concesiones de mayo de 2026. El trazo sobre las calles es nuestro.</li>
 <li>Cifras: INEGI, SEMAR, CAPUFE e INAH, citadas en cada tarjeta. Escolleras: ASIPONA Tampico, julio de 2026. Balizas: Secretaría de Marina, agosto de 2026. Pista: OMA.</li>
 </ul>
 <h3>Programa</h3>
