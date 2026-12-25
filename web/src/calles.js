@@ -12,7 +12,7 @@ const VERT = /* glsl */`
 attribute vec4 aVia; attribute vec4 aTipo; uniform vec2 uEsquina; varying vec4 vVia; varying vec2 vM; flat varying vec3 vTipo;
 void main() { vVia = aVia; vTipo = vec3( aTipo.xy, aTipo.z / 255. ); vM = position.xz + uEsquina; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1. ); }`;
 const FRAG = /* glsl */`
-uniform sampler2D uRuido; uniform float uNoche; varying vec4 vVia; varying vec2 vM; flat varying vec3 vTipo;
+uniform highp sampler2D uRuido; uniform float uNoche; varying vec4 vVia; varying vec2 vM; flat varying vec3 vTipo;
 float azar( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * .1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
 float franja( float x, float a, float b, float w ) { float s = clamp( ( x - a ) / w + .5, 0., 1. ) * clamp( ( b - x ) / w + .5, 0., 1. ); return mix( s, b - a, smoothstep( .45, 1.1, w ) ); }
 float borde( float x, float a, float w ) { return clamp( ( x - a ) / w + .5, 0., 1. ); }
@@ -39,7 +39,7 @@ void main() {
       c = mix( c, vec3( .92, .91, .87 ), raya * usada * .8 ); }
   }
   // De noche: charcos de luz de los arbotantes, uno cada 28 m
-  float foco = cos( s / 28. * 6.2832 ) * .5 + .5; c = mix( c, c * mix( vec3( 1.04, .8, .5 ), vec3( .95, .86, .72 ), vTipo.x == 1. ? .6 : 0. ) * ( .78 + .34 * foco * foco ), uNoche );
+  float foco = cos( s / 28. * 6.2832 ) * .5 + .5; c = mix( c, c * mix( vec3( 1.04, .8, .5 ), vec3( .95, .86, .72 ), vTipo.x == 1. ? .6 : 0. ) * ( .9 + .42 * foco * foco ), uNoche );
   gl_FragColor = vec4( c, alfa ); }`;
 
 export class Calles {

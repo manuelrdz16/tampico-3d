@@ -34,7 +34,7 @@ function material(tipo, reloj, hojas) {
     .replace('#include <color_vertex>', `#include <color_vertex>\n${tipo === 'tinaco' ? 'vColor.rgb *= giro.y < .72 ? vec3( .035, .035, .04 ) : giro.y < .88 ? vec3( .62, .56, .42 )   : vec3( .1, .24, .4 );' : tipo === 'equipo' ? '' : 'vColor.rgb *= vec3( .82 + .42 * giro.y, .86 + .24 * giro.y, .82 + .2 * giro.y );'}`);
     if (hojas) { // hojarasca: claros y oscuros sobre cada cara
       Object.assign(s.uniforms, TEXTURA); s.vertexShader = s.vertexShader.replace('uniform float uT;', 'uniform float uT; varying vec2 vHoja;').replace('transformed += inst.xyz;', 'vHoja = vec2( transformed.x + transformed.z * .45, transformed.y - transformed.z * .8 ) + inst.xz; transformed += inst.xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vHoja; uniform sampler2D uRuido; uniform float uDetalle;').replace('#include <color_fragment>', '#include <color_fragment>\nif ( uDetalle > 0. ) { vec4 h = texture( uRuido, vHoja * .062 ); diffuseColor.rgb *= 1. + ( smoothstep( .3, .7, h.g ) - .5 ) * .5 + ( h.r - .5 ) * .5; }');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vHoja; uniform highp sampler2D uRuido; uniform float uDetalle;').replace('#include <color_fragment>', '#include <color_fragment>\nif ( uDetalle > 0. ) { vec4 h = texture( uRuido, vHoja * .062 ); diffuseColor.rgb *= 1. + ( smoothstep( .3, .7, h.g ) - .5 ) * .5 + ( h.r - .5 ) * .5; }');
     } };
   m.customProgramCacheKey = () => 'arbol' + tipo + (hojas ? 1 : 0); return m;
 }

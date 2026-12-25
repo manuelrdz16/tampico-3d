@@ -32,7 +32,7 @@ vPosM = ( modelMatrix * vec4( transformed, 1. ) ).xyz; vNorM = normalize( mat3( 
 `;
 const FRAG_PARS = /* glsl */`
 varying vec2 vUV; varying vec3 vPosM; varying vec3 vNorM; flat varying vec4 vInfo; flat varying vec4 vDato; flat varying vec3 vTinte;
-uniform float uNoche; uniform sampler2D uRuido; uniform float uDetalle; uniform int uModo; uniform vec3 uAltura[6]; uniform float uCortes[6]; uniform vec3 uUso[11]; uniform vec3 uAnios[8]; uniform float uFiltro; uniform vec3 uAlto; uniform vec3 uHor; uniform vec3 uSolDir; uniform vec3 uSolCol;
+uniform float uNoche; uniform highp sampler2D uRuido; uniform float uDetalle; uniform int uModo; uniform vec3 uAltura[6]; uniform float uCortes[6]; uniform vec3 uUso[11]; uniform vec3 uAnios[8]; uniform float uFiltro; uniform vec3 uAlto; uniform vec3 uHor; uniform vec3 uSolDir; uniform vec3 uSolCol;
 float azar( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * .1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
 // franja a..b dentro de una celda periódica, con filtro de caja del ancho del pixel; de lejos da el promedio
 float franja( float x, float a, float b, float w ) { float s = clamp( ( x - a ) / w + .5, 0., 1. ) * clamp( ( b - x ) / w + .5, 0., 1. ); return mix( s, b - a, smoothstep( .45, 1.1, w ) ); }
@@ -164,7 +164,7 @@ export class Edificios {
       tesela('edificios', t.z, t.x, t.y).then(b => b ? pedir({ tipo: 'edificios', clave: t.clave, bytes: b, S: t.S, x0: t.X, z0: t.Z, lejos: t.z < 14 }, [b]) : { vacia: true }).then(r => { this.armar(e, r); }).catch(err => { console.warn('edificios', t.clave, err); e.estado = 'lista'; }).finally(() => { this.pidiendo--; this.bombear(); this.mostrar(); this.alCambiar(e); }); }
   }
   armar(e, r) {
-    e.estado = 'lista'; e.triangulos = r.triangulos ?? 0; e.casas = r.casas ?? 0; if (r.vacia) return; const at = (a, n, norm) => new THREE.BufferAttribute(a, n, norm), base = { position: at(r.pos, 4), normal: at(r.nor, 4, true), muro: at(r.muro, 4), tinte: at(r.col, 4, true), dato: at(r.dato, 4) }, idx = at(r.idx, 1), N = e.z === 14 ? 4 : 2, K = r.extent / N;
+    e.estado = 'lista'; e.triangulos = r.triangulos ?? 0; e.casas = r.casas ?? 0; if (r.vacia) return; const at = (a, n, norm) => new THREE.BufferAttribute(a, n, norm), base = { position: at(r.pos, 4), normal: at(r.nor, 4, true), muro: at(r.muro, 4), tinte: at(r.col, 4, true), dato: at(r.dato, 4) }, idx = at(r.idx, 1), N = e.z === 14 ? 7 : 2, K = r.extent / N;
     for (const a of Object.values(base)) a.onUpload(function () { this.array = null; }); idx.onUpload(function () { this.array = null; });
     e.tinacos = r.tinacos; e.malla = []; for (let i = 0; i < N * N; i++) { const [o, n] = [r.partes[i * 2], r.partes[i * 2 + 1]]; if (!n) continue; const g = new THREE.BufferGeometry(); for (const k in base) g.setAttribute(k, base[k]); g.setIndex(idx); g.setDrawRange(o, n); const cx = i % N * K, cz = Math.floor(i / N) * K, caja = g.boundingBox = new THREE.Box3(new THREE.Vector3(cx - 400, r.yMin * 10, cz - 400), new THREE.Vector3(cx + K + 400, r.yMax * 10, cz + K + 400)); g.boundingSphere = caja.getBoundingSphere(new THREE.Sphere());
       const m = new THREE.Mesh(g, this.mat); m.position.set(e.X, 0, e.Z); m.scale.set(e.S / r.extent, .1, e.S / r.extent); m.updateMatrixWorld(); m.matrixAutoUpdate = false; m.castShadow = e.z === 14; m.receiveShadow = true; m.visible = false; m.userData = { cuad: i, n: n / 3, x: e.X + cx * e.S / r.extent, z: e.Z + cz * e.S / r.extent, s: e.S / N }; m.customDepthMaterial = this.prof; this.grupo.add(m); e.malla.push(m); }

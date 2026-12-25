@@ -38,7 +38,7 @@ function tipoFachada(u, h, m2, r, centro) {
 function edificios({ clave, bytes, S, x0, z0, lejos }) {
   const capa = new VectorTile(new Pbf(new Uint8Array(bytes))).layers.edificios; if (!capa) return { vacia: true };
   const X = capa.extent, m = S / X, m2u = m * m, P = new Crece(Int16Array, 1 << 17), Nn = new Crece(Int8Array, 1 << 17), M = new Crece(Int16Array, 1 << 17), C = new Crece(Uint8Array, 1 << 17), D = new Crece(Uint8Array, 1 << 17);
-  const I = Array.from({ length: lejos ? 4 : 16 }, () => new Crece(Uint32Array, 1 << 12)) /* de lejos, cuartos de tesela; de cerca, 16 celdas para dibujar solo lo que se ve y de adelante hacia atrás */, tin = new Crece(Float32Array, 4096); let nv = 0, yMin = 1e9, yMax = -1e9;
+  const I = Array.from({ length: lejos ? 4 : 49 }, () => new Crece(Uint32Array, 1 << 12)) /* de lejos, cuartos de tesela; de cerca, 49 celdas para dibujar solo lo que se ve y de adelante hacia atrás */, tin = new Crece(Float32Array, 4096); let nv = 0, yMin = 1e9, yMax = -1e9;
   const pie = { anillos: [], ini: [0], coord: new Crece(Int16Array, 1 << 16), caja: new Crece(Float32Array, 1 << 14), alto: new Crece(Float32Array, 8192), dato: [] };
   const vert = (x, y, z, nx, ny, nz, u, L, h, v, col, cn, d0, d1, d2, d3) => {
     for (const q of [P, Nn, M, C, D]) q.cabe(4); let i = P.n; const p = P.a, n = Nn.a, w = M.a, c = C.a, d = D.a; P.n = Nn.n = M.n = C.n = D.n = i + 4;
@@ -58,7 +58,7 @@ function edificios({ clave, bytes, S, x0, z0, lejos }) {
       const menor = h < 9.5 && A < 1100 ? 128 : 0, d1 = (an ? Math.max(0, an - 2010) : 0) | menor, d2 = fu | t << 2, hd = Math.round(h * 10), yb = Math.round(b * 10), pret = us === 9 || lejos ? 0 : Math.round(10 * (h > 14 ? 1.1 : A > 60 ? .7 : .45));
       if (b - 3 < yMin) yMin = b - 3; if (b + h > yMax) yMax = b + h;
       let rumbo = 0; { let L = 0; for (let i = 0; i < ext.length; i++) { const a = ext[i], q = ext[(i + 1) % ext.length], d = Math.hypot(q.x - a.x, q.y - a.y); if (d > L) { L = d; rumbo = Math.atan2(q.y - a.y, q.x - a.x); } } rumbo = Math.round(((rumbo % Math.PI + Math.PI) % Math.PI) * 1000); } // las azoteas llevan el rumbo del muro más largo donde los muros llevan su largo
-      const Q = I[lejos ? (cx >= X / 2 ? 1 : 0) + (cz >= X / 2 ? 2 : 0) : (cx * 4 / X | 0) + (cz * 4 / X | 0) * 4];
+      const Q = I[lejos ? (cx >= X / 2 ? 1 : 0) + (cz >= X / 2 ? 2 : 0) : (cx * 7 / X | 0) + (cz * 7 / X | 0) * 7];
       for (const [ri, r] of poli.entries()) { // muros
         const sg = Math.sign(area(r)) * (ri ? -1 : 1), n = r.length;
         for (let i = 0; i < n; i++) {
