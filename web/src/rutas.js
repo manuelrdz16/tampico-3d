@@ -26,13 +26,13 @@ export class Rutas {
     m.addSource('rutas-red', { type: 'geojson', tolerance: .3, data: capa(d.red.map(([s, a]) => ({ type: 'Feature', properties: { k: s.length, s: s.join(',') }, geometry: { type: 'LineString', coordinates: abre(a) } }))) });
     m.addSource('ruta', { type: 'geojson', tolerance: .25, data: capa([]) });
     if (!m.hasImage('flecha-ruta')) m.addImage('flecha-ruta', flecha(), { pixelRatio: 2 });
-    const antes = m.getLayer('nombre-calles') ? 'nombre-calles' : this.idEscena, cap = { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' }, tono = ['match', ['get', 't'], ...Object.entries(TIPOS).flatMap(([k, [, c]]) => [k, c]), '#0f7c8a'];
+    const antes = m.getLayer('pavimento3d') ? 'pavimento3d' : this.idEscena, cap = { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' }, tono = ['match', ['get', 't'], ...Object.entries(TIPOS).flatMap(([k, [, c]]) => [k, c]), '#0f7c8a'];
     m.addLayer({ id: 'rutas-red', type: 'line', source: 'rutas-red', layout: { ...cap, 'line-sort-key': ['get', 'k'] }, paint: { 'line-color': ['interpolate', ['linear'], ['get', 'k'], ...RED.flatMap(([n, c]) => [n, c])], 'line-width': ancho(10, ['+', .5, ['*', .09, ['get', 'k']]], 14, ['+', 1.6, ['*', .2, ['min', 18, ['get', 'k']]]], 17, ['+', 4, ['*', .4, ['min', 18, ['get', 'k']]]], 20, 22), 'line-opacity': .92 } }, antes);
     m.addLayer({ id: 'rutas-toque', type: 'line', source: 'rutas-red', layout: cap, paint: { 'line-color': '#000', 'line-opacity': 0, 'line-width': 26 } }, antes);
     m.addLayer({ id: 'ruta-borde', type: 'line', source: 'ruta', filter: ['==', ['geometry-type'], 'LineString'], layout: cap, paint: { 'line-color': '#fffdf6', 'line-width': ancho(10, 4.5, 14, 8, 17, 15, 20, 34) } }, antes);
     m.addLayer({ id: 'ruta-linea', type: 'line', source: 'ruta', filter: ['==', ['geometry-type'], 'LineString'], layout: cap, paint: { 'line-color': tono, 'line-width': ancho(10, 2.6, 14, 5, 17, 10, 20, 24) } }, antes);
     m.addLayer({ id: 'ruta-flechas', type: 'symbol', source: 'ruta', minzoom: 12.5, filter: ['==', ['geometry-type'], 'LineString'], layout: { visibility: 'none', 'symbol-placement': 'line', 'symbol-spacing': 90, 'icon-image': 'flecha-ruta', 'icon-size': ['interpolate', ['linear'], ['zoom'], 13, .42, 17, .8], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map' } }, antes);
-    // Ninguna línea puede ir después de la capa 3D: con relieve, el suelo se volvería a pintar encima de los edificios
+    // Ninguna línea puede ir después de una capa 3D (pavimento o escena): con relieve, el suelo se volvería a pintar encima de los edificios
     m.addLayer({ id: 'ruta-puntas', type: 'circle', source: 'ruta', filter: ['==', ['geometry-type'], 'Point'], layout: { visibility: 'none' }, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 16, 8], 'circle-color': '#fffdf6', 'circle-stroke-color': tono, 'circle-stroke-width': 3 } });
     return this.l;
   }

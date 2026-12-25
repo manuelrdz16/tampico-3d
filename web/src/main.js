@@ -82,7 +82,7 @@ async function arrancar() {
   function calles() { const datos = porId(estado.capa).modo === 'maqueta', f = estado.satelite ? .38 : datos ? .5 : 1, g = estado.satelite ? 0 : datos ? .18 : 1; if (f === calles.f && g === calles.g) return; calles.f = f; calles.g = g; for (const [k, min] of [['local', 12.6], ['secundaria', 11], ['primaria', 9], ['mayor', 8]]) for (const [p, v] of [['calle-', f], ['borde-', g]]) if (mapa.getLayer(p + k)) mapa.setPaintProperty(p + k, 'line-opacity', ['interpolate', ['linear'], ['zoom'], min, 0, min + .6, v]); }
   const api = {
     estado, mapa, monumentos, rutas, volar, soltar, giro, quieto, inicio: () => volar(INICIO),
-    async capa(id) { estado.capa = id; const c = await encender(id, ambito); await rutas.ver(!!c.rutas).catch(e => console.warn('rutas', e)); calles(); sucio = true; repintar(); return c; },
+    async capa(id) { estado.capa = id; const c = await encender(id, ambito); await rutas.ver(!!c.rutas).catch(e => console.warn('rutas', e)); escena.rango = null; /* el rango de profundidad del mapa depende de cuántas capas tiene */ calles(); sucio = true; repintar(); return c; },
     hora(h) { estado.hora = h; ponerLuz(); }, dia(d) { estado.dia = d; ponerLuz(); },
     viento(v) { estado.viento = v; mar.fijar({ viento: v }); repintar(); },
     satelite(si) { estado.satelite = si; if (mapa.getLayer('satelite')) mapa.setLayoutProperty('satelite', 'visibility', si ? 'visible' : 'none'); calles(); repintar(); },
