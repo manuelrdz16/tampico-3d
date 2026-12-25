@@ -1,6 +1,7 @@
 // Tarjetas de detalle: monumento, edificio o punto buscado.
 import { icono } from './iconos.js';
 import { USOS } from './capas.js';
+import { mesDe } from './nombres.js';
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const num = (n, d = 0) => Number(n).toLocaleString('es-MX', { maximumFractionDigits: d });
 const seguro = u => /^https?:\/\//.test(u ?? '') ? u : null;
@@ -18,4 +19,6 @@ export function deEdificio(e) {
   const a = e.anio ? (e.anio <= 2016 ? '2016 o antes' : String(e.anio)) : 'Sin dato';
   return cabeza(e.nombre || (e.uso ? USOS[e.uso] : 'Edificio')) + `<dl class="datos"><dt>Altura</dt><dd>${num(e.altura, 1)} m${e.fuente === 1 ? '' : ' aprox.'}</dd><dt>Cómo se sabe</dt><dd>${COMO[e.fuente] ?? 'Sin dato'}</dd><dt>Uso</dt><dd>${e.uso ? USOS[e.uso] : 'Sin dato'}</dd><dt>Visto desde</dt><dd>${a}</dd><dt>Huella</dt><dd>${num(e.area)} m²</dd></dl><p class="nota">La forma en planta es dato. El color, las ventanas y las puertas son dibujo.</p>`;
 }
+/** Comercio, servicio o lugar público. donde: colonia cercana, si se sabe */
+export const deSitio = (s, donde) => cabeza(s.n) + `<dl class="datos"><dt>Qué es</dt><dd>${esc(s.t)}</dd>${s.dir ? `<dt>Dirección</dt><dd>${esc(s.dir)}</dd>` : ''}${donde ? `<dt>Zona</dt><dd>Cerca de ${esc(donde)}</dd>` : ''}<dt>Fuente</dt><dd>${esc(s.f)}</dd><dt>Fecha</dt><dd>${mesDe(s.mes)}</dd></dl><p class="nota">Puede haberse movido o cerrado desde entonces.</p>`;
 export const deLugar = l => cabeza(l.n) + `<p class="nota">${esc(l.t.charAt(0).toUpperCase() + l.t.slice(1))}</p>`;
