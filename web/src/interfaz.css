@@ -242,3 +242,44 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 .fichitas button { min-height: 44px; padding: 0 13px; border: 1.5px solid var(--linea); border-radius: 22px; background: none; font-size: 14px; font-weight: 600; color: var(--suave); }
 .fichitas button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .interruptor i, .interruptor i::after { transition: none; } }
+/* Tarjeta de la ruta de transporte: baja (solo el nombre), media y alta (con detalles) */
+.transporte { position: fixed; z-index: 3; right: 76px; bottom: calc(34px + var(--abajo)); width: 330px; max-height: 62%; overflow: auto; overscroll-behavior: contain; padding: 8px 14px 14px; border-radius: 16px; background: var(--papel); box-shadow: var(--sombra); }
+.tr-cab { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.tr-cab h2 { flex: 1; min-width: 0; font-size: 17px; line-height: 1.2; }
+.tr-flecha { flex: none; width: 44px; height: 44px; margin-right: -8px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--suave); }
+.tr-flecha svg { transition: transform .2s; }
+.transporte[data-alto="baja"] { padding-bottom: 8px; }
+.transporte[data-alto="baja"] .tr-cuerpo { display: none; }
+.transporte[data-alto="baja"] .tr-flecha svg { transform: rotate(180deg); }
+.tr-mas { display: none; }
+.transporte[data-alto="alta"] .tr-mas { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--linea); }
+.tr-nota { margin: 2px 0 8px; }
+.tr-sentido { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 8px; }
+.tr-sentido button { min-height: 44px; min-width: 0; display: flex; align-items: center; gap: 7px; padding: 4px 9px; border: 1.5px solid var(--c); border-radius: 11px; background: none; font-size: 12.5px; line-height: 1.2; text-align: left; }
+.tr-sentido span { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tr-sentido i { flex: none; width: 6px; height: 26px; border-radius: 3px; background: var(--c); }
+.tr-sentido button[aria-pressed="false"] { border-color: var(--linea); color: var(--suave); }
+.tr-sentido button[aria-pressed="false"] i { background: none; box-shadow: inset 0 0 0 1.5px var(--linea); }
+.tr-serie { margin: 0 0 8px; }
+.tr-tira { display: flex; gap: 6px; overflow-x: auto; margin: 3px -14px 0; padding: 2px 14px 3px; scrollbar-width: none; }
+.tr-tira::-webkit-scrollbar { display: none; }
+.tr-tira button { flex: none; min-width: 48px; height: 40px; border: 2px solid var(--c); border-radius: 10px; background: none; color: var(--c); font-size: 15px; }
+.tr-tira button[aria-current] { background: var(--c); color: #fff; }
+.tr-botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.tr-botones button { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 2px; border: 0; border-radius: 10px; background: #efe5d1; font-size: 12px; font-weight: 600; line-height: 1.2; }
+.tr-botones button[aria-expanded="true"] { background: var(--agua); color: #fff; }
+.tr-botones button:disabled { opacity: .45; }
+.con-ruta .leyenda { display: none; }
+.lista button[aria-current] { background: #e3eeec; box-shadow: inset 3px 0 0 var(--agua); }
+.transporte .lista { margin: 4px -8px 0; }
+body:has(.ficha:not([hidden])) .transporte, body:has(.tour:not([hidden])) .transporte, .manejando .transporte { display: none; }
+@media (min-width: 1100px) and (min-height: 600px) { .transporte { top: calc(14px + env(safe-area-inset-top, 0px)); bottom: auto; width: 372px; max-height: calc(100% - 28px); } .tr-cab h2 { font-size: 19px; } .tr-sentido button { font-size: 13.5px; } }
+@media (min-width: 721px) and (max-width: 1100px) { .con-panel .transporte { display: none; } }
+@media (max-width: 720px) {
+  .transporte { left: 0; right: 0; width: auto; bottom: calc(63px + var(--abajo)); max-height: 46%; border-radius: 18px 18px 0 0; padding-top: 12px; }
+  .transporte::before { content: ""; position: absolute; left: 50%; top: 5px; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: #cbbfa5; }
+  .tr-cab { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .tr-cab h2 { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .con-panel .transporte { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-flecha svg { transition: none; } }
