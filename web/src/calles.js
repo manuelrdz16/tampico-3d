@@ -71,6 +71,11 @@ export class Calles {
     const m = e.m = new THREE.Mesh(g, this.material(e.X, e.Z)); m.frustumCulled = false; m.matrixAutoUpdate = false; m.matrix.setPosition(e.X, 0, e.Z); m.matrixWorld.copy(m.matrix); this.asentar(e); this.escena.add(m);
   }
   asentar(e) { const p = e.m.geometry.attributes.position, a = p.array; for (let i = 0; i < a.length; i += 3) a[i + 1] = Math.max(0, this.relieve.altura(a[i] + e.X, a[i + 2] + e.Z)) + .1; p.needsUpdate = true; }
+  /** Compila de antemano, sin trabar la página, los sombreadores que solo se usan de cerca: el primer acercamiento ya no se atora. */
+  async precompilar(escena, edificios) {
+    const r = escena.renderer; if (!r) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(9), 3)); const c = new THREE.Group(), p = new THREE.Scene();
+    for (const m of [edificios.mat, edificios.matLejos]) { const o = new THREE.Mesh(g, m); o.receiveShadow = true; c.add(o); } const m = this.material(0, 0); p.add(new THREE.Mesh(g, m), new THREE.Mesh(g, this.suelo.malla.material)); await Promise.all([r.compileAsync(c, escena.camara, escena.escena), r.compileAsync(p, escena.camara)]); r.resetState(); g.dispose();
+  }
   /** Va como capa propia, justo debajo de los nombres de las calles, con la cámara y el dibujante de la escena */
   capa(escena) { return { id: this.id, type: 'custom', renderingMode: '3d', render: (gl, o) => { const r = escena.renderer; if (!r || !this.activa) return; this.suelo.malla.matrixWorld.copy(this.suelo.receptor.matrix); r.resetState(); r.setViewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); escena.camaraDesde(o); r.clearStencil(); r.render(this.escena, escena.camara); r.resetState(); } }; }
 }

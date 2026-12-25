@@ -51,7 +51,7 @@ if ( uPiso * uMancha > 0. ) { // de lejos, donde no llega suelo.js: manchones, m
     if (d > 7000) { if (this.sol.castShadow) { this.sol.castShadow = false; this.receptor.visible = false; } return; }
     if (!this.sol.castShadow) { this.sol.castShadow = this.receptor.visible = true; this.sombraSucia = true; }
     if (clave !== this.sombraClave) { this.sombraClave = clave; this.sombraSucia = true; const y0 = this.relieve.altura(cx, cz), p = this.receptor.geometry.attributes.position, N = this.receptor.userData.N, L = R * 2.05; for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { const k = i * (N + 1) + j; p.array[k * 3 + 1] = Math.max(0, this.relieve.altura(cx + p.array[k * 3] * L, cz + p.array[k * 3 + 2] * L)) + .15; } p.needsUpdate = true; this.receptor.matrix.makeScale(L, 1, L).setPosition(cx, 0, cz); this.receptor.matrixWorld.copy(this.receptor.matrix); this.centroSombra = [cx, y0, cz, R]; }
-    if (!this.sombraSucia) return; this.sombraSucia = false;
+    if (!this.sombraSucia || this.ahorro && clave === this.claveHecha && performance.now() - this.ultSombra < 450 * this.ahorro) return; this.sombraSucia = false; this.claveHecha = clave; this.ultSombra = performance.now();
     if (s.mapSize.x !== n.sombra) { s.mapSize.set(n.sombra, n.sombra); s.map?.dispose(); s.map = null; }
     const [x, y, z, rr] = this.centroSombra, l = this.luz.dirLuz, c = s.camera, F = 3200; c.left = c.bottom = -rr * 1.05; c.right = c.top = rr * 1.05; c.near = 50; c.far = F * 2; c.updateProjectionMatrix(); s.bias = -.00012 - rr * 6e-8; s.normalBias = rr / n.sombra * .7; s.radius = 1.6;
     // Anclar al texel para que la sombra no tiemble al moverse
