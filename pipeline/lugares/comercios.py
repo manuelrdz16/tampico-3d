@@ -84,7 +84,7 @@ def dato(x):
 def direccion(x):
     d = ((x['addresses'] or [{}])[0].get('freeform') or '').strip()
     d = re.sub(r'(?i)[,\s]*(tampico|cd\.? madero|ciudad madero|altamira|tamaulipas|tamps?\.?|m[eé]xico|\d{5})(?=,|\s*$).*$', '', re.sub(r'^\d{5},?\s*', '', d)).strip(' ,.#')
-    d = re.sub(r'\s*\n.*', '', d); d = re.sub(r'^(\d{2,5}) ([A-Za-z].*)$', r'\2 \1', d); d = re.sub(r'(?i) y costilla', '', d); d = re.sub(r'(?i)^avenida (?=\D)', 'Av. ', d); d = re.sub(r'(?i)^(boulevard|blvrd|bulevar)\b\.? ', 'Blvd. ', d); d = re.sub(r'(?i)\b1?10 de mayo', '1o. de Mayo', d); d = ' '.join(w.capitalize() if len(w) > 3 and w.isupper() and not re.search(r'\d', w) else w for w in d.split()); return '' if len(d) < 5 or len(d) > 60 or re.search(r'[^\w\s.,#&°/()\-]', d) or re.search(r'(?i)domicilio|conocido|unnamed|frente|junto|whats|tel', d) else limpia(d)
+    d = re.sub(r'\s*\n.*', '', d); d = re.sub(r'(?i)^(\d{2,5}(?:-[a-z])?) (?!de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|sep|octubre|nov|dic))([A-Za-z].*)$', r'\2 \1', d); d = re.sub(r'(?i) y costilla', '', d); d = re.sub(r'(?i)^avenida (?=\D)', 'Av. ', d); d = re.sub(r'(?i)^(boulevard|blvrd|bulevar)\b\.? ', 'Blvd. ', d); d = re.sub(r'(?i)\b1?10 de mayo', '1o. de Mayo', d); d = ' '.join(w.capitalize() if len(w) > 3 and w.isupper() and not re.search(r'\d', w) else w for w in d.split()); return '' if len(d) < 5 or len(d) > 60 or re.search(r'[^\w\s.,#&°/()\-]', d) or re.search(r'(?i)domicilio|conocido|unnamed|frente|junto|whats|tel', d) else limpia(d)
 def limpia(n):
     n = ''.join(c for c in unicodedata.normalize('NFKC', n) if unicodedata.category(c)[0] in 'LNPZ'); n = re.sub(r'\s+', ' ', n).strip(' .,-|"\'“”')
     if n.upper() == n or n.lower() == n: n = ' '.join(w if re.fullmatch(r'(IMSS|ISSSTE|UAT|CBTIS|CETIS|DIF|UMF|[IVX]+|KFC|S/N|SN)', w) else (w.lower() if i and w.lower() in ('de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en', 'a') else w.capitalize()) for i, w in enumerate(n.split()))
@@ -203,6 +203,19 @@ for q in R:
     if not q.get('cur') and (GEN.search(q['n']) or GEN.search(sin(q['n'])) or (q['n'], q['t']) in FUERA_ID) or cerca and q['n'] != 'Museo de la Cultura Huasteca': cuenta['genérico o ya es monumento'] += 1; continue
     q2.append(q)
 R = q2
+# Dirección que se enseña: pareja y corta. Si después de limpiarla sigue rara, mejor no se enseña.
+CORR = {'PiÒa': 'Piña', 'DoÒa': 'Doña', 'Jaurez': 'Juárez', 'Chiuahua': 'Chihuahua', 'Fernanco': 'Fernando', 'Bolulevard': 'Blvd.', 'Boulebard': 'Blvd.', 'Escolleas': 'Escolleras', 'Ayuntemiento': 'Ayuntamiento', 'Carrilllo': 'Carrillo', 'Jímenez': 'Jiménez', 'Alvaro': 'Álvaro', 'Obregon': 'Obregón', 'Adolfo Lopez': 'Adolfo López', 'Rosalio': 'Rosalío', 'Heroes': 'Héroes', 'Ejercito': 'Ejército', 'Rio': 'Río', 'Colon': 'Colón', 'Panuco': 'Pánuco', 'Mendez': 'Méndez', 'Haiti': 'Haití', 'Miron': 'Mirón', 'Diaz': 'Díaz', 'Andres': 'Andrés', 'Tamesi': 'Tamesí', 'Velazquez': 'Velázquez', 'Trafico': 'Tráfico', 'Division': 'División', 'Educacion': 'Educación', 'Nicolas': 'Nicolás', 'Japon': 'Japón', 'Peron': 'Perón', 'Ortíz': 'Ortiz', 'Fco.': 'Francisco', 'Cap.': 'Capitán', 'Lic.': '', 'Licenciado': '', 'Calzada': 'Calz.', 'Prolongacion': 'Prol.', 'Prolongación': 'Prol.', 'Carretera': 'Carr.', 'Ave': 'Av.', 'Ave.': 'Av.', 'AVE': 'Av.', 'AV.': 'Av.', 'Av': 'Av.', 'Avenida': 'Av.', 'Cll': 'Calle', 'Cll.': 'Calle', 'C.': 'Calle', 'C': 'Calle', 'OTE': 'Ote.', 'PTE': 'Pte.', 'NTE': 'Nte.', 'Ote': 'Ote.', 'Pte': 'Pte.', 'SUR': 'Sur', 'sur': 'Sur'}
+def viste(d):
+    if not d: return ''
+    d = re.sub(r'(?i)[,\s]*\bC\.?P\b.*$|[,\s]+\d{5}$|\bS\s?/?\s?N\b|\bsn\b|\bsin n[uú]mero\b', '', d); d = re.sub(r'(?i)\s*(#|\bno\b\s*\.*|\bn(?= \d))\s*(?=\d)', ' ', d).replace('#', ' '); d = re.sub(r'(?<=[a-z]\.)(?=[A-Z])|,(?=\S)', lambda m: ', ' if m[0] == ',' else ' ', d)
+    w = [(lambda b: ACENTO.get(CORR.get(b, b), CORR.get(b, b))+q[len(b):])(q.rstrip(',')) for q in d.split()]; w = [q.capitalize() if len(q) > 2 and q.isalpha() and q.isupper() else q for q in w]
+    d = ' '.join(q for q in w if q); d = re.sub(r'(?<=\s)(DE|De|Del|DEL|LA|La|Las|LAS|Los|LOS|Y|E|Esquina|Esq|Entre)(?=\s)', lambda m: m[1].lower(), d); d = re.sub(r'(?i)^(sur|nte\.|ote\.|pte\.) (?=[a-z])|[\s,]+(esq|esquina|av\.|y|sm y|no)$', '', d)
+    d = re.sub(r'(\d)(SUR|Sur)$', r'\1 Sur', re.sub(r'\bTampico[ -]([Mm])ante\b', 'Tampico-Mante', re.sub(r'\s+', ' ', d))); d = re.sub(r'\s+,', ',', d).strip(' .,-&')
+    if len(d) > 46 and ',' in d: d = d.split(',')[0].strip()
+    if re.search(r'(?i)devlyn|zapateria|papeleria|sin nombre|minisuper|comex$|\bSM\b|colegio|^y |^b-|[^\w\s.,/&-]|ornato|^cd|^limite de f|^fraccionamiento|^terminal$', d) or len(re.findall(r'[A-Za-zÁÉÍÓÚáéíóúñ]{3,}', d)) < 1 or re.fullmatch(r'(?i)(av|calle|avenida|carr)\.?', d) or len(d) > 60: return ''
+    return re.sub(r'^DE ', 'De ', d[0].upper()+d[1:]).replace('&', 'y').replace('Av. Monterrey, 201', 'Av. Monterrey 201')
+for q in R:
+    if not q.get('cur'): q['d'] = viste(q['d'])
 # ---------------- limpieza final: área, agua, repetidos, palabras vedadas
 VEDADO = re.compile(r'(?i)\b(putos?|pend|verga|cog|sexy?|xxx|escort|amor|narco|muert|fans|memes|humor|busco|vendo|remate|traspaso|infonavit lote|depa|roomie|vacante|empleo|morena|\bpri\b|\bpan\b|\bprd\b|partido|candidat|diputad|regidor|senador|profet|brujo|tarot)\b|\d{7,}|https?|www|@|facebook|whats')
 fin = []; orden = sorted(R, key=lambda q: (not q.get('cur'), not q.get('osm'), q['r'], q.get('f') != 4, -q.get('c', 0)))
@@ -210,10 +223,11 @@ STOP = {'de', 'del', 'la', 'las', 'los', 'el', 'y', 'tampico', 'madero', 'altami
 fam = {'uni': 'e', 'escuela': 'e', 'hospital': 's', 'clinica': 's', 'super': 'c', 'depto': 'c', 'plaza': 'c', 'mercado': 'c', 'casa': 'c', 'comercio': 'c'}
 CADENAS = {n for _, n, *_ in CAD if n}
 # Revisado contra las listas de cada cadena (LEEME.md): puntos que no son sucursal o están mal puestos
-MALOS = [('BBVA', -97.87444, 22.25141), ('BBVA', -97.87445, 22.24847), ('BBVA', -97.87447, 22.32873), ('BBVA', -97.87805, 22.31752), ('BBVA', -97.87383, 22.26265), ('BBVA', -97.93337, 22.39374), ('BBVA', -97.93764, 22.39616), ('Scotiabank', -97.8561, 22.21224), ('Coppel', -97.86513, 22.30969), ('BanCoppel', -97.86513, 22.30969), ('Coppel', -97.85637, 22.27401), ('Little Caesars', -97.93759, 22.40114), ('Little Caesars', -97.8451, 22.26754), ('KFC', -97.84987, 22.21284), ('Banamex', -97.86137, 22.21594), ('Banamex', -97.86332, 22.25819), ("Domino's", -97.83788, 22.24589), ('Santander', -97.83632, 22.18336), ('The Home Depot', -97.8731, 22.28083)]
+MALOS = [('Primaria Independencia', -97.86141, 22.21367), ('BBVA', -97.87444, 22.25141), ('BBVA', -97.87445, 22.24847), ('BBVA', -97.87447, 22.32873), ('BBVA', -97.87805, 22.31752), ('BBVA', -97.87383, 22.26265), ('BBVA', -97.93337, 22.39374), ('BBVA', -97.93764, 22.39616), ('Scotiabank', -97.8561, 22.21224), ('Coppel', -97.86513, 22.30969), ('BanCoppel', -97.86513, 22.30969), ('Coppel', -97.85637, 22.27401), ('Little Caesars', -97.93759, 22.40114), ('Little Caesars', -97.8451, 22.26754), ('KFC', -97.84987, 22.21284), ('Banamex', -97.86137, 22.21594), ('Banamex', -97.86332, 22.25819), ("Domino's", -97.83788, 22.24589), ('Santander', -97.83632, 22.18336), ('The Home Depot', -97.8731, 22.28083)]
 numero = lambda d: (re.search(r'\b(\d{2,5})\b', d or '') or [None, None])[1]
 def igual(a, b):
     if a['n'] == b['n'] and a['n'] in CADENAS and numero(a['d']) and numero(a['d']) == numero(b['d']) and D((a['lo'], a['la']), (b['lo'], b['la'])) < 1600: return True
+    if a['t'] == b['t'] and a['d'] and a['d'] == b['d'] and llano(a['n']) == llano(b['n']): return True
     d = D((a['lo'], a['la']), (b['lo'], b['la'])); ka, kb = llano(a['n']), llano(b['n'])
     if a['t'] in ('aero', 'parque') and ka == kb and d < 2500: return True
     if d > 900: return False

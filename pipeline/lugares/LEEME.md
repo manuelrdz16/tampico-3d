@@ -72,5 +72,6 @@ Muestra al azar de 34 renglones automáticos, antes de corregir. No se guardó l
 - OXXO: hay 144. La prensa habla de unas 330 entre los tres municipios, así que falta más de la mitad después de limpiar.
 - El hospital nuevo del ISSSTE (Colinas de San Gerardo, ago. 2026): no hay punto ni huella en los datos abiertos.
 - Nueve Tiendas 3B anunciadas para Ciudad Madero, sin dirección publicada.
-- La marca de unas 35 gasolineras: salen solo como "Gasolinera".
+- La marca de 35 gasolineras: salen solo como "Gasolinera".
+- La dirección de unos 200 lugares: no venía o era ilegible, y se dejó en blanco.
 - Las colonias son puntos, no límites. Varias de Tampico y Madero se ubicaron por las direcciones de los comercios (ver `p2_07_base.py`).
