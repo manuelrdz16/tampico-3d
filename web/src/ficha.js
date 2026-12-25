@@ -19,3 +19,6 @@ export function deEdificio(e) {
   return cabeza(e.nombre || (e.uso ? USOS[e.uso] : 'Edificio')) + `<dl class="datos"><dt>Altura</dt><dd>${num(e.altura, 1)} m${e.fuente === 1 ? '' : ' aprox.'}</dd><dt>Cómo se sabe</dt><dd>${COMO[e.fuente] ?? 'Sin dato'}</dd><dt>Uso</dt><dd>${e.uso ? USOS[e.uso] : 'Sin dato'}</dd><dt>Visto desde</dt><dd>${a}</dd><dt>Huella</dt><dd>${num(e.area)} m²</dd></dl><p class="nota">La forma en planta es dato. El color, las ventanas y las puertas son dibujo.</p>`;
 }
 export const deLugar = l => cabeza(l.n) + `<p class="nota">${esc(l.t.charAt(0).toUpperCase() + l.t.slice(1))}</p>`;
+/** Tienda: qué se sabe de su lugar y qué es aproximado */
+const COLOCADA = { huella: 'Sobre la huella del edificio más probable', local: 'Al frente de un edificio mayor', suelta: 'Junto a la calle, sin huella en los datos' };
+export const deTienda = e => cabeza(e.nombre) + `<dl class="datos">${e.dir ? `<dt>Dirección</dt><dd>${esc(e.dir)}</dd>` : ''}<dt>Modelo</dt><dd>Aproximado</dd><dt>Lugar</dt><dd>${e.p ? 'Con la planta real del edificio' : COLOCADA[e.como]}</dd><dt>Fuente</dt><dd>${esc(e.fuente)}</dd></dl>${e.nota ? `<p class="nota">${esc(e.nota)}</p>` : ''}<p class="nota">La fachada, los colores y los autos son dibujo. El atlas no tiene relación con la marca.</p>`;

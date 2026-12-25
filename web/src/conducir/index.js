@@ -16,8 +16,8 @@ const CAMARAS = { auto: [[9.6, 3.2, 1.2, 6, 4.2], [25, 11, 1, 8, 3], [-1.15, 1.4
 const pilas = PILAS.map(([a, b, r]) => ({ ...aLocal(a, b), r })), HORAS = [17.1, 18.6, 20.5, 8, 12.5], VUELTA = ['brisa', 'norte', 'calma'], NV = { brisa: 'Brisa', norte: 'Norte', calma: 'Calma' };
 
 export class Manejo {
-  constructor({ mapa, escena, relieve, mar, monumentos, puentes, vida, api, alSalir }) {
-    Object.assign(this, { mapa, escena, mar, relieve, puentes, vida, api, alSalir, activo: false, cam: 0, congelado: /[?&]congelado=1/.test(location.search) }); this.suelo = new Terreno({ relieve, mar, monumentos, puentes }); this.suelo.seco = true; this.ola = new Oleaje(BANDAS); this.grupo = new THREE.Group(); this.grupo.name = 'vehiculo'; this.uNoche = CIELO.uNoche; this.rocio = new Rocio(); this.sombra = sombra(); this.frustra = 0;
+  constructor({ mapa, escena, relieve, mar, monumentos, puentes, tiendas, vida, api, alSalir }) {
+    Object.assign(this, { mapa, escena, mar, relieve, puentes, vida, api, alSalir, activo: false, cam: 0, congelado: /[?&]congelado=1/.test(location.search) }); this.suelo = new Terreno({ relieve, mar, monumentos, puentes, tiendas }); this.suelo.seco = true; this.ola = new Oleaje(BANDAS); this.grupo = new THREE.Group(); this.grupo.name = 'vehiculo'; this.uNoche = CIELO.uNoche; this.rocio = new Rocio(); this.sombra = sombra(); this.frustra = 0;
     this.campo = { d: 40, ex: .3, cx: 0, cz: 0 }; this.E = new THREE.Euler(0, 0, 0, 'YXZ');
   }
   /** desde: [lon, lat, rumbo en grados] o null para empezar donde está la vista */

@@ -7,7 +7,7 @@ const Z = 14, K = 2 ** Z, CEL = 64, MITAD = [6.3, 5.4, 4, 2.7, 2.2], VACIO = new
 const SOLIDOS = { catedral: 1, 'aduana-maritima': 1, 'edificio-la-luz': 1, 'palacio-municipal': 1, 'estacion-ferrocarril': 1, 'espacio-cultural-metropolitano': 1, 'estadio-tamaulipas': 1, 'piramide-las-flores': 1, 'kiosco-plaza-de-armas': 1, 'faro-ciudad-madero': 1, 'rueda-tampico': 1 };
 
 export class Terreno {
-  constructor({ relieve, mar, monumentos, puentes }) { Object.assign(this, { relieve, mar, monumentos, puentes, t: new Map(), muros: VACIO, orillas: VACIO, cm: null, co: null, ventana: null }); this.r = rango(Z); this.S = lado(Z); }
+  constructor({ relieve, mar, monumentos, puentes, tiendas }) { Object.assign(this, { relieve, mar, monumentos, puentes, tiendas, t: new Map(), muros: VACIO, orillas: VACIO, cm: null, co: null, ventana: null }); this.r = rango(Z); this.S = lado(Z); }
   /** Baja las teselas de alrededor. Resuelve cuando está la del centro. */
   async cargar(x, z) {
     const cx = Math.floor((x * E + OX) * K), cy = Math.floor((z * E + OY) * K); if (this.cx === cx && this.cy === cy) return this.t.get(`${cx}/${cy}`)?.p; this.cx = cx; this.cy = cy; let centro;
@@ -33,7 +33,7 @@ export class Terreno {
   }
   /** Muros y orillas próximos, en segundo plano, cada 25 m de avance */
   cercar(x, z) {
-    if (!this.pidiendo && (!this.cm || Math.hypot(x - this.cm.x, z - this.cm.z) > 25 || performance.now() - this.cm.t > 2500)) { this.pidiendo = true; const c = { x, z, t: performance.now() }; pedir({ tipo: 'muros', x, z, r: 95 }).then(r => { this.muros = this.conMonumentos(r.s, x, z); this.cm = c; }).catch(() => { }).finally(() => { this.pidiendo = false; }); }
+    if (!this.pidiendo && (!this.cm || Math.hypot(x - this.cm.x, z - this.cm.z) > 25 || performance.now() - this.cm.t > 2500)) { this.pidiendo = true; const c = { x, z, t: performance.now() }; pedir({ tipo: 'muros', x, z, r: 95 }).then(r => { this.muros = this.conMonumentos(r.s, x, z); const t = this.tiendas?.muros(x, z, 95); if (t?.length) { const a = new Float32Array(this.muros.length + t.length); a.set(this.muros); a.set(t, this.muros.length); this.muros = a; } this.cm = c; }).catch(() => { }).finally(() => { this.pidiendo = false; }); }
     if (!this.co || Math.hypot(x - this.co.x, z - this.co.z) > 40) { this.co = { x, z }; const s = [], R = 130; let m = 1e9; for (const { d } of this.t.values()) if (d) for (const L of [d.orillas, d.muelles]) for (let i = 0; i < L.length; i += 4) { const ax = L[i], az = L[i + 1], bx = L[i + 2], bz = L[i + 3]; if (Math.max(ax, bx) < x - R || Math.min(ax, bx) > x + R || Math.max(az, bz) < z - R || Math.min(az, bz) > z + R) { if (L === d.orillas) m = Math.min(m, Math.hypot(ax - x, az - z)); continue; } s.push(ax, az, bx, bz); m = Math.min(m, 100); } this.orillas = Float32Array.from(s); this.aAgua = m; }
   }
   conMonumentos(s, x, z) { // contorno de cada monumento a la altura de un auto

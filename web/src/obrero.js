@@ -4,6 +4,7 @@ import { PbfReader as Pbf } from 'pbf';
 import earcut from 'earcut';
 
 const guardadas = new Map(); // clave -> huellas para tocar
+const fuera = new Set(); // huellas que sustituye el modelo de una tienda
 const hex = h => [h >> 16 & 255, h >> 8 & 255, h & 255];
 // Muros: cremas, blancos, rosas, turquesas y ocres desvaídos por el sol y la brisa
 const MUROS = [[0xf2ead9, 16], [0xf6f3ec, 15], [0xe9dcc0, 12], [0xefd9b4, 8], [0xe8bfae, 7], [0xdd9f88, 4], [0xb9d9d2, 6], [0x8fc4bd, 3], [0xe2bd78, 5], [0xf1e2a6, 5], [0xc3d6de, 6], [0xcfcac0, 9], [0xc7dcc2, 3], [0xb9745a, 2], [0xd8cfe0, 1]].flatMap(([c, n]) => Array(n).fill(hex(c)));
@@ -46,7 +47,7 @@ function edificios({ clave, bytes, S, x0, z0, lejos }) {
   };
   const quad = (I, a, b, c, d) => { I.cabe(6); const i = I.a; let n = I.n; i[n++] = a; i[n++] = b; i[n++] = c; i[n++] = a; i[n++] = c; i[n++] = d; I.n = n; };
   for (let f = 0; f < capa.length; f++) {
-    const e = capa.feature(f), p = e.properties; if (e.type !== 3 || +p.i === 150265) continue; /* anexo ya incluido en el modelo del estadio */ const h = Math.max(2.4, +p.h || 3), b = +p.b || 0, id = +(p.i ?? e.id ?? f), us = +p.u || 0, fu = +p.f || 3, an = +p.a || 0;
+    const e = capa.feature(f), p = e.properties; if (e.type !== 3 || +p.i === 150265) continue; /* anexo ya incluido en el modelo del estadio */ const h = Math.max(2.4, +p.h || 3), b = +p.b || 0, id = +(p.i ?? e.id ?? f), us = +p.u || 0, fu = +p.f || 3, an = +p.a || 0; if (fuera.has(id)) continue;
     for (const [k, poli] of poligonos(e.loadGeometry()).entries()) {
       const ext = poli[0], A = Math.abs(area(ext)) * m2u, s = azar(id * 7 + k * 131 + 11), s2 = azar(id * 13 + 5), s3 = azar(id * 29 + 17); let cx = 0, cz = 0, ax = 1e9, az = 1e9, bx = -1e9, bz = -1e9;
       for (const q of ext) { cx += q.x; cz += q.y; if (q.x < ax) ax = q.x; if (q.x > bx) bx = q.x; if (q.y < az) az = q.y; if (q.y > bz) bz = q.y; } cx /= ext.length; cz /= ext.length;
@@ -176,7 +177,7 @@ function tocar({ o, d, claves }) {
 }
 
 self.onmessage = ({ data: m }) => {
-  let r; try { r = m.tipo === 'edificios' ? edificios(m) : m.tipo === 'agua' ? agua(m) : m.tipo === 'faroles' ? faroles(m) : m.tipo === 'tocar' ? tocar(m) : m.tipo === 'vias' ? vias(m) : m.tipo === 'pavimento' ? pavimento(m) : m.tipo === 'muros' ? muros(m) : m.tipo === 'cuerpo' ? cuerpo(m) : m.tipo === 'soltar' ? void guardadas.delete(m.clave) : null; } catch (e) { r = { error: String(e?.stack ?? e) }; }
+  let r; try { r = m.tipo === 'edificios' ? edificios(m) : m.tipo === 'agua' ? agua(m) : m.tipo === 'faroles' ? faroles(m) : m.tipo === 'tocar' ? tocar(m) : m.tipo === 'vias' ? vias(m) : m.tipo === 'pavimento' ? pavimento(m) : m.tipo === 'muros' ? muros(m) : m.tipo === 'cuerpo' ? cuerpo(m) : m.tipo === 'soltar' ? void guardadas.delete(m.clave) : m.tipo === 'fuera' ? void m.ids.forEach(i => fuera.add(i)) : null; } catch (e) { r = { error: String(e?.stack ?? e) }; }
   if (m.n == null) return; const t = []; if (r) for (const v of Object.values(r)) if (ArrayBuffer.isView(v)) t.push(v.buffer);
   self.postMessage({ n: m.n, r }, t);
 };

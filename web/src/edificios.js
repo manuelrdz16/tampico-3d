@@ -161,7 +161,7 @@ export class Edificios {
   quitar(e) { if (e.malla) { for (const m of e.malla) { this.grupo.remove(m); m.geometry.dispose(); } } this.t.delete(e.clave); avisar({ tipo: 'soltar', clave: e.clave }); }
   bombear() {
     while (this.pidiendo < 4) { const t = this.deseadas.find(t => !this.t.has(t.clave)); if (!t) break; const e = { ...t, estado: 'pide', visto: performance.now(), tinacos: null }; this.t.set(t.clave, e); this.pidiendo++;
-      tesela('edificios', t.z, t.x, t.y).then(b => b ? pedir({ tipo: 'edificios', clave: t.clave, bytes: b, S: t.S, x0: t.X, z0: t.Z, lejos: t.z < 14 }, [b]) : { vacia: true }).then(r => { this.armar(e, r); }).catch(err => { console.warn('edificios', t.clave, err); e.estado = 'lista'; }).finally(() => { this.pidiendo--; this.bombear(); this.mostrar(); this.alCambiar(e); }); }
+      tesela('edificios', t.z, t.x, t.y).then(async b => { const l = await this.antes; if (l && !this.avisado) { this.avisado = true; pedir({ tipo: 'fuera', ids: l }); } /* huellas que dibuja tiendas.js */ return b; }).then(b => b ? pedir({ tipo: 'edificios', clave: t.clave, bytes: b, S: t.S, x0: t.X, z0: t.Z, lejos: t.z < 14 }, [b]) : { vacia: true }).then(r => { this.armar(e, r); }).catch(err => { console.warn('edificios', t.clave, err); e.estado = 'lista'; }).finally(() => { this.pidiendo--; this.bombear(); this.mostrar(); this.alCambiar(e); }); }
   }
   armar(e, r) {
     e.estado = 'lista'; e.triangulos = r.triangulos ?? 0; e.casas = r.casas ?? 0; if (r.vacia) return; const at = (a, n, norm) => new THREE.BufferAttribute(a, n, norm), base = { position: at(r.pos, 4), normal: at(r.nor, 4, true), muro: at(r.muro, 4), tinte: at(r.col, 4, true), dato: at(r.dato, 4) }, idx = at(r.idx, 1), N = e.z === 14 ? 7 : 2, K = r.extent / N;

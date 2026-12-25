@@ -1,7 +1,7 @@
 // Interfaz: barra, paneles, tarjeta, leyenda y recorrido. Sin dependencias.
 import { icono } from './iconos.js';
 import { CAPAS, porId } from './capas.js';
-import { esc, num, enlace, deMonumento, deEdificio, deLugar } from './ficha.js';
+import { esc, num, enlace, deMonumento, deEdificio, deLugar, deTienda } from './ficha.js';
 import { preparar, buscar } from './buscar.js';
 import { PARADAS } from './recorrido.js';
 import { ACERCA } from './acerca.js';
@@ -99,6 +99,6 @@ export function crearInterfaz(api) {
     else if (d.c === 'mas') api.mapa.zoomIn(); else if (d.c === 'menos') api.mapa.zoomOut(); else if (d.c === 'norte') api.mapa.easeTo({ bearing: 0 }); else if (d.c === 'compartir') compartir(); else if (d.c === 'satelite') { const si = !e.satelite; api.satelite(si); b.setAttribute('aria-pressed', String(si)); }
   });
   document.addEventListener('keydown', ev => { if (ev.key !== 'Escape' || document.body.classList.contains('manejando')) return; if (abierto) cerrarPanel(true); else if (parada >= 0) finTour(); else cerrarFicha(); });
-  return { capa, irRuta, mostrarRutas: l => { api.rutas.elegir(null); l.length === 1 ? irRuta(l[0].n) : mostrarFicha(fichaCalle(l)); }, abrir, manejar, SALIDAS, alSalirDeManejar() { ctrl.querySelector('.hora').textContent = hhmm(e.hora); }, mostrarMonumento, irMonumento, mostrarEdificio: x => mostrarFicha(deEdificio(x)), cerrarFicha, irParada, decir, cargado() { const c = $('.carga'); if (!c || c.classList.contains('fuera')) return; c.classList.add('fuera'); setTimeout(() => c.remove(), 600); } };
+  return { capa, irRuta, mostrarRutas: l => { api.rutas.elegir(null); l.length === 1 ? irRuta(l[0].n) : mostrarFicha(fichaCalle(l)); }, abrir, manejar, SALIDAS, alSalirDeManejar() { ctrl.querySelector('.hora').textContent = hhmm(e.hora); }, mostrarMonumento, irMonumento, mostrarEdificio: x => mostrarFicha(deEdificio(x)), mostrarTienda: x => mostrarFicha(deTienda(x)), cerrarFicha, irParada, decir, cargado() { const c = $('.carga'); if (!c || c.classList.contains('fuera')) return; c.classList.add('fuera'); setTimeout(() => c.remove(), 600); } };
 }
 void porId;

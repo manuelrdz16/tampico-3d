@@ -47,7 +47,7 @@ class Lote { // un búfer de instancias por malla
   subir() { this.g.instanceCount = this.n; this.m.visible = this.n > 0; for (const a of [this.a, this.b]) { a.clearUpdateRanges(); a.addUpdateRange(0, this.n * a.itemSize); a.needsUpdate = true; } }
 }
 export class Arboles {
-  constructor({ calidad, relieve, edificios }) { Object.assign(this, { calidad, relieve, edificios }); this.grupo = new THREE.Group(); this.grupo.name = 'arboles'; this.reloj = { value: 0 }; this.t = new Map(); this.S = lado(14); this.r = rango(14); this.encendidos = true; this.listo = this.cargar(); this.armar(); }
+  constructor({ calidad, relieve, edificios, tiendas }) { Object.assign(this, { calidad, relieve, edificios, tiendas }); tiendas?.listo.then(() => { this.t.clear(); this.ultima = null; }); this.grupo = new THREE.Group(); this.grupo.name = 'arboles'; this.reloj = { value: 0 }; this.t = new Map(); this.S = lado(14); this.r = rango(14); this.encendidos = true; this.listo = this.cargar(); this.armar(); }
   armar() {
     const q = this.calidad(), d = prof(); this.grupo.clear(); this.lotes = {}; for (const [k, [cerca, lejos]] of Object.entries(ESPECIES)) { this.lotes[k] = [new Lote(cerca(), material(k, this.reloj, true), d, true, q.arbolesCerca), new Lote(lejos(), material(k, this.reloj), d, false, q.arboles)]; } this.lotes.tinaco = [new Lote(TINACO(), material('tinaco', this.reloj), d, true, 6000)]; this.lotes.equipo = [new Lote(EQUIPO(), material('equipo', this.reloj), d, true, 2500)]; for (const l of Object.values(this.lotes).flat()) this.grupo.add(l.m); this.ultima = null;
   }
@@ -56,7 +56,7 @@ export class Arboles {
   }
   tesela(x, y) {
     const k = `14/${x}/${y}`; if (this.t.has(k)) return this.t.get(k); const e = (this.indice.teselas ?? this.indice)[k]; if (!e) { this.t.set(k, null); return null; }
-    const LIBRE = this.libres ??= FICHAS.map(f => ({ ...aLocal(...f.centro), r: RADIO[f.id] ?? 16 })).concat(EJE.map(([x, z, , m]) => ({ x, z, r: m + 1.4 }))); const [o, n] = e, X = esquinaX(14, x), Z = esquinaZ(14, y), a = new Float32Array(n * 5), v = this.vista; for (let i = 0; i < n; i++) { const p = o + i * 6, wx = X + v.getUint16(p, true) / 65535 * this.S, wz = Z + v.getUint16(p + 2, true) / 65535 * this.S; if (LIBRE.some(l => Math.abs(l.x - wx) < l.r && Math.abs(l.z - wz) < l.r)) { a[i * 5] = 1e7; continue; } a[i * 5] = wx; a[i * 5 + 1] = this.relieve.altura(wx, wz); a[i * 5 + 2] = wz; a[i * 5 + 3] = v.getUint8(p + 4) * .2; a[i * 5 + 4] = v.getUint8(p + 5); }
+    const LIBRE = this.libres ??= FICHAS.map(f => ({ ...aLocal(...f.centro), r: RADIO[f.id] ?? 16 })).concat(EJE.map(([x, z, , m]) => ({ x, z, r: m + 1.4 }))); const [o, n] = e, X = esquinaX(14, x), Z = esquinaZ(14, y), a = new Float32Array(n * 5), v = this.vista; for (let i = 0; i < n; i++) { const p = o + i * 6; let wx = X + v.getUint16(p, true) / 65535 * this.S, wz = Z + v.getUint16(p + 2, true) / 65535 * this.S; if (LIBRE.some(l => Math.abs(l.x - wx) < l.r && Math.abs(l.z - wz) < l.r)) { a[i * 5] = 1e7; continue; } if (this.tiendas) { const q = this.tiendas.arbol(wx, wz); if (!q) { a[i * 5] = 1e7; continue; } [wx, wz] = q; } a[i * 5] = wx; a[i * 5 + 1] = this.relieve.altura(wx, wz); a[i * 5 + 2] = wz; a[i * 5 + 3] = v.getUint8(p + 4) * .2; a[i * 5 + 4] = v.getUint8(p + 5); }
     if (this.t.size > 60) this.t.delete(this.t.keys().next().value); this.t.set(k, a); return a;
   }
   /** Rehace los búferes si el foco se movió lo suficiente */
