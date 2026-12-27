@@ -2,9 +2,13 @@
 import { hay, json } from './datos.js';
 import { PALETA, MODOS } from './edificios.js';
 import { RED } from './rutas.js';
+import { t, raw } from './i18n/index.js';
+
 const USOS = ['Sin dato', 'Vivienda', 'Comercio', 'Industria', 'Educación', 'Salud', 'Culto', 'Gobierno y cultura', 'Hotel', 'Tanque', 'Oficina'];
 export { USOS };
+export const usos = () => raw('uses') ?? USOS;
 const cel = () => hay('celdas.pmtiles');
+
 export const CAPAS = [
   { id: 'ciudad', nombre: 'Ciudad', icono: 'ciudad', texto: 'La ciudad con luz natural. Las fachadas, los colores, las ventanas, las banquetas y las rayas de las calles son dibujo; las huellas y las alturas son datos.', modo: 'ciudad', fuente: 'Huellas de OpenStreetMap, Google Open Buildings y Overture Maps', fecha: 'Dic. 2026' },
   { id: 'altura', nombre: 'Altura', icono: 'altura', texto: 'Metros de la banqueta a la azotea. Solo una parte viene medida en OpenStreetMap; el resto es estimación satelital.', modo: 'altura', leyenda: PALETA.altura.map((c, i) => [c, ['Hasta 3 m', '6 m', '10 m', '16 m', '28 m', '50 m o más'][i]]), rampa: true, fuente: 'OpenStreetMap y Google Open Buildings 2.5D', fecha: 'Estimación de 2023' },
@@ -18,6 +22,39 @@ export const CAPAS = [
   { id: 'servicios', nombre: 'Servicios', icono: 'servicios', texto: 'Salud, educación, cultura y transporte que están en los datos abiertos. Pueden faltar lugares.', modo: 'maqueta', capas: ['servicios', 'nombre-servicios'], pide: () => hay('servicios.json'), leyenda: [['#d1495b', 'Salud'], ['#2b7a9b', 'Educación'], ['#c98a1b', 'Cultura'], ['#6a5a8c', 'Transporte']], fuente: 'OpenStreetMap y Overture Maps', fecha: 'Dic. 2026' },
   { id: 'puerto', nombre: 'Puerto e industria', icono: 'puerto', texto: 'Recintos portuarios, zonas industriales, naves y tanques, en Tampico, Madero y Altamira.', modo: 'uso', resalta: ['puerto', 'industria'], leyenda: [['#c9b6d6', 'Zona industrial'], ['#f0a98e', 'Puerto'], ['#7a6a8a', 'Nave'], ['#8a8f98', 'Tanque']], fuente: 'OpenStreetMap', fecha: 'Dic. 2026' },
 ];
+
+export function capaInfo(c) {
+  const base = typeof c === 'string' ? porId(c) : c;
+  const k = `layers.items.${base.id}`;
+  let leyenda = base.leyenda;
+  if (base.id === 'altura') {
+    const l = raw(`${k}.legend`);
+    leyenda = PALETA.altura.map((col, i) => [col, l?.[i] ?? base.leyenda[i][1]]);
+  } else if (base.id === 'crecimiento') {
+    leyenda = [...PALETA.crecimiento.map((col, i) => [col, i ? String(2016 + i) : t(`${k}.legendBefore`)]), ['#c4c5c5', t(`${k}.legendNoSignal`)]];
+  } else if (base.id === 'uso') {
+    const u = usos();
+    leyenda = PALETA.uso.map((col, i) => [col, u[i] ?? USOS[i]]);
+  } else if (base.id === 'poblacion') {
+    leyenda = [['#fbe9c4', '1'], ['#f6c177', '40'], ['#ea8551', '90'], ['#c94b4b', '160'], ['#7d2a5c', t(`${k}.legendMax`)]];
+  } else if (base.id === 'agua') {
+    leyenda = [['#f3dfb8', t(`${k}.legendStart`)], ['#f0b26b', ''], ['#dd7d6a', ''], ['#9a6fa8', t(`${k}.legendMid`)], ['#4a78b5', ''], ['#17627f', ''], ['#0b4a5e', t(`${k}.legendEnd`)]];
+  } else if (base.id === 'cobertura' || base.id === 'servicios' || base.id === 'puerto') {
+    const l = raw(`${k}.legend`);
+    leyenda = base.leyenda.map(([col, fallback], i) => [col, l?.[i] ?? fallback]);
+  } else if (base.id === 'rutas') {
+    leyenda = RED.map(([, col, lbl], i) => [col, i === RED.length - 1 ? t('routes.redMax') : lbl]);
+  }
+  return {
+    ...base,
+    nombre: t(`${k}.name`),
+    texto: t(`${k}.text`),
+    fuente: t(`${k}.source`),
+    fecha: t(`${k}.date`),
+    leyenda,
+  };
+}
+
 export const porId = id => CAPAS.find(c => c.id === id) ?? CAPAS[0];
 const TODAS = [...new Set(CAPAS.flatMap(c => c.capas ?? []))]; let serviciosCargados = false;
 export async function encender(id, { mapa, edificios, agua, suelo }) {

@@ -1,0 +1,1168 @@
+{
+  "meta": {
+    "title": "Tampico 3D. La ciudad entre el río, las lagunas y el Golfo",
+    "description": "Atlas abierto en 3D de Tampico, Ciudad Madero y Altamira: edificios, relieve, agua y monumentos con datos abiertos.",
+    "mapAria": "Mapa en 3D de Tampico",
+    "subtitle": "La ciudad entre el río, las lagunas y el Golfo",
+    "toolsAria": "Herramientas",
+    "controlsAria": "Controles del mapa",
+    "creditsButton": "Datos: OpenStreetMap, Overture, Google, Copernicus y más",
+    "loading": "Preparando la ciudad",
+    "webglError": "No se pudo abrir el mapa. Revisa que tu navegador tenga WebGL 2.",
+    "langSwitcherAria": "Idioma"
+  },
+  "months": [
+    "ene",
+    "feb",
+    "mar",
+    "abr",
+    "may",
+    "jun",
+    "jul",
+    "ago",
+    "sep",
+    "oct",
+    "nov",
+    "dic"
+  ],
+  "monthsDot": [
+    "ene.",
+    "feb.",
+    "mar.",
+    "abr.",
+    "may.",
+    "jun.",
+    "jul.",
+    "ago.",
+    "sep.",
+    "oct.",
+    "nov.",
+    "dic."
+  ],
+  "tools": {
+    "buscar": "Buscar",
+    "lugares": "Lugares",
+    "capas": "Capas",
+    "manejar": "Manejar",
+    "recorrido": "Recorrido",
+    "luz": "Luz y agua",
+    "cifras": "En cifras",
+    "acerca": "Acerca de"
+  },
+  "controls": {
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "north": "Orientar al norte",
+    "satellite": "Imagen de satélite",
+    "share": "Compartir esta vista",
+    "time": "Cambiar la hora"
+  },
+  "common": {
+    "close": "Cerrar",
+    "source": "Fuente",
+    "approx": "aprox.",
+    "noData": "Sin dato",
+    "before2016": "2016 o antes",
+    "dateFmt": "{day} {month}",
+    "monthYearFmt": "{month} {year}"
+  },
+  "wind": {
+    "brisa": {
+      "name": "Brisa",
+      "desc": "Del este y sureste, la de casi todo el año."
+    },
+    "norte": {
+      "name": "Norte",
+      "desc": "Frente frío: viento fuerte y oleaje en el Golfo."
+    },
+    "calma": {
+      "name": "Calma",
+      "desc": "Sin viento. El agua refleja la ciudad."
+    }
+  },
+  "quality": {
+    "auto": "Auto",
+    "alta": "Alta",
+    "media": "Media",
+    "ligera": "Ligera",
+    "note": "En Auto, el mapa se ajusta solo a tu equipo. Elige Ligera si se siente lento o se calienta el teléfono."
+  },
+  "groups": {
+    "comer": "Comer",
+    "compras": "Compras",
+    "salud": "Salud",
+    "escuelas": "Escuelas",
+    "gasolina": "Gasolina",
+    "bancos": "Bancos y trámites",
+    "hoteles": "Hoteles",
+    "mas": "Parques, cultura y más"
+  },
+  "uses": [
+    "Sin dato",
+    "Vivienda",
+    "Comercio",
+    "Industria",
+    "Educación",
+    "Salud",
+    "Culto",
+    "Gobierno y cultura",
+    "Hotel",
+    "Tanque",
+    "Oficina"
+  ],
+  "siteTypes": {
+    "plaza": "Plaza comercial",
+    "super": "Supermercado",
+    "depto": "Tienda departamental",
+    "mercado": "Mercado",
+    "casa": "Hogar y ferretería",
+    "tienda": "Tienda de conveniencia",
+    "comercio": "Comercio",
+    "farmacia": "Farmacia",
+    "hospital": "Hospital",
+    "clinica": "Clínica o centro de salud",
+    "uni": "Universidad",
+    "escuela": "Escuela",
+    "gasolina": "Gasolinera",
+    "banco": "Banco",
+    "gobierno": "Oficina pública",
+    "hotel": "Hotel",
+    "comida": "Restaurante",
+    "cafe": "Café",
+    "parque": "Parque, plaza o playa",
+    "cultura": "Cultura y eventos",
+    "cine": "Cine",
+    "deporte": "Deporte",
+    "templo": "Templo",
+    "terminal": "Terminal de autobuses",
+    "aero": "Aeropuerto",
+    "panteon": "Panteón",
+    "industria": "Puerto e industria"
+  },
+  "placeTypes": {
+    "monumento": "Monumento",
+    "municipio": "Municipio",
+    "agua": "Agua",
+    "laguna": "Laguna",
+    "colonia": "Colonia",
+    "localidad": "Localidad",
+    "parque": "Parque",
+    "plaza": "Plaza",
+    "lugar": "Lugar",
+    "industria": "Industria",
+    "deporte": "Deporte",
+    "escuela": "Escuela",
+    "hospital": "Hospital",
+    "puerto": "Puerto",
+    "comercio": "Comercio",
+    "playa": "Playa",
+    "aeropuerto": "Aeropuerto",
+    "calle": "Calle",
+    "cultura": "Cultura"
+  },
+  "search": {
+    "title": "Buscar",
+    "label": "Tienda, hospital, escuela, colonia, calle o monumento",
+    "routeTitle": "Ruta {n}",
+    "distance": "A {dist}",
+    "empty": "Nada con ese nombre. Prueba con otra palabra."
+  },
+  "places": {
+    "title": "Lugares",
+    "centuryXI": "S. XI"
+  },
+  "drive": {
+    "title": "Manejar",
+    "vehicleAria": "Vehículo",
+    "auto": "En auto",
+    "lancha": "En lancha",
+    "noteAuto": "Recorre las calles. Elige de dónde sales.",
+    "noteBoat": "Navega ríos, lagunas y mar. Las olas, el viento y la corriente mueven la lancha.",
+    "fromHere": "Desde aquí",
+    "fromHereAuto": "La calle más cercana a lo que ves",
+    "fromHereBoat": "El agua más cercana a lo que ves",
+    "starts": {
+      "auto": [
+        {
+          "name": "Plaza de Armas",
+          "note": "Centro histórico, junto a la Catedral"
+        },
+        {
+          "name": "Puente Tampico",
+          "note": "Sube y cruza el Pánuco hacia Veracruz"
+        },
+        {
+          "name": "Avenida Hidalgo",
+          "note": "La avenida principal, hacia el norte"
+        },
+        {
+          "name": "Playa Miramar",
+          "note": "El bulevar Costero, con el Golfo al lado"
+        }
+      ],
+      "lancha": [
+        {
+          "name": "Río Pánuco, centro",
+          "note": "Frente a la Aduana Marítima"
+        },
+        {
+          "name": "Laguna del Carpintero",
+          "note": "Agua quieta; al norte pasas bajo el Puente de las Artes"
+        },
+        {
+          "name": "Playa Miramar",
+          "note": "Mar abierto y olas que rompen"
+        },
+        {
+          "name": "Escolleras",
+          "note": "La boca del río, entre el Pánuco y el Golfo"
+        },
+        {
+          "name": "Laguna de Pueblo Viejo",
+          "note": "La más amplia, al sur del río"
+        },
+        {
+          "name": "Laguna del Chairel",
+          "note": "Al poniente de la ciudad"
+        }
+      ]
+    },
+    "preparingAuto": "Preparando el auto",
+    "preparingBoat": "Preparando la lancha",
+    "startError": "No se pudo empezar. Inténtalo de nuevo.",
+    "errNoStreet": "No hay una calle cerca. Acércate a la ciudad e inténtalo de nuevo.",
+    "errWaterLoading": "El agua todavía se está cargando.",
+    "errNoWater": "No hay agua navegable cerca.",
+    "camClose": "Cámara cercana",
+    "camFar": "Cámara lejana",
+    "camOnboard": "Cámara a bordo",
+    "timeSay": "Son las {time}",
+    "windSay": "Viento: {wind}",
+    "unnamedStreet": "Calle sin nombre",
+    "offStreet": "Fuera de la calle",
+    "heading": "Hacia el {dir}",
+    "near": ", cerca de {place}",
+    "dirs": [
+      "norte",
+      "noreste",
+      "este",
+      "sureste",
+      "sur",
+      "suroeste",
+      "oeste",
+      "noroeste"
+    ],
+    "water": {
+      "mar": "Golfo de México",
+      "rio": "Río Pánuco",
+      "laguna": "Laguna",
+      "canal": "Canal",
+      "open": "Mar abierto"
+    },
+    "hud": {
+      "aria": "Mandos del vehículo",
+      "exit": "Salir",
+      "exitTitle": "Salir (Esc)",
+      "cameraAria": "Cambiar de cámara",
+      "cameraTitle": "Cámara (C)",
+      "timeAria": "Cambiar la hora",
+      "timeTitle": "Hora (L)",
+      "windAria": "Cambiar el viento",
+      "windTitle": "Viento (V)",
+      "switchVehicleAria": "Cambiar de vehículo",
+      "switchVehicleTitle": "Cambiar de vehículo (X)",
+      "switchToBoat": "Cambiar a lancha",
+      "switchToCar": "Cambiar a auto",
+      "returnAria": "Regresar a la calle o al agua libre",
+      "returnTitle": "Regresar a la calle o al agua (R)",
+      "keysAria": "Teclas",
+      "steeringAria": "Volante",
+      "brake": "Freno",
+      "gas": "Acelera",
+      "keySpace": "Espacio",
+      "keysMove": "o flechas: manejar",
+      "keysHandbrake": "freno de mano",
+      "keysCam": "cámara,",
+      "keysReturn": "regresar",
+      "keysTime": "hora,",
+      "keysWind": "viento,",
+      "keysVehicle": "vehículo",
+      "keysLookZoom": "Arrastra para mirar, rueda para alejarte",
+      "keysHide": "ocultar esto,",
+      "keysExit": "salir",
+      "helpTouch": "La palanca dirige y también acelera. Arrastra la vista para mirar alrededor.",
+      "helpAuto": "Flechas o WASD para manejar. H muestra u oculta las teclas.",
+      "helpBoat": "Flechas o WASD para navegar. H muestra u oculta las teclas."
+    }
+  },
+  "layers": {
+    "title": "Capas",
+    "namesToggle": "Nombres y comercios",
+    "namesNote": "Para ubicarte: tiendas, hospitales, escuelas y más",
+    "namesGroupAria": "Qué nombres se ven",
+    "layerGroupAria": "Capa del mapa",
+    "chooseRoute": "Elegir una ruta",
+    "items": {
+      "ciudad": {
+        "name": "Ciudad",
+        "text": "La ciudad con luz natural. Las fachadas, los colores, las ventanas, las banquetas y las rayas de las calles son dibujo; las huellas y las alturas son datos.",
+        "source": "Huellas de OpenStreetMap, Google Open Buildings y Overture Maps",
+        "date": "Dic. 2026"
+      },
+      "altura": {
+        "name": "Altura",
+        "text": "Metros de la banqueta a la azotea. Solo una parte viene medida en OpenStreetMap; el resto es estimación satelital.",
+        "source": "OpenStreetMap y Google Open Buildings 2.5D",
+        "date": "Estimación de 2023",
+        "legend": [
+          "Hasta 3 m",
+          "6 m",
+          "10 m",
+          "16 m",
+          "28 m",
+          "50 m o más"
+        ]
+      },
+      "crecimiento": {
+        "name": "Crecimiento 2016 a 2023",
+        "text": "Primer año en que el satélite reconoce cada edificio. En 2016 empieza la serie: ese color reúne todo lo anterior. De lejos, cada cuadro toma color según la parte de sus edificios que es nueva.",
+        "source": "Google Open Buildings 2.5D Temporal",
+        "date": "2016 a 2023",
+        "legendBefore": "2016 o antes",
+        "legendNoSignal": "Sin señal clara"
+      },
+      "uso": {
+        "name": "Uso",
+        "text": "Uso registrado por la comunidad de OpenStreetMap o deducido de los lugares de Overture. La mayoría de las casas no lo tiene.",
+        "source": "OpenStreetMap y Overture Maps",
+        "date": "Dic. 2026"
+      },
+      "poblacion": {
+        "name": "Población",
+        "text": "Habitantes por hectárea en celdas de unos 150 m. Es un modelo que reparte el censo sobre las construcciones que ve el satélite.",
+        "source": "Meta, High Resolution Settlement Layer",
+        "date": "Publicado en 2021",
+        "legendMax": "260 o más hab/ha"
+      },
+      "relieve": {
+        "name": "Relieve y tierras bajas",
+        "text": "Altura del suelo sobre el nivel del mar. Azul: menos de 2 m. No es un mapa de inundación: el modelo tiene errores de varios metros.",
+        "source": "Copernicus DEM GLO-30, acondicionado",
+        "date": "2011 a 2015"
+      },
+      "agua": {
+        "name": "Agua 1984 a 2021",
+        "text": "Con qué frecuencia hubo agua en cada punto en imágenes Landsat de 38 años. Los tonos claros marcan orillas que van y vienen.",
+        "source": "JRC Global Surface Water 1.4, Comisión Europea",
+        "date": "1984 a 2021",
+        "legendStart": "1 % de los meses",
+        "legendMid": "La mitad",
+        "legendEnd": "Siempre"
+      },
+      "cobertura": {
+        "name": "Cobertura del suelo",
+        "text": "Qué cubre cada 10 metros del terreno, según radar e imágenes ópticas de satélite.",
+        "source": "ESA WorldCover v200",
+        "date": "2021",
+        "legend": [
+          "Arbolado",
+          "Matorral",
+          "Pastizal",
+          "Cultivo",
+          "Construido",
+          "Suelo desnudo",
+          "Agua",
+          "Humedal",
+          "Manglar"
+        ]
+      },
+      "rutas": {
+        "name": "Rutas de transporte",
+        "text": "Cuántas rutas pasan por cada calle. Toca una calle para ver cuáles son. Los recorridos oficiales son de 2011 y 2022: algunos ya cambiaron.",
+        "source": "Gobierno de Tamaulipas, trazo sobre calles de OpenStreetMap",
+        "date": "2011, 2022 y 2026"
+      },
+      "servicios": {
+        "name": "Servicios",
+        "text": "Salud, educación, cultura y transporte que están en los datos abiertos. Pueden faltar lugares.",
+        "source": "OpenStreetMap y Overture Maps",
+        "date": "Dic. 2026",
+        "legend": [
+          "Salud",
+          "Educación",
+          "Cultura",
+          "Transporte"
+        ]
+      },
+      "puerto": {
+        "name": "Puerto e industria",
+        "text": "Recintos portuarios, zonas industriales, naves y tanques, en Tampico, Madero y Altamira.",
+        "source": "OpenStreetMap",
+        "date": "Dic. 2026",
+        "legend": [
+          "Zona industrial",
+          "Puerto",
+          "Nave",
+          "Tanque"
+        ]
+      }
+    }
+  },
+  "light": {
+    "title": "Luz y agua",
+    "time": "Hora",
+    "date": "Fecha",
+    "wind": "Viento",
+    "quality": "Calidad",
+    "sunTimes": "El sol sale a las {sunrise} y se pone a las {sunset}."
+  },
+  "routes": {
+    "title": "Rutas de transporte",
+    "searchLabel": "Número, colonia o lugar",
+    "nearbyOnly": "Solo las que pasan por donde miro",
+    "countOne": "{count} ruta",
+    "countMany": "{count} rutas",
+    "emptyNearby": "Ninguna por aquí. Mueve o aleja el mapa.",
+    "emptySearch": "Ninguna con ese nombre.",
+    "summary": "{total} rutas con concesión en 2026; {mapped} con recorrido en el mapa.",
+    "filterSeries": "Rutas con “{query}”",
+    "noGeometry": "Esta ruta no tiene recorrido en el mapa",
+    "types": {
+      "b": "Autobús o microbús",
+      "a": "Carro de ruta",
+      "v": "Van o combi"
+    },
+    "redMax": "18 o más",
+    "levels": {
+      "0": [
+        "Sin trazo",
+        "El itinerario publicado no alcanza para ubicarla en las calles de hoy. Solo se muestran sus terminales."
+      ],
+      "1": [
+        "Levantada en campo",
+        "Recorrido levantado a bordo por el estudio estatal de transporte de 2022."
+      ],
+      "2": [
+        "Itinerario oficial de 2011",
+        "Trazada calle por calle con el itinerario del Periódico Oficial de 2011. Su largo coincide con el del padrón de 2012."
+      ],
+      "3": [
+        "Trazo aproximado",
+        "Sale del itinerario oficial de 2011, pero algunas calles ya no se llaman igual y hay tramos deducidos."
+      ]
+    },
+    "changes": {
+      "24": "Desde el 25 de abril de 2026 va por avenida Las Torres y el nuevo hospital del ISSSTE. El trazo es anterior.",
+      "26": "En abril de 2026 se anunció un cambio en su recorrido. El trazo es anterior.",
+      "38": "Desde mayo de 2026 llega al nuevo hospital del ISSSTE por avenida Las Torres. El trazo es anterior."
+    },
+    "changedLabel": "Cambió.",
+    "pressNote": "Nota de prensa",
+    "loopLabel": "Salida y regreso",
+    "pointA": "el punto A",
+    "pointB": "el punto B",
+    "noTraceSuffix": ". Sin trazo",
+    "approxSuffix": ". Aproximada",
+    "service": "Servicio",
+    "insideMap": "Dentro del mapa",
+    "roundTrip": "Ida y vuelta",
+    "terminal": "Terminal",
+    "otherTerminal": "Otra terminal",
+    "trace": "Trazo",
+    "concessionNote": "Tiene concesiones en el listado estatal de mayo de 2026. No incluye horarios, paradas ni tarifa.",
+    "sourcesLine": "Fuentes: {src} y {concesion}.",
+    "study2022": "Estudio de 2022",
+    "itineraries2011": "Itinerarios de 2011",
+    "list2026": "listado de 2026",
+    "card": {
+      "aria": "Ruta de transporte",
+      "streetOne": "Por la calle que tocaste pasa",
+      "streetMany": "Por la calle que tocaste pasan {count}",
+      "expand": "Subir la tarjeta",
+      "collapse": "Bajar la tarjeta",
+      "passingRoutes": "Pasan {count} rutas",
+      "choosePrompt": "Elige una para ver su recorrido completo.",
+      "directionAria": "Sentido que se ve",
+      "outbound": "Ida",
+      "inbound": "Vuelta",
+      "toward": "hacia {place}",
+      "loopNote": "Circuito: sale y regresa al mismo punto. Las flechas marcan el sentido.",
+      "noMapNote": "Sin recorrido en el mapa. En Detalles vienen sus terminales.",
+      "routeAria": "Ruta {n}, {name}",
+      "list": "Lista",
+      "fitAll": "Ver toda",
+      "details": "Detalles",
+      "remove": "Quitar"
+    }
+  },
+  "card": {
+    "building": {
+      "fallbackTitle": "Edificio",
+      "height": "Altura",
+      "sourceHow": "Cómo se sabe",
+      "use": "Uso",
+      "seenSince": "Visto desde",
+      "footprint": "Huella",
+      "note": "La forma en planta es dato. El color, las ventanas y las puertas son dibujo.",
+      "how": {
+        "1": "Medida en OpenStreetMap",
+        "2": "Estimación satelital de Google (2023)",
+        "3": "Supuesta, sin medición"
+      }
+    },
+    "site": {
+      "whatIs": "Qué es",
+      "address": "Dirección",
+      "zone": "Zona",
+      "near": "Cerca de {place}",
+      "source": "Fuente",
+      "date": "Fecha",
+      "note": "Puede haberse movido o cerrado desde entonces."
+    },
+    "store": {
+      "address": "Dirección",
+      "model": "Modelo",
+      "approximate": "Aproximado",
+      "location": "Lugar",
+      "realFootprint": "Con la planta real del edificio",
+      "source": "Fuente",
+      "note": "La fachada, los colores y los autos son dibujo. El atlas no tiene relación con la marca.",
+      "altamaNote": "Abrió en 2016. Desde 2024 se llama Galerías Altama.",
+      "placed": {
+        "huella": "Sobre la huella del edificio más probable",
+        "local": "Al frente de un edificio mayor",
+        "suelta": "Junto a la calle, sin huella en los datos"
+      }
+    },
+    "monument": {
+      "year": "Año",
+      "height": "Altura",
+      "centuryRange": "Entre 1000 y 1250",
+      "spin360": "Girar 360",
+      "stop": "Detener",
+      "closer": "De cerca",
+      "goBoat": "Ir en lancha",
+      "goCar": "Ir en auto",
+      "detailsSummary": "Detalles, historia y datos",
+      "lookCloser": "Mira de cerca",
+      "history": "Su historia",
+      "facts": "Datos",
+      "estHeightNote": "No hay altura publicada: se estimó con fotografías. ",
+      "pubHeightNote": "Altura publicada en {link}. ",
+      "quoteSource": "Fuente de la frase: {link}."
+    }
+  },
+  "tour": {
+    "endAria": "Terminar el recorrido",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "stepOf": "{current} de {total}",
+    "stops": [
+      {
+        "title": "Plaza de Armas",
+        "text": "La catedral, frente a la plaza, empezó a levantarse en 1841, perdió la nave en 1917 y se volvió a construir con dinero del petróleo.",
+        "sourceName": "Milenio"
+      },
+      {
+        "title": "La Aduana y el muelle",
+        "text": "La Aduana Marítima abrió el 16 de octubre de 1902 a la orilla del Pánuco, armada con hierro fundido y ladrillo inglés.",
+        "sourceName": "México Desconocido"
+      },
+      {
+        "title": "Atardecer en el Pánuco",
+        "text": "En invierno el sol se pone del otro lado del río, sobre la laguna de Pueblo Viejo, un cuerpo de agua de unas 9 mil hectáreas.",
+        "sourceName": "CONABIO"
+      },
+      {
+        "title": "Puente Tampico",
+        "text": "Desde 1988 une Tamaulipas con Veracruz. El claro central mide 360 metros y la calzada pasa a 55 metros sobre el río para dejar entrar a los barcos.",
+        "sourceName": "CAPUFE"
+      },
+      {
+        "title": "Laguna del Carpintero",
+        "text": "Una laguna de unas 73 hectáreas en medio de la ciudad. A su orilla están el teatro METRO, de 2003, y la rueda de 50 metros que gira desde 2023. El Puente de las Artes la cruza a pie.",
+        "sourceName": "Programa municipal de ordenamiento"
+      },
+      {
+        "title": "Pirámide de Las Flores",
+        "text": "Un montículo huasteco de tierra, cal y arena entre casas. Se construyó entre los años 1000 y 1250, y es el único que queda de más de veinte.",
+        "sourceName": "INAH"
+      },
+      {
+        "title": "Faro de la Barra",
+        "text": "Una torre de hierro de 40 metros hecha en Pittsburgh, encendida en 1883 para marcar la entrada del Pánuco.",
+        "sourceName": "The Lighthouse Directory"
+      },
+      {
+        "title": "Playa Miramar y las escolleras",
+        "text": "El Pánuco sale al Golfo entre dos escolleras de piedra y cubos de concreto. La del norte mide 1,470 metros y se camina hasta la baliza de la punta, viendo pasar los barcos.",
+        "sourceName": "ASIPONA Tampico, 2026"
+      },
+      {
+        "title": "Puerto de Altamira",
+        "text": "Empezó el 1 de junio de 1985 con un muelle de 250 metros. En 2025 movió 18.5 millones de toneladas, más del triple que el puerto de Tampico.",
+        "sourceName": "Secretaría de Marina, 2025"
+      }
+    ]
+  },
+  "stats": {
+    "title": "La ciudad en cifras",
+    "unavailable": "Las cifras no están disponibles.",
+    "zone": "Zona",
+    "allArea": "Toda el área del mapa",
+    "partialNote": "El mapa corta este municipio: las cifras son de la parte visible, salvo el censo.",
+    "footprints": "Huellas de edificios",
+    "popCensus": "Habitantes, Censo 2020",
+    "popSat": "Habitantes, estimación satelital",
+    "streets": "Calles para vehículos",
+    "lowland": "Suelo a menos de 2 m",
+    "intercensalNote": "La Encuesta Intercensal 2025 estima {count} habitantes en viviendas particulares; es una muestra y tiene margen de error. {censo}, {eic}, INEGI.",
+    "census2020": "Censo 2020",
+    "eic2025": "EIC 2025",
+    "heightTitle": "Altura de los edificios",
+    "heightBins": [
+      "Hasta 4 m",
+      "4 a 7 m",
+      "7 a 10 m",
+      "10 a 20 m",
+      "Más de 20 m"
+    ],
+    "heightNote": "Sin contar {assumed} alturas supuestas. Solo {osm} vienen medidas en OpenStreetMap; {sat} son estimación satelital.",
+    "yearlyTitle": "Edificios que aparecen cada año",
+    "yearlyNote": "Detectados por satélite. {before} ya estaban en 2016 y {unclear} no dan señal clara.",
+    "knownUseTitle": "Uso conocido",
+    "noUseNote": "{pct} % de las huellas no tiene uso registrado.",
+    "landCoverTitle": "Qué cubre el suelo",
+    "landCover": {
+      "agua": "Agua",
+      "pastizal": "Pastizal",
+      "arbolado": "Arbolado",
+      "construido": "Construido",
+      "cultivo": "Cultivo",
+      "manglar": "Manglar",
+      "humedal_herbaceo": "Humedal",
+      "suelo_desnudo": "Suelo desnudo"
+    },
+    "areaNote": "{area} km² dentro del mapa. ESA WorldCover 2021.",
+    "footerNote": "Edificios: Overture 2026-12-16. Alturas y años: Google Open Buildings 2.5D, 2016 a 2023. Relieve: Copernicus GLO-30, que incluye árboles y techos."
+  },
+  "about": {
+    "title": "Acerca de",
+    "intro": "Tampico 3D es un atlas abierto de Tampico, Ciudad Madero, Altamira y la orilla norte de Veracruz. Forma parte de la idea de {{a1}}México 3D{{/a1}}, donde cada ciudad publica su propio mapa.",
+    "dataTitle": "Qué es dato",
+    "dataItems": [
+      "La huella de cada edificio, el relieve, la orilla del agua, las calles y los nombres.",
+      "La altura, con su origen: medida en OpenStreetMap, estimada por satélite o supuesta. Toca un edificio para verlo.",
+      "La posición del sol a cada hora y fecha.",
+      "Los nombres de comercios, escuelas, hospitales y oficinas: 1,280 lugares con su fuente y su fecha en la ficha. Se eligieron de datos abiertos de diciembre de 2026 y 123 de los más conocidos se cotejaron con otra fuente. Algunos ya se movieron o cerraron, y faltan muchos: por ejemplo, más de la mitad de los OXXO. Las colonias son puntos aproximados, no límites.",
+      "La planta de las escolleras, su corona de 10 metros, su altura de 5.2 y 4 metros y sus tres balizas, con el color y el ritmo de su luz: autoridad portuaria de Tampico y Cuaderno de Faros de la Marina, 2026.",
+      "Las pistas del aeropuerto. La principal mide 2,550 metros."
+    ],
+    "drawingTitle": "Qué es dibujo",
+    "drawingItems": [
+      "Colores, ventanas, puertas, toldos, tinacos y luces de noche. No describen al edificio real. Los cuartos y las tiendas que se alcanzan a ver detrás de los vidrios son inventados.",
+      "El material de muros, techos y calles, y los patios junto a las casas. Dónde hay pasto o tierra sale de la imagen de satélite, con detalle de 10 metros; lo más fino es dibujo.",
+      "La especie de los árboles. Su lugar y altura vienen de un mapa satelital.",
+      "Las olas, el cielo y las nubes. La dirección del viento es una de tres situaciones típicas.",
+      "{{b}}Los barcos, las lanchas y los aviones son simulados.{{/b}} No son posiciones reales ni horarios de nadie. Los barcos siguen el canal del río y los aviones usan la pista verdadera, pero cuántos pasan, a dónde van y sus colores son inventados. Pasan más seguido que en la vida real.",
+      "En las escolleras, el lugar de cada piedra y cada cubo, la gente, los puestos y los mapaches. El marciano de Miramar es una versión sencilla.",
+      "El auto y la lancha. Las calles y las orillas por donde pasan son dato, pero sentidos viales, semáforos, tránsito y profundidad no están. No sirve para manejar ni para navegar de verdad.",
+      "La altura, las pilas y los barandales de los puentes chicos. Por dónde cruzan sí es dato.",
+      "Los monumentos se modelaron a mano con fotos y medidas públicas. Si dice \"aprox.\", la altura es estimada."
+    ],
+    "storesTitle": "Tiendas y plazas",
+    "storesBody": "Los modelos de tiendas, farmacias, gasolineras y plazas son aproximados. Su lugar viene de datos abiertos: {{a1}}Overture Maps{{/a1}}, versión 2026-12-16, con registros de Meta, Microsoft, Foursquare, AllThePlaces y PinMeTo (CDLA Permissive 2.0, CC0 y Apache 2.0), revisados con las páginas de las cadenas. El frente de Altama y el Liverpool de Hidalgo siguen fotos de referencia; los demás son genéricos. En las tiendas grandes la planta es la real y los pasillos del estacionamiento son los de OpenStreetMap. En las chicas se eligió la huella más probable junto al punto, así que puede ser la de al lado. Fachadas, entradas, colores, alturas de letreros, cajones y autos son dibujo, y faltan tiendas. Los nombres son de sus dueños y van en letra común, sin logotipos. El atlas no tiene relación con las marcas.",
+    "iestTitle": "Campus del IEST Anáhuac",
+    "iestBody": "La forma de los edificios sale de una foto aérea anterior a 2018 y de alturas de satélite de 2023, con un margen de 2 a 3 metros. El edificio principal, su explanada, Ciencias de la Salud y el auditorio siguen fotos de la universidad de 2022 a 2025, usadas solo para mirar. El techo curvo junto al gimnasio, los edificios bajos hechos desde 2017, las partes traseras y los autos son aproximados. El atlas no tiene relación con la universidad.",
+    "uatTitle": "Campus Sur de la UAT",
+    "uatBody": "Las plantas salen de mapas abiertos y las alturas, de satélite de 2023, con un margen de 2 a 4 metros. La Biblioteca Central, el edificio del mural, Derecho, Ingeniería, Comercio, Enfermería, Odontología y el Gimnasio Multidisciplinario siguen fotos, varias sin fecha, usadas solo para mirar. Los demás edificios, los accesos, los cajones y los autos son aproximados, y el lugar de la preparatoria nueva se dedujo. El atlas no tiene relación con la universidad.",
+    "moveTitle": "Cómo moverse",
+    "moveItems": [
+      "En el teléfono: un dedo mueve, dos dedos acercan, giran e inclinan.",
+      "Con ratón: arrastra para mover, usa la rueda para acercar y arrastra con el botón derecho para girar e inclinar. En el panel táctil, desliza con dos dedos para acercar y arrastra con Control para girar.",
+      "Con teclado, después de tocar el mapa: flechas para mover, más y menos para acercar, Mayúsculas y flechas para girar."
+    ],
+    "notTitle": "Lo que no es",
+    "notBody": "No sirve para calcular inundaciones ni para construir. El relieve abierto tiene errores de varios metros y esta ciudad es muy baja.",
+    "sourcesTitle": "Fuentes y licencias",
+    "sourcesItems": [
+      "Calles, nombres, uso y parte de los edificios: © colaboradores de {{a1}}OpenStreetMap{{/a1}}, ODbL.",
+      "Edificios y lugares: {{a1}}Overture Maps Foundation{{/a1}}, versión 2026-12-16, ODbL y CDLA Permissive 2.0.",
+      "Comercios y servicios: Overture Maps, con datos de Meta, Microsoft, Foursquare y {{a1}}AllThePlaces{{/a1}}, y OpenStreetMap. Direcciones cotejadas con páginas de cada cadena, IMSS, Secretaría de Salud, Sistema de Información Cultural y la guía turística de Tampico 2026. Los nombres son de sus dueños; aquí solo sirven para ubicarse.",
+      "Altura y año de los edificios: {{a1}}Google Open Buildings 2.5D Temporal{{/a1}}, CC BY 4.0.",
+      "Relieve: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por la Unión Europea y la ESA.",
+      "Imagen de satélite y color del agua: contiene datos modificados de Copernicus Sentinel-2.",
+      "Agua 1984 a 2021: JRC Global Surface Water, Comisión Europea.",
+      "Cobertura del suelo: © ESA WorldCover 2021, CC BY 4.0.",
+      "Población y altura de los árboles: Meta y World Resources Institute, CC BY 4.0.",
+      "Rutas de transporte: itinerarios del {{a1}}Periódico Oficial de Tamaulipas, 3 de noviembre de 2011{{/a1}}, recorridos de 26 rutas del {{a2}}estudio estatal de 2022{{/a2}}, terminales de {{a3}}datos abiertos de 2020{{/a3}} (Libre Uso MX) y concesiones de mayo de 2026. El trazo sobre las calles es nuestro.",
+      "Cifras: INEGI, SEMAR, CAPUFE e INAH, citadas en cada tarjeta. Escolleras: ASIPONA Tampico, julio de 2026. Balizas: Secretaría de Marina, agosto de 2026. Pista: OMA."
+    ],
+    "programTitle": "Programa",
+    "programBody": "Código abierto con licencia MIT, escrito desde cero con MapLibre GL JS, Three.js y PMTiles. Los modelos de los monumentos usan CC BY 4.0. Tipografías Figtree y Bricolage Grotesque, SIL Open Font License. Todo se sirve desde este mismo sitio."
+  },
+  "share": {
+    "copied": "Enlace copiado",
+    "inAddressBar": "El enlace quedó en la barra de direcciones",
+    "copyFailed": "No se pudo copiar el enlace"
+  },
+  "pause": {
+    "aria": "El mapa está en pausa",
+    "reopen": "Abrir de nuevo",
+    "autoMsg": "El mapa se pausó para liberar memoria. Se está abriendo de nuevo donde estabas.",
+    "manualMsg": "El mapa se pausó para liberar memoria. Cierra otras pestañas y ábrelo de nuevo: regresas a la misma vista."
+  },
+  "monuments": {
+    "catedral": {
+      "frase": "Su nave cayó en 1917 y un rayo derribó una torre; el dinero del petróleo la levantó de nuevo.",
+      "mira": [
+        "El reloj de la torre oriente: se colocó en 1888, donado por un residente español",
+        "Mosaico del frontón: Cristo Pantocrátor de 1968, hecho con vidrio y lámina de oro",
+        "Un nicho con una escultura en la base de cada torre"
+      ],
+      "historia": "Empezó en 1825 como una construcción sencilla de madera. En los años 60 el arquitecto Gochicoa rediseñó las torres para que fueran gemelas y agregó el mosaico de Cristo en el frontón.",
+      "datos": [
+        {
+          "t": "Primer proyecto",
+          "v": "Lorenzo de la Hidalga, arquitecto español"
+        },
+        {
+          "t": "Reconstrucción",
+          "v": "Desde 1922, a cargo del ingeniero Ezequiel Ordóñez"
+        },
+        {
+          "t": "Consagración",
+          "v": "12 de noviembre de 1931"
+        },
+        {
+          "t": "Cantera rosa",
+          "v": "Recubrió la fachada hacia los años 60"
+        },
+        {
+          "t": "Planta",
+          "v": "Cruz latina, con tres naves"
+        }
+      ]
+    },
+    "kiosco-plaza-de-armas": {
+      "frase": "Ocho contrafuertes ondulados le dieron el apodo de Pulpo Rosa desde que abrió en noviembre de 1945.",
+      "mira": [
+        "Cúpula de gajos con azulejos azules y amarillos, y una linternilla arriba",
+        "Cada brazo sale de un pilar, forma una voluta y llega a la base de la cúpula",
+        "Respiraderos del basamento hueco, donde hubo una planta eléctrica"
+      ],
+      "historia": "En 1955, cuando el huracán Hilda inundó la zona, sirvió de refugio y comedor para damnificados. Una versión dice que los arcos no imitan un pulpo, sino la clave de fa de las partituras.",
+      "datos": [
+        {
+          "t": "Diseño",
+          "v": "Ing. Oliverio Sedeño y Arq. Roberto de la Garza Gutiérrez"
+        },
+        {
+          "t": "Maestro de obras",
+          "v": "Moisés Pérez"
+        },
+        {
+          "t": "Material",
+          "v": "Concreto armado y granito artificial rosa; otras fuentes dicen cantera"
+        },
+        {
+          "t": "Lo inauguró",
+          "v": "El alcalde Fernando San Pedro Salem"
+        }
+      ]
+    },
+    "aduana-maritima": {
+      "frase": "Porfirio Díaz la inauguró el 16 de octubre de 1902; se armó con hierro fundido y ladrillo inglés llegado como lastre de barco.",
+      "mira": [
+        "Corredor alto de hierro, ensamblado sin un solo punto de soldadura",
+        "Los arcos del corredor rodean tres de los cuatro lados de la planta alta",
+        "Frontones con un ojo de buey al centro"
+      ],
+      "historia": "Una reseña oficial dice que las columnas y la herrería llegaron de Francia y el ladrillo de Inglaterra. El historiador Octavio Herrera Pérez documenta otra versión: ladrillo de Monterrey y hierro ornamental de Chicago.",
+      "datos": [
+        {
+          "t": "Inicio de la obra",
+          "v": "1896, a cargo del Ferrocarril Central Mexicano"
+        },
+        {
+          "t": "Presupuesto inicial",
+          "v": "1,850,000 pesos en oro"
+        },
+        {
+          "t": "Cantera",
+          "v": "Rosa, traída de El Abra, San Luis Potosí"
+        },
+        {
+          "t": "Restauración",
+          "v": "Terminó el 20 de septiembre de 2026; costó cerca de 30 millones de pesos"
+        }
+      ]
+    },
+    "puente-tampico": {
+      "frase": "Cruza el Pánuco con un claro de 360 metros y deja pasar barcos bajo una calzada a 55 metros sobre el río.",
+      "mira": [
+        "Cada torre sostiene 22 tirantes y todos bajan al camellón, no a las orillas",
+        "Hay un paso para peatones de cada lado de la calzada, junto al barandal amarillo",
+        "Ninguna pila está en medio del río: así los barcos grandes pasan sin estorbo"
+      ],
+      "historia": "Los estudios se hicieron entre 1976 y 1978 y se eligió el cruce conocido como El 106, porque acortaba el puente y se inundaba menos. Al terminarse ganó la primera edición del Premio Internacional Puente de Alcántara, frente a obras de España y Portugal.",
+      "datos": [
+        {
+          "t": "Constructoras",
+          "v": "Cyemsa, Pycsa e ICA"
+        },
+        {
+          "t": "Largo total",
+          "v": "1,543 metros, contando los viaductos de acceso"
+        },
+        {
+          "t": "Tramo de acero",
+          "v": "293.5 metros al centro; el resto del tablero es de concreto"
+        },
+        {
+          "t": "Cimentación",
+          "v": "Cajón elíptico de 75 metros de profundidad en la pila principal"
+        },
+        {
+          "t": "Viento de diseño",
+          "v": "Hasta 250 kilómetros por hora"
+        }
+      ]
+    },
+    "faro-ciudad-madero": {
+      "frase": "Torre de hierro fabricada en Pittsburgh que Porfirio Díaz inauguró el 5 de febrero de 1883.",
+      "mira": [
+        "Siete tramos de columnas de fierro, amarrados con travesaños y tirantes",
+        "El cilindro del centro guarda la escalera que sube al cuarto de servicio y a la luz",
+        "Una torre calada de seis lados, toda pintada de blanco, con linterna y balcón"
+      ],
+      "historia": "En 1875 un grupo de comerciantes pidió al gobierno un faro nuevo para La Barra. La torre se construyó en 1879 en Pittsburgh, bajo la inspección del ingeniero J. Ramón de Ibarrola. Como el terreno era de arena, los puros cimientos costaron 16,500 pesos.",
+      "datos": [
+        {
+          "t": "Escalera",
+          "v": "De caracol, con 209 escalones"
+        },
+        {
+          "t": "Peso",
+          "v": "140 toneladas"
+        },
+        {
+          "t": "Base",
+          "v": "Hexágono de 8.2 metros por lado, sobre pilotes"
+        },
+        {
+          "t": "Señal",
+          "v": "Tres destellos blancos cada 6 segundos"
+        },
+        {
+          "t": "Rareza",
+          "v": "Es el único ejemplar que queda de su diseño"
+        }
+      ]
+    },
+    "espacio-cultural-metropolitano": {
+      "frase": "Eduardo Terrazas lo diseñó junto a la Laguna del Carpintero, y en 2003 devolvió a la ciudad un gran teatro tras medio siglo sin uno.",
+      "mira": [
+        "La torre de techo curvo: guarda el telar, con parrilla a 20 m sobre el escenario",
+        "El portón alto del patio oriente: por ahí entra la escenografía, 3.50 por 5.20 m",
+        "La esquina curva, del lado de la Laguna del Carpintero"
+      ],
+      "historia": "El terreno, en la orilla oriente de la laguna, era un tiradero de escombro y basura lleno de maleza. El proyecto arrancó en 2001. El arquitecto ya había diseñado Cintermex y Expo Tampico, el edificio vecino.",
+      "datos": [
+        {
+          "t": "Teatro principal",
+          "v": "1,154 lugares numerados"
+        },
+        {
+          "t": "Boca de escena",
+          "v": "14 m de ancho por 9 m de alto"
+        },
+        {
+          "t": "Construcción",
+          "v": "De 2001 a 2003"
+        },
+        {
+          "t": "Superficie",
+          "v": "28,000 m²"
+        },
+        {
+          "t": "Adentro",
+          "v": "Dos teatros, galería, museo de la Huasteca, biblioteca y talleres"
+        }
+      ]
+    },
+    "puente-de-las-artes": {
+      "frase": "Cruza a pie la Laguna del Carpintero, del bulevar Fidel Velázquez a la plaza que comparten el METRO y la Expo.",
+      "medida": {
+        "t": "Largo",
+        "v": "Más de 280 m, según el municipio",
+        "corto": "280 m de largo"
+      },
+      "mira": [
+        "El puente se curva en dos sentidos: de lado y hacia arriba, para abrir la vista a la laguna",
+        "Lo sostienen patas de acero en forma de V sobre pilotes de concreto claro",
+        "Bancas, macetones y faroles a lo largo de la duela rojiza"
+      ],
+      "historia": "Sustituyó al antiguo puente de madera, que ya unía el parque con la Expo y el METRO y se empezó a desmontar en octubre de 2020. El nuevo es la pieza central del Parque Laguna del Carpintero.",
+      "datos": [
+        {
+          "t": "Ancho",
+          "v": "8 metros, para pasear y sentarse además de cruzar"
+        },
+        {
+          "t": "Proyecto",
+          "v": "Daniel Jesús Holguera Llerena, del despacho Holler"
+        },
+        {
+          "t": "Apertura",
+          "v": "Marzo de 2021, con la primera etapa del parque"
+        },
+        {
+          "t": "Quién pasa",
+          "v": "Solo peatones"
+        }
+      ]
+    },
+    "rueda-tampico": {
+      "frase": "Gira junto a la laguna con 32 góndolas, y por superstición ninguna lleva el número 13.",
+      "mira": [
+        "Los vinilos de las cabinas: en las reales hay mapaches, jaibas y tortas de la barda",
+        "El disco del centro: una pantalla de 8 metros",
+        "Al girar: la laguna, el puente peatonal y el Espacio Cultural Metropolitano"
+      ],
+      "historia": "En agosto de 2022 la obra llevaba más de tres años y el municipio dio un ultimátum: terminarla antes de septiembre o desmontarla. La empresa explicó que el agua del subsuelo, por la cercanía de la laguna, complicó los cimientos.",
+      "datos": [
+        {
+          "t": "Diámetro",
+          "v": "46 metros"
+        },
+        {
+          "t": "Cimentación",
+          "v": "Más de 1,500 toneladas de acero y concreto sobre 24 pilotes"
+        },
+        {
+          "t": "Profundidad",
+          "v": "Pilotes a 30 metros"
+        },
+        {
+          "t": "Recorrido",
+          "v": "Dos vueltas, unos 20 minutos; caben 4 personas por góndola"
+        },
+        {
+          "t": "Límite de viento",
+          "v": "Se detiene con vientos de 50 km/h"
+        }
+      ]
+    },
+    "piramide-las-flores": {
+      "frase": "Montículo huasteco de tierra, cal y arena, sin piedra: es el único que queda de más de veinte.",
+      "mira": [
+        "La escalinata del poniente: una gran rampa con alfardas que sale del montículo",
+        "La faja gris de abajo es aplanado de cal sobre el núcleo de tierra",
+        "Un corredor da toda la vuelta al montículo, bajo la cubierta metálica"
+      ],
+      "historia": "Gordon Ekholm y Wilfredo Du Solier hicieron aquí las primeras excavaciones científicas en 1941 y 1942. Para entonces las colonias nuevas habían arrasado casi todo el sitio y el montículo quedó en un lote usado como basurero. El INAH lo restauró en 1991 y 1997.",
+      "datos": [
+        {
+          "t": "Horario",
+          "v": "Martes a domingo, de 10:00 a 18:00; último acceso 17:30"
+        },
+        {
+          "t": "Entrada",
+          "v": "Gratuita"
+        },
+        {
+          "t": "Base",
+          "v": "36 metros de diámetro"
+        },
+        {
+          "t": "Por dentro",
+          "v": "26 pisos de argamasa y cinco construcciones más antiguas"
+        },
+        {
+          "t": "Escalinatas",
+          "v": "Vestigios de once, de distintas épocas"
+        }
+      ]
+    },
+    "estadio-tamaulipas": {
+      "frase": "La frontera entre Tampico y Ciudad Madero cruza justo por la media cancha.",
+      "mira": [
+        "Los palcos del lado poniente: nacieron con dos pisos y los demás se añadieron después",
+        "El techito blanco junto al extremo norte de los palcos: ahí se anunció una terraza en 2022"
+      ],
+      "historia": "Lo estrenó el 30 de abril de 1966 un combinado de los equipos locales, entre ellos el Tampico y el Ciudad Madero, que jugó contra el Mónaco de Francia.",
+      "datos": [
+        {
+          "t": "Lugares",
+          "v": "19,668; al abrir eran 30,000, sin butacas"
+        },
+        {
+          "t": "Constructora",
+          "v": "ARVA"
+        },
+        {
+          "t": "Obra",
+          "v": "15 meses, de enero de 1965 a abril de 1966"
+        },
+        {
+          "t": "Cancha",
+          "v": "105 por 68 metros"
+        },
+        {
+          "t": "Dueño",
+          "v": "Sección 1 del sindicato petrolero"
+        }
+      ]
+    },
+    "edificio-la-luz": {
+      "frase": "Sede de la compañía de luz y tranvías; fue el primer edificio del puerto con armazón de hierro.",
+      "mira": [
+        "Forma semicircular y ventanas que el municipio compara con el Coliseo de Roma",
+        "Los portales de la planta baja: a finales de los 80 eran locales comerciales",
+        "Tuvo cinco niveles al inicio; en los noventa se le agregó uno más"
+      ],
+      "historia": "La compañía compró los tranvías de mulas y la planta de luz, y luego operó tranvías eléctricos. Más tarde el edificio tuvo oficinas del IMSS, comercios y una estación de radio. En los noventa pasó a la Secretaría de Hacienda.",
+      "datos": [
+        {
+          "t": "Primera dueña",
+          "v": "Compañía Eléctrica de Luz, Fuerza y Tracción, de capital británico"
+        },
+        {
+          "t": "Armazón",
+          "v": "Comprado en Inglaterra a la London Wolver Hampton Company"
+        },
+        {
+          "t": "Terreno",
+          "v": "Ganado al río Tamesí"
+        },
+        {
+          "t": "Otra fecha",
+          "v": "El municipio lo ubica al principiar los años 1920"
+        },
+        {
+          "t": "Uso actual",
+          "v": "Oficinas del Sistema de Administración Tributaria"
+        }
+      ]
+    },
+    "palacio-municipal": {
+      "frase": "Dos ciclones en septiembre de 1933 suspendieron su inauguración.",
+      "mira": [
+        "La campana del balcón central: réplica de la de Dolores, donada en 1965",
+        "El escudo de Tampico sobre la puerta de en medio",
+        "Las puertas de hierro del pórtico: son las originales de la obra"
+      ],
+      "historia": "Desde 1826 el Ayuntamiento despachó en las Casas Consistoriales. En 1925 se hizo un palacio en Colón y Carranza, hoy edificio del DIF, que pronto quedó chico. El actual se planeó para llenar toda la manzana, hasta 20 de Noviembre, pero no se completó.",
+      "datos": [
+        {
+          "t": "Arquitecto",
+          "v": "Enrique Canseco, autor también del bajorrelieve de la Sala de Cabildos"
+        },
+        {
+          "t": "Fachada",
+          "v": "Tres niveles de cantera gris, estilo neoclásico"
+        },
+        {
+          "t": "Escalinata",
+          "v": "De granito rojo, por la calle Cristóbal Colón"
+        },
+        {
+          "t": "Mural más grande",
+          "v": "El hombre y la mujer, de Carlos Sens Rendón: 174 m² en dos niveles"
+        },
+        {
+          "t": "Uso",
+          "v": "Oficinas del Ayuntamiento y biblioteca de la ciudad"
+        }
+      ]
+    },
+    "estacion-ferrocarril": {
+      "frase": "Reemplazó a la estación que arrasó el huracán de 1933; su último tren de pasajeros salió en junio de 1993.",
+      "mira": [
+        "Los faroles de pared, las tejas y la herrería, de tipo californiano",
+        "El andén techado hacia el oriente; el conjunto tuvo 3 andenes y 6 vías"
+      ],
+      "historia": "La primera estación abrió el 17 de abril de 1890. Milenio atribuye su pérdida a un incendio y otras fuentes al huracán de 1933. Mientras se levantaba la nueva, los trenes llegaban y salían de una casita de madera.",
+      "datos": [
+        {
+          "t": "Arquitecto",
+          "v": "Carlos Greenham, proyecto de 1934"
+        },
+        {
+          "t": "Ruta",
+          "v": "Chicalote, San Luis, Tampico (línea L)"
+        },
+        {
+          "t": "Destinos",
+          "v": "Monterrey, San Luis Potosí y Magozal"
+        },
+        {
+          "t": "Costo",
+          "v": "Más de medio millón de pesos de la época"
+        },
+        {
+          "t": "Registro INAH",
+          "v": "280380010130"
+        }
+      ]
+    },
+    "iest-anahuac": {
+      "frase": "La universidad nació en 1974 y da clases en este campus desde septiembre de 1984.",
+      "nota": "Los edificios siguen fotos de 2022 a 2025, una foto aérea anterior a 2018 y alturas de satélite de 2023, con un margen de 2 a 3 metros. El techo curvo junto al gimnasio, los interiores, las partes traseras, el mobiliario y los autos son aproximados. No se dibujan el escudo ni la letra de la universidad, ni los paneles solares anunciados en 2024, porque no encontré dónde quedaron. El atlas no tiene relación con la universidad.",
+      "mira": [
+        "El edificio principal de concreto, con su cilindro en la esquina, el arco de ladrillo de la entrada y las jardineras de la explanada, como en agosto de 2024",
+        "El techo de vidrio sobre el que era el jardín interior de la biblioteca, hoy Networking Center",
+        "Ciencias de la Salud, con sus fajas azul gris, y el auditorio blanco junto a la plaza de sombrillas, como en septiembre de 2025"
+      ],
+      "historia": "La universidad se fundó el 9 de septiembre de 1974. La primera piedra de este campus se puso en noviembre de 1983.",
+      "datos": [
+        {
+          "t": "Dirección",
+          "v": "Av. Dr. Burton E. Grossman 501 Poniente, Altamira"
+        },
+        {
+          "t": "Ciencias de la Salud",
+          "v": "Primera etapa en diciembre de 2014, con 18 salones y más de 5,000 m²"
+        },
+        {
+          "t": "Auditorio",
+          "v": "Mtro. David Gómez, inaugurado en abril de 2019"
+        },
+        {
+          "t": "Lo más nuevo",
+          "v": "Networking Center, abierto el 5 de septiembre de 2025"
+        }
+      ]
+    },
+    "uat-centro-sur": {
+      "frase": "La Biblioteca Central, con su escalinata sobre el arco, abrió en octubre de 2006 y es la pieza más reconocible del campus.",
+      "nota": "La Biblioteca, Derecho, Ingeniería, Comercio, el edificio del mural, Enfermería, Odontología y el Gimnasio Multidisciplinario siguen fotos, varias sin fecha. Las plantas salen de mapas abiertos y las alturas, de satélite de 2023, con un margen de 2 a 4 metros. Lo demás repite el estilo de su facultad y es aproximado: fachadas traseras, Gimnasio Olímpico, Centro de Excelencia, guardería, accesos, cajones y autos. El lugar de la preparatoria se dedujo, no lo encontré escrito. Los murales se sugieren con colores, sin copiar la obra, y no se dibuja el escudo. El atlas no tiene relación con la universidad.",
+      "mira": [
+        "La Biblioteca: escalones rojos que suben por el arco, el volumen rojo de la entrada y las tabletas de la cara sur, como en una foto publicada en marzo de 2025",
+        "La plaza redonda de Ingeniería, con su murete naranja y las velas de sombra, como en una foto subida en febrero de 2026",
+        "Comercio y Administración, con sus marcos rojos sobre columnas y el cuerpo de vidrio"
+      ],
+      "historia": "La UAT se fundó el 30 de octubre de 1950. La Facultad de Ingeniería abrió cursos el 22 de noviembre de 1956.",
+      "datos": [
+        {
+          "t": "Biblioteca Central",
+          "v": "7,925 m² construidos, para mil lectores a la vez"
+        },
+        {
+          "t": "Visitas a la Biblioteca",
+          "v": "86,576 en 2025"
+        },
+        {
+          "t": "Lo más nuevo",
+          "v": "Preparatoria UAT Tampico, en clases desde el 17 de agosto de 2026 donde estaba el Laboratorio Experimental de Ingeniería"
+        },
+        {
+          "t": "Obras de 2026",
+          "v": "Edificio E de Odontología terminado"
+        }
+      ]
+    }
+  }
+}

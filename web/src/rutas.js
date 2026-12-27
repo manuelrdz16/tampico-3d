@@ -2,18 +2,15 @@
 import { json } from './datos.js';
 import { icono } from './iconos.js';
 import { plano } from './buscar.js';
+import { t, raw, getIntlLocale } from './i18n/index.js';
+
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const TIPOS = { b: ['Autobús o microbús', '#0f7c8a', '#4fb7a6'], a: ['Carro de ruta', '#c2410c', '#ee9a3c'], v: ['Van o combi', '#7c3aed', '#c084e8'] };
+export const tipoRuta = k => t(`routes.types.${k}`);
 export const RED = [[1, '#8fc3c4', '1'], [3, '#3f9aa3', '3'], [6, '#f0a23a', '6'], [10, '#e4572e', '10'], [18, '#8e1f3f', '18 o más']];
-const NIVEL = {
-  1: ['Levantada en campo', 'Recorrido levantado a bordo por el estudio estatal de transporte de 2022.'],
-  2: ['Itinerario oficial de 2011', 'Trazada calle por calle con el itinerario del Periódico Oficial de 2011. Su largo coincide con el del padrón de 2012.'],
-  3: ['Trazo aproximado', 'Sale del itinerario oficial de 2011, pero algunas calles ya no se llaman igual y hay tramos deducidos.'],
-  0: ['Sin trazo', 'El itinerario publicado no alcanza para ubicarla en las calles de hoy. Solo se muestran sus terminales.'],
-};
 const FUENTES = { estudio: 'https://finanzas.tamaulipas.gob.mx/uploads/2026/proyecto-analisis-costo-beneficio/01/ACB_SIT_Publico_ZCTMA.pdf', itinerario: 'http://po.tamaulipas.gob.mx/wp-content/uploads/2018/10/cxxxvi-132-031111F-ANEXO-MATAMOROS.pdf', concesion: 'http://po.tamaulipas.gob.mx/wp-content/uploads/2026/05/cli-55-070526-ANEXO-1.pdf' };
 // Cambios de 2026 que la prensa publicó y que el trazo no incluye
-const CAMBIOS = { 24: ['Desde el 25 de abril de 2026 va por avenida Las Torres y el nuevo hospital del ISSSTE. El trazo es anterior.', 'https://www.milenio.com/comunidad/rutas-transporte-publico-cambiaron-recorrido-tampico'], 38: ['Desde mayo de 2026 llega al nuevo hospital del ISSSTE por avenida Las Torres. El trazo es anterior.', 'https://www.milenio.com/comunidad/ruta-circuito-norte-llegara-issste-tampico-ruta'], 26: ['En abril de 2026 se anunció un cambio en su recorrido. El trazo es anterior.', 'https://expreso.press/2026/04/28/modificacion-de-rutas-podria-ser-programa-piloto-comision-de-movilidad'] };
+const CAMBIOS_URL = { 24: 'https://www.milenio.com/comunidad/rutas-transporte-publico-cambiaron-recorrido-tampico', 38: 'https://www.milenio.com/comunidad/ruta-circuito-norte-llegara-issste-tampico-ruta', 26: 'https://expreso.press/2026/04/28/modificacion-de-rutas-podria-ser-programa-piloto-comision-de-movilidad' };
 const abre = a => { if (!a?.length) return null; let x = a[0], y = a[1]; const r = [[x / 1e5, y / 1e5]]; for (let i = 2; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; r.push([x / 1e5, y / 1e5]); } return r; };
 const capa = f => ({ type: 'FeatureCollection', features: f });
 const ancho = (...p) => ['interpolate', ['exponential', 1.5], ['zoom'], ...p];
@@ -48,8 +45,8 @@ export class Rutas {
   elegir(n, ver = 'iv') {
     const r = n == null ? null : this.por?.get(String(n)); this.activa = r ?? null; if (!this.l) return null; const m = this.mapa, F = [];
     if (r?.ida) {
-      const i = abre(r.ida), v = abre(r.vta), x = extremos(r), linea = (c, t) => F.push({ type: 'Feature', properties: { t, o: 1 }, geometry: { type: 'LineString', coordinates: c } }), punta = (c, l, n, t) => F.push({ type: 'Feature', properties: { t, l, ...(n ? { n } : {}) }, geometry: { type: 'Point', coordinates: c } });
-      if (v && ver.includes('v')) linea(v, r.tipo + '2'); if (!v || ver.includes('i')) linea(i, r.tipo); if (v) { punta(i.at(-1), 'B', x.nb, r.tipo); punta(i[0], 'A', x.na, r.tipo); } else punta(i[0], 'A', 'Salida y regreso', r.tipo);
+      const i = abre(r.ida), v = abre(r.vta), x = extremos(r), linea = (c, tType) => F.push({ type: 'Feature', properties: { t: tType, o: 1 }, geometry: { type: 'LineString', coordinates: c } }), punta = (c, l, nom, tType) => F.push({ type: 'Feature', properties: { t: tType, l, ...(nom ? { n: nom } : {}) }, geometry: { type: 'Point', coordinates: c } });
+      if (v && ver.includes('v')) linea(v, r.tipo + '2'); if (!v || ver.includes('i')) linea(i, r.tipo); if (v) { punta(i.at(-1), 'B', x.nb, r.tipo); punta(i[0], 'A', x.na, r.tipo); } else punta(i[0], 'A', t('routes.loopLabel'), r.tipo);
     }
     m.getSource('ruta').setData(capa(F)); this.alDibujar?.(F.filter(f => f.properties.o).map(f => ({ c: f.geometry.coordinates, color: TIPOS[r.tipo][f.properties.t.length] }))); m.setPaintProperty('rutas-red', 'line-opacity', F.length ? .13 : .92); return this.caja(n);
   }
@@ -62,14 +59,22 @@ export class Rutas {
 }
 function flecha() { const c = document.createElement('canvas'); c.width = c.height = 40; const g = c.getContext('2d'); g.strokeStyle = '#fffdf6'; g.lineWidth = 6; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(14, 9); g.lineTo(26, 20); g.lineTo(14, 31); g.stroke(); return g.getImageData(0, 0, 40, 40); }
 /** Colonia o lugar de una terminal: lo que va entre paréntesis, sin "Col." */
-const corta = t => { if (!t) return ''; const m = /\(([^)]*)/.exec(t); return (m ? m[1].replace(/^\s*(col[.,]?|colonia|frac\.?|fracc\.?|fraccionamiento)\s+/i, '').replace(/^de las /i, 'Las ') : t).trim(); };
+const corta = txt => { if (!txt) return ''; const m = /\(([^)]*)/.exec(txt); return (m ? m[1].replace(/^\s*(col[.,]?|colonia|frac\.?|fracc\.?|fraccionamiento)\s+/i, '').replace(/^de las /i, 'Las ') : txt).trim(); };
 // En estas tres, el lugar escrito no concuerda con el extremo del trazo: no se le pone nombre
 const DUDA = new Set(['21', '35', '91']);
 /** Nombres de los dos extremos. a, b para leer; na, nb para el mapa (vacíos si no se sabe) */
-export function extremos(r) { const d = DUDA.has(String(r.n)), na = d ? '' : corta(r.t1), nb = d || r.t2 === r.t1 ? '' : corta(r.t2); return { vuelta: !!r.vta, a: na ? (na === nb ? 'el punto A' : na) : 'el punto A', b: nb && nb !== na ? nb : 'el punto B', na, nb }; }
-export const renglon = r => `<li><button type="button" data-ruta="${r.n}"><span class="num-ruta" style="background:${TIPOS[r.tipo][1]}">${r.n}</span><span><b>${esc(r.nombre)}</b><small>${TIPOS[r.tipo][0]}${r.nivel ? '' : '. Sin trazo'}${r.nivel === 3 ? '. Aproximada' : ''}</small></span></button></li>`;
-const liga = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+export function extremos(r) { const d = DUDA.has(String(r.n)), na = d ? '' : corta(r.t1), nb = d || r.t2 === r.t1 ? '' : corta(r.t2); const pA = t('routes.pointA'), pB = t('routes.pointB'); return { vuelta: !!r.vta, a: na ? (na === nb ? pA : na) : pA, b: nb && nb !== na ? nb : pB, na, nb }; }
+export const renglon = r => `<li><button type="button" data-ruta="${r.n}"><span class="num-ruta" style="background:${TIPOS[r.tipo][1]}">${r.n}</span><span><b>${esc(r.nombre)}</b><small>${esc(tipoRuta(r.tipo))}${r.nivel ? '' : esc(t('routes.noTraceSuffix'))}${r.nivel === 3 ? esc(t('routes.approxSuffix')) : ''}</small></span></button></li>`;
+const liga = (u, txt) => `<a href="${u}" target="_blank" rel="noopener">${esc(txt)}</a>`;
 export function detalleRuta(r) {
-  const [t, x] = NIVEL[r.nivel], c = CAMBIOS[r.n];
-  return `${c ? `<p class="aviso-ruta"><b>Cambió.</b> ${c[0]} ${liga(c[1], 'Nota de prensa')}</p>` : ''}<dl class="datos"><dt>Servicio</dt><dd>${TIPOS[r.tipo][0]}</dd>${r.km ? `<dt>${r.parte ? 'Dentro del mapa' : 'Ida y vuelta'}</dt><dd>${r.km.toLocaleString('es-MX', { maximumFractionDigits: 0 })} km</dd>` : ''}${r.t1 ? `<dt>Terminal</dt><dd>${esc(r.t1)}</dd>` : ''}${r.t2 && r.t2 !== r.t1 ? `<dt>Otra terminal</dt><dd>${esc(r.t2)}</dd>` : ''}<dt>Trazo</dt><dd>${t}</dd></dl><p class="nota">${x} Tiene concesiones en el listado estatal de mayo de 2026. No incluye horarios, paradas ni tarifa.</p><p class="nota" style="margin-top:4px">Fuentes: ${r.nivel === 1 ? liga(FUENTES.estudio, 'Estudio de 2022') : liga(FUENTES.itinerario, 'Itinerarios de 2011')} y ${liga(FUENTES.concesion, 'listado de 2026')}.</p>`;
+  const [tituloNivel, descNivel] = raw(`routes.levels.${r.nivel}`) ?? ['', ''];
+  const cUrl = CAMBIOS_URL[r.n];
+  const cText = cUrl ? raw(`routes.changes.${r.n}`) : null;
+  const srcLink = r.nivel === 1 ? liga(FUENTES.estudio, t('routes.study2022')) : liga(FUENTES.itinerario, t('routes.itineraries2011'));
+  const concLink = liga(FUENTES.concesion, t('routes.list2026'));
+  return `${cText ? `<p class="aviso-ruta"><b>${esc(t('routes.changedLabel'))}</b> ${esc(cText)} ${liga(cUrl, t('routes.pressNote'))}</p>` : ''}`
+    + `<dl class="datos"><dt>${esc(t('routes.service'))}</dt><dd>${esc(tipoRuta(r.tipo))}</dd>${r.km ? `<dt>${esc(r.parte ? t('routes.insideMap') : t('routes.roundTrip'))}</dt><dd>${r.km.toLocaleString(getIntlLocale(), { maximumFractionDigits: 0 })} km</dd>` : ''}${r.t1 ? `<dt>${esc(t('routes.terminal'))}</dt><dd>${esc(r.t1)}</dd>` : ''}${r.t2 && r.t2 !== r.t1 ? `<dt>${esc(t('routes.otherTerminal'))}</dt><dd>${esc(r.t2)}</dd>` : ''}<dt>${esc(t('routes.trace'))}</dt><dd>${esc(tituloNivel)}</dd></dl>`
+    + `<p class="nota">${esc(descNivel)} ${esc(t('routes.concessionNote'))}</p>`
+    + `<p class="nota" style="margin-top:4px">${t('routes.sourcesLine', { src: srcLink, concesion: concLink })}</p>`;
 }
+void icono;

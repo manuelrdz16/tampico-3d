@@ -1,33 +1,54 @@
 // Texto del cuadro "Acerca de".
-export const ACERCA = `
-<p>Tampico 3D es un atlas abierto de Tampico, Ciudad Madero, Altamira y la orilla norte de Veracruz. Forma parte de la idea de <a href="https://github.com/CoyStan/mexico-3d" target="_blank" rel="noopener">México 3D</a>, donde cada ciudad publica su propio mapa.</p>
-<h3>Qué es dato</h3>
-<ul><li>La huella de cada edificio, el relieve, la orilla del agua, las calles y los nombres.</li><li>La altura, con su origen: medida en OpenStreetMap, estimada por satélite o supuesta. Toca un edificio para verlo.</li><li>La posición del sol a cada hora y fecha.</li><li>Los nombres de comercios, escuelas, hospitales y oficinas: 1,280 lugares con su fuente y su fecha en la ficha. Se eligieron de datos abiertos de diciembre de 2026 y 123 de los más conocidos se cotejaron con otra fuente. Algunos ya se movieron o cerraron, y faltan muchos: por ejemplo, más de la mitad de los OXXO. Las colonias son puntos aproximados, no límites.</li><li>La planta de las escolleras, su corona de 10 metros, su altura de 5.2 y 4 metros y sus tres balizas, con el color y el ritmo de su luz: autoridad portuaria de Tampico y Cuaderno de Faros de la Marina, 2026.</li><li>Las pistas del aeropuerto. La principal mide 2,550 metros.</li></ul>
-<h3>Qué es dibujo</h3>
-<ul><li>Colores, ventanas, puertas, toldos, tinacos y luces de noche. No describen al edificio real. Los cuartos y las tiendas que se alcanzan a ver detrás de los vidrios son inventados.</li><li>El material de muros, techos y calles, y los patios junto a las casas. Dónde hay pasto o tierra sale de la imagen de satélite, con detalle de 10 metros; lo más fino es dibujo.</li><li>La especie de los árboles. Su lugar y altura vienen de un mapa satelital.</li><li>Las olas, el cielo y las nubes. La dirección del viento es una de tres situaciones típicas.</li><li><b>Los barcos, las lanchas y los aviones son simulados.</b> No son posiciones reales ni horarios de nadie. Los barcos siguen el canal del río y los aviones usan la pista verdadera, pero cuántos pasan, a dónde van y sus colores son inventados. Pasan más seguido que en la vida real.</li><li>En las escolleras, el lugar de cada piedra y cada cubo, la gente, los puestos y los mapaches. El marciano de Miramar es una versión sencilla.</li><li>El auto y la lancha. Las calles y las orillas por donde pasan son dato, pero sentidos viales, semáforos, tránsito y profundidad no están. No sirve para manejar ni para navegar de verdad.</li><li>La altura, las pilas y los barandales de los puentes chicos. Por dónde cruzan sí es dato.</li><li>Los monumentos se modelaron a mano con fotos y medidas públicas. Si dice "aprox.", la altura es estimada.</li></ul>
-<h3>Tiendas y plazas</h3>
-<p>Los modelos de tiendas, farmacias, gasolineras y plazas son aproximados. Su lugar viene de datos abiertos: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>, versión 2026-12-16, con registros de Meta, Microsoft, Foursquare, AllThePlaces y PinMeTo (CDLA Permissive 2.0, CC0 y Apache 2.0), revisados con las páginas de las cadenas. El frente de Altama y el Liverpool de Hidalgo siguen fotos de referencia; los demás son genéricos. En las tiendas grandes la planta es la real y los pasillos del estacionamiento son los de OpenStreetMap. En las chicas se eligió la huella más probable junto al punto, así que puede ser la de al lado. Fachadas, entradas, colores, alturas de letreros, cajones y autos son dibujo, y faltan tiendas. Los nombres son de sus dueños y van en letra común, sin logotipos. El atlas no tiene relación con las marcas.</p>
-<h3>Campus del IEST Anáhuac</h3>
-<p>La forma de los edificios sale de una foto aérea anterior a 2018 y de alturas de satélite de 2023, con un margen de 2 a 3 metros. El edificio principal, su explanada, Ciencias de la Salud y el auditorio siguen fotos de la universidad de 2022 a 2025, usadas solo para mirar. El techo curvo junto al gimnasio, los edificios bajos hechos desde 2017, las partes traseras y los autos son aproximados. El atlas no tiene relación con la universidad.</p>
-<h3>Campus Sur de la UAT</h3>
-<p>Las plantas salen de mapas abiertos y las alturas, de satélite de 2023, con un margen de 2 a 4 metros. La Biblioteca Central, el edificio del mural, Derecho, Ingeniería, Comercio, Enfermería, Odontología y el Gimnasio Multidisciplinario siguen fotos, varias sin fecha, usadas solo para mirar. Los demás edificios, los accesos, los cajones y los autos son aproximados, y el lugar de la preparatoria nueva se dedujo. El atlas no tiene relación con la universidad.</p>
-<h3>Cómo moverse</h3>
-<ul><li>En el teléfono: un dedo mueve, dos dedos acercan, giran e inclinan.</li><li>Con ratón: arrastra para mover, usa la rueda para acercar y arrastra con el botón derecho para girar e inclinar. En el panel táctil, desliza con dos dedos para acercar y arrastra con Control para girar.</li><li>Con teclado, después de tocar el mapa: flechas para mover, más y menos para acercar, Mayúsculas y flechas para girar.</li></ul>
-<h3>Lo que no es</h3>
-<p>No sirve para calcular inundaciones ni para construir. El relieve abierto tiene errores de varios metros y esta ciudad es muy baja.</p>
-<h3>Fuentes y licencias</h3>
-<ul>
-<li>Calles, nombres, uso y parte de los edificios: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, ODbL.</li>
-<li>Edificios y lugares: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a>, versión 2026-12-16, ODbL y CDLA Permissive 2.0.</li>
-<li>Comercios y servicios: Overture Maps, con datos de Meta, Microsoft, Foursquare y <a href="https://www.alltheplaces.xyz" target="_blank" rel="noopener">AllThePlaces</a>, y OpenStreetMap. Direcciones cotejadas con páginas de cada cadena, IMSS, Secretaría de Salud, Sistema de Información Cultural y la guía turística de Tampico 2026. Los nombres son de sus dueños; aquí solo sirven para ubicarse.</li>
-<li>Altura y año de los edificios: <a href="https://sites.research.google/gr/open-buildings/temporal/" target="_blank" rel="noopener">Google Open Buildings 2.5D Temporal</a>, CC BY 4.0.</li>
-<li>Relieve: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por la Unión Europea y la ESA.</li>
-<li>Imagen de satélite y color del agua: contiene datos modificados de Copernicus Sentinel-2.</li>
-<li>Agua 1984 a 2021: JRC Global Surface Water, Comisión Europea.</li>
-<li>Cobertura del suelo: © ESA WorldCover 2021, CC BY 4.0.</li>
-<li>Población y altura de los árboles: Meta y World Resources Institute, CC BY 4.0.</li>
-<li>Rutas de transporte: itinerarios del <a href="http://po.tamaulipas.gob.mx/wp-content/uploads/2018/10/cxxxvi-132-031111F-ANEXO-MATAMOROS.pdf" target="_blank" rel="noopener">Periódico Oficial de Tamaulipas, 3 de noviembre de 2011</a>, recorridos de 26 rutas del <a href="https://finanzas.tamaulipas.gob.mx/uploads/2026/proyecto-analisis-costo-beneficio/01/ACB_SIT_Publico_ZCTMA.pdf" target="_blank" rel="noopener">estudio estatal de 2022</a>, terminales de <a href="https://www.tamaulipas.gob.mx/datosabiertos/datos_abiertos/ruta-de-transporte-publico-en-tamaulipas" target="_blank" rel="noopener">datos abiertos de 2020</a> (Libre Uso MX) y concesiones de mayo de 2026. El trazo sobre las calles es nuestro.</li>
-<li>Cifras: INEGI, SEMAR, CAPUFE e INAH, citadas en cada tarjeta. Escolleras: ASIPONA Tampico, julio de 2026. Balizas: Secretaría de Marina, agosto de 2026. Pista: OMA.</li>
-</ul>
-<h3>Programa</h3>
-<p>Código abierto con licencia MIT, escrito desde cero con MapLibre GL JS, Three.js y PMTiles. Los modelos de los monumentos usan CC BY 4.0. Tipografías Figtree y Bricolage Grotesque, SIL Open Font License. Todo se sirve desde este mismo sitio.</p>`;
+import { t, raw, rich } from './i18n/index.js';
+
+const LINKS = {
+  intro: { a1: 'https://github.com/CoyStan/mexico-3d' },
+  stores: { a1: 'https://overturemaps.org' },
+  sources: [
+    { a1: 'https://www.openstreetmap.org/copyright' },
+    { a1: 'https://overturemaps.org' },
+    { a1: 'https://www.alltheplaces.xyz' },
+    { a1: 'https://sites.research.google/gr/open-buildings/temporal/' },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+      a1: 'http://po.tamaulipas.gob.mx/wp-content/uploads/2018/10/cxxxvi-132-031111F-ANEXO-MATAMOROS.pdf',
+      a2: 'https://finanzas.tamaulipas.gob.mx/uploads/2026/proyecto-analisis-costo-beneficio/01/ACB_SIT_Publico_ZCTMA.pdf',
+      a3: 'https://www.tamaulipas.gob.mx/datosabiertos/datos_abiertos/ruta-de-transporte-publico-en-tamaulipas',
+    },
+    {},
+  ],
+};
+
+const list = (prefix, count, linkList) =>
+  `<ul>${Array.from({ length: count }, (_, i) => `<li>${rich(`${prefix}.${i}`, linkList?.[i] ?? {})}</li>`).join('')}</ul>`;
+
+export function acercaHtml() {
+  const dataCount = raw('about.dataItems')?.length ?? 0;
+  const drawCount = raw('about.drawingItems')?.length ?? 0;
+  const moveCount = raw('about.moveItems')?.length ?? 0;
+  const srcCount = raw('about.sourcesItems')?.length ?? 0;
+  return `
+<p>${rich('about.intro', LINKS.intro)}</p>
+<h3>${t('about.dataTitle')}</h3>
+${list('about.dataItems', dataCount)}
+<h3>${t('about.drawingTitle')}</h3>
+${list('about.drawingItems', drawCount)}
+<h3>${t('about.storesTitle')}</h3>
+<p>${rich('about.storesBody', LINKS.stores)}</p>
+<h3>${t('about.iestTitle')}</h3>
+<p>${rich('about.iestBody')}</p>
+<h3>${t('about.uatTitle')}</h3>
+<p>${rich('about.uatBody')}</p>
+<h3>${t('about.moveTitle')}</h3>
+${list('about.moveItems', moveCount)}
+<h3>${t('about.notTitle')}</h3>
+<p>${rich('about.notBody')}</p>
+<h3>${t('about.sourcesTitle')}</h3>
+${list('about.sourcesItems', srcCount, LINKS.sources)}
+<h3>${t('about.programTitle')}</h3>
+<p>${rich('about.programBody')}</p>`;
+}

@@ -1,0 +1,1168 @@
+{
+  "meta": {
+    "title": "Tampico 3D. Nopa altepetl tlen eltok tlatlajko tlen nopa ueyatl, nopa lagunas uan nopa Golfo",
+    "description": "Atlas 3D tlen tlapojtok tlen Tampico, Ciudad Madero uan Altamira: kalmej, tlaixkopinkayomej tlen tlali, atl uan monumentos ika tlapoualistli tlen tlapojtok.",
+    "mapAria": "3D mapa tlen Tampico",
+    "subtitle": "Nopa altepetl tlen eltok tlatlajko tlen nopa ueyatl, nopa lagunas uan nopa Golfo",
+    "toolsAria": "Tepostlatkil",
+    "controlsAria": "Tlanauatili tlen mapa",
+    "creditsButton": "Tlajtoli tlen: OpenStreetMap, Overture, Google, Copernicus uan sekinok",
+    "loading": "Ki tlaliliaj nopa mapa tlen altepetl",
+    "webglError": "Nopa mapa axuelki kitlapojkej. Xikita tla mo tlatemoli ki paleuia WebGL 2.",
+    "langSwitcherAria": "Tlajtoli"
+  },
+  "months": [
+    "ene",
+    "feb",
+    "mar",
+    "abr",
+    "may",
+    "jun",
+    "jul",
+    "ago",
+    "sep",
+    "oct",
+    "nov",
+    "dic"
+  ],
+  "monthsDot": [
+    "ene.",
+    "feb.",
+    "mar.",
+    "abr.",
+    "may.",
+    "jun.",
+    "jul.",
+    "ago.",
+    "sep.",
+    "oct.",
+    "nov.",
+    "dic."
+  ],
+  "tools": {
+    "buscar": "Xijtemo",
+    "lugares": "Miekaan",
+    "capas": "Capas",
+    "manejar": "Note yakana",
+    "recorrido": "Oktipa",
+    "luz": "Tlauili uan atl",
+    "cifras": "Números",
+    "acerca": "Tlen tlachke"
+  },
+  "controls": {
+    "zoomIn": "Zoom +",
+    "zoomOut": "Zoom −",
+    "north": "Xijtlali nopa mapa ika norte tlakpak.",
+    "satellite": "Iixkopinkayo tlen satélite",
+    "share": "Xijxelo ni tlachialistli",
+    "time": "Xijpatla nopa hora"
+  },
+  "common": {
+    "close": "Xijtsakua",
+    "source": "Fuente",
+    "approx": "kanaj.",
+    "noData": "Ax onka datos",
+    "before2016": "2016 o achtoui",
+    "dateFmt": "{day} {month}",
+    "monthYearFmt": "{month} {year}"
+  },
+  "wind": {
+    "brisa": {
+      "name": "ajakatl tlen tzopelik",
+      "desc": "Ajkatl tlen uala ika ikisayan tonati uan ika sureste nechka nochi xiuitl."
+    },
+    "norte": {
+      "name": "Ayamiktlan",
+      "desc": "Ixpan ajakatl tlen tlaseseya: chikawak ajakatl uan olas ipan nopa Golfo."
+    },
+    "calma": {
+      "name": "Seseuili",
+      "desc": "Ax onka ajakatl. Nopa atl quiixnextia nopa altepetl."
+    }
+  },
+  "quality": {
+    "auto": "Auto",
+    "alta": "Uejkapantik",
+    "media": "Tlen tkajko elij",
+    "ligera": "Ligera",
+    "note": "Ipan Auto, nopa mapa san mosentlalis ipan mocelular o ipan mocomputadora. Xijtlapejpeni Ligera tla nopa mapa amo uejkaua o tla mo teléfono tlatotonia."
+  },
+  "groups": {
+    "comer": "Tlakualistli",
+    "compras": "Tlakouani",
+    "salud": "Chikaulistli",
+    "escuelas": "Tlamachtiloyan",
+    "gasolina": "Gasolina",
+    "bancos": "Bancos uan tlanauatili tlen tekiuajyotl",
+    "hoteles": "Hoteles",
+    "mas": "Parques, cultura uan sekinok tlamantli"
+  },
+  "uses": [
+    "Ax onka datos",
+    "Kali",
+    "Tlasemananki",
+    "Industria",
+    "Temachtiloyan",
+    "Chikaulistli",
+    "Teotia",
+    "Oficinas tlen gobierno uan espacios culturales",
+    "Axiuayani",
+    "tanque",
+    "Amatlakuilolan"
+  ],
+  "siteTypes": {
+    "plaza": "Ueyitlanamakatia",
+    "super": "Supermercado",
+    "depto": "Tienda departamental",
+    "mercado": "Tiankistli",
+    "casa": "Tiankis tlen tlamantli uan tepostli",
+    "tienda": "Oxxo-tipo tiankistli",
+    "comercio": "Tlasemananki",
+    "farmacia": "Farmacia",
+    "hospital": "Kokoxkali",
+    "clinica": "Clínica o centro de salud",
+    "uni": "Ueyitlamachtiyoli",
+    "escuela": "Tlamachtiloya",
+    "gasolina": "Gasolinera",
+    "banco": "Tominkali",
+    "gobierno": "Oficina pública",
+    "hotel": "Axiuayani",
+    "comida": "Kalitlakualnamakake",
+    "cafe": "Café",
+    "parque": "Parque, plaza o playa",
+    "cultura": "Centros culturales uan tlanechikoli",
+    "cine": "Cine",
+    "deporte": "Deporte",
+    "templo": "Teokali",
+    "terminal": "Terminal de autobuses",
+    "aero": "Ejelkixoayan",
+    "panteon": "Panteón",
+    "industria": "Puerto uan industria"
+  },
+  "placeTypes": {
+    "monumento": "Monumento",
+    "municipio": "Municipio",
+    "agua": "Atl",
+    "laguna": "Laguna",
+    "colonia": "Colonia",
+    "localidad": "Altepetl o pilaltepetsi",
+    "parque": "Kenke",
+    "plaza": "Plaza",
+    "lugar": "Kampeka",
+    "industria": "Industria",
+    "deporte": "Deporte",
+    "escuela": "Tlamachtiloya",
+    "hospital": "Kokoxkali",
+    "puerto": "Akalkixoayan",
+    "comercio": "Tlasemananki",
+    "playa": "Xaltentli",
+    "aeropuerto": "Ejelkixoayan",
+    "calle": "Ojtli",
+    "cultura": "Ueuetlajtoli"
+  },
+  "search": {
+    "title": "Xijtemo",
+    "label": "Tiankis, tepajtiloyan, escuela, barrio, calle o monumento",
+    "routeTitle": "Ojtli {n}",
+    "distance": "A {dist}",
+    "empty": "Ax onka tleno tlen nopa itoka. Xijtemo seyok tlajtoli."
+  },
+  "places": {
+    "title": "Miekaan",
+    "centuryXI": "S. XI"
+  },
+  "drive": {
+    "title": "Note yakana",
+    "vehicleAria": "Teposkauayo",
+    "auto": "Ika carro",
+    "lancha": "Ipan se pil barco tlen kipia motor",
+    "noteAuto": "Xinejnemi ipan calles. Xijtlapejpeni kanke tijpeualtis.",
+    "noteBoat": "Xinejnemi ika barco tlen kipia motor ipan ueyatl, lago uan ueyi atl. Nopa ueyi atl, nopa ajakatl uan nopa atl kiuika nopa barco.",
+    "fromHere": "Tlen nikan",
+    "fromHereAuto": "Nopa ojtli tlen más nechka tlen tikita",
+    "fromHereBoat": "Nopa atl tlen más nechka tlen tikita",
+    "starts": {
+      "auto": [
+        {
+          "name": "Plaza de Armas",
+          "note": "Centro histórico, inakastla nopa Catedral"
+        },
+        {
+          "name": "Puente Tampico",
+          "note": "Xitlejko uan xijpano nopa Pánuco kampa Veracruz"
+        },
+        {
+          "name": "Avenida Hidalgo",
+          "note": "Nopa ueyi ojtli, tlen yaui ika norte"
+        },
+        {
+          "name": "Playa Miramar",
+          "note": "Nopa bulevar Costero, ika nopa Golfo ipan se lado"
+        }
+      ],
+      "lancha": [
+        {
+          "name": "Ueyatl Pánuco, tlatlajko",
+          "note": "Iixmelac nopa Aduanas Marítimas"
+        },
+        {
+          "name": "Laguna del Carpintero",
+          "note": "Atl tlen tlaseui; ika norte tijpanos tlatsintla tlen nopa Puente de las Artes"
+        },
+        {
+          "name": "Playa Miramar",
+          "note": "Ueyi atl tlapojtok uan olas tlen tlauel tlatotonia"
+        },
+        {
+          "name": "Escolleras",
+          "note": "Campa calaqui nopa atemitl, tlatlajco nopa Pánuco huan nopa Golfo"
+        },
+        {
+          "name": "Laguna de Pueblo Viejo",
+          "note": "Nopa laguna tlen más ueyi, ika sur tlen ueyatl"
+        },
+        {
+          "name": "Laguna del Chairel",
+          "note": "Ika oeste tlen nopa altepetl"
+        }
+      ]
+    },
+    "preparingAuto": "Kiyektlalia nopa teposnenemi para peuas",
+    "preparingBoat": "Ti kiyektlaliaj nopa barco para peuas",
+    "startError": "Ax ueliyaya peua. Xijyejyeko sempa.",
+    "errNoStreet": "Amo onca calle nechca. Ximonechkaui kampa eltok nopa altepetl uan xijyejyeko sempa.",
+    "errWaterLoading": "Nopa datos tlen atl nojua kitlalijtokej.",
+    "errNoWater": "Ax onka atl tlen ueli ipan barcos nechka.",
+    "camClose": "Cámara tlen nechka",
+    "camFar": "Cámara tlen uejka",
+    "camOnboard": "Cámara tlen eltok ijtik nopa teposnenemi",
+    "timeSay": "Hora: {time}",
+    "windSay": "Ajkatl: {wind}",
+    "unnamedStreet": "calle tlen ax kipia itoka",
+    "offStreet": "Ax eltok ipan se ojtli",
+    "heading": "Ipan nopa ojtli tlen {dir}",
+    "near": ", nechka {place}",
+    "dirs": [
+      "ayamiktlan",
+      "noreste",
+      "ne",
+      "sureste",
+      "uitstlan",
+      "suroeste",
+      "oeste",
+      "noroeste"
+    ],
+    "water": {
+      "mar": "Golfo de México",
+      "rio": "Ueyatl Pánuco",
+      "laguna": "Laguna",
+      "canal": "Canal",
+      "open": "Tlapojtok ueyi atl"
+    },
+    "hud": {
+      "aria": "Tlapepecholi tlen ika tijnauatis nopa teposnenemi",
+      "exit": "Xikisa",
+      "exitTitle": "Xikisa (Esc)",
+      "cameraAria": "Xijpatla nopa cámara",
+      "cameraTitle": "Cámara (C)",
+      "timeAria": "Xijpatla nopa hora",
+      "timeTitle": "Hora (L)",
+      "windAria": "Xijpatla nopa ajakatl",
+      "windTitle": "Ajkatl (V)",
+      "switchVehicleAria": "Xijpatla nopa teposnenemi",
+      "switchVehicleTitle": "Xijpatla nopa teposnenemi (X)",
+      "switchToBoat": "Xipatla ika se barco",
+      "switchToCar": "Xipatla ika carro",
+      "returnAria": "Ximokuepa ipan ojtli o ipan atl tlen tlapojtok",
+      "returnTitle": "Ximokuepa ipan ojtli o ipan atl (R)",
+      "keysAria": "Teclados tlen teclado",
+      "steeringAria": "Volante",
+      "brake": "Freno",
+      "gas": "Xijchiua ma moskalti nopa teposnenemi",
+      "keySpace": "Tlakatoyan",
+      "keysMove": "o flechas: xijnejnemilti nopa teposnenemi",
+      "keysHandbrake": "freno ika ima",
+      "keysCam": "cámara,",
+      "keysReturn": "ximokuepa",
+      "keysTime": "imani,",
+      "keysWind": "ajakatl,",
+      "keysVehicle": "teposkauayo",
+      "keysLookZoom": "Xijnejnemilti nopa mouse kema tijpixtok nopa botón para tikitas kampa ueli; xijtlachili nopa rueda tlen mouse para tikitas más.",
+      "keysHide": "xijtlaati ni,",
+      "keysExit": "xikisa",
+      "helpTouch": "Nopa palanca ki nauatia nopa dirección uan nopa aceleración. Xijtsonpechili momajpil ipan nopa pantalla uan xikita kampa ueli.",
+      "helpAuto": "Teclas de flechas o WASD para tijnauatis. H kinextia o kiixtsaktok nopa llaves.",
+      "helpBoat": "Teclas de flechas o WASD para tlatemolistli. H kinextia o kiixtsaktok nopa llaves."
+    }
+  },
+  "layers": {
+    "title": "Capas",
+    "namesToggle": "Toka uan tlanemakalistli",
+    "namesNote": "Para mitspantisej: tiankistli, tepajtiloyan, escuelas uan sekinok tlamantli",
+    "namesGroupAria": "¿Tlake tokayotl tikita?",
+    "layerGroupAria": "Mapa capa",
+    "chooseRoute": "Xijtlapejpeni se ojtli",
+    "items": {
+      "ciudad": {
+        "name": "Ueyialtepetl",
+        "text": "Nopa altepetl ika tlauili tlen onka. Nopa fachas, nopa colores, nopa ventanas, nopa calles tlen ipan nejnemij uan nopa lineas tlen tlaixkopinkej ipan calles kiixnextiaj; nopa tlaixkopinkayomej tlen nopa kali tlen nesi tlen tlakpak uan inin uejkapan elij datos.",
+        "source": "Kichijchiuaj polígonos tlen OpenStreetMap, Google Open Buildings uan Overture Maps",
+        "date": "Dic. 2026"
+      },
+      "altura": {
+        "name": "Uejkapa",
+        "text": "Iuejkaka ika metros tlen nopa ojtli tlen ipan nejnemij maseualmej hasta itzonko nopa kali. San se kentsi tlen nopa tlatamachiualistli ipan OpenStreetMap; nopa tlen poliui eli se tlatamachiualistli tlen satélite.",
+        "source": "OpenStreetMap uan Google Open Buildings 2.5D",
+        "date": "2023 Tlayejyekoli",
+        "legend": [
+          "Hasta 3 m",
+          "6 m",
+          "10 m",
+          "16 m",
+          "28 m",
+          "50 metros o más"
+        ]
+      },
+      "crecimiento": {
+        "name": "Kiitakej kenijkatsa moskaltijtok altepetl tlen 2016 hasta 2023",
+        "text": "Ipan nopa xiuitl kema nopa satélite achtoui kiitak sejse kali. Nopa serie peua ipan 2016: nopa 2016 color kipia nochi tlen kichijchijkej achtoui. Ika uejka, sejse célula tlen cuatlamintli kipia colores ika nopa tlajko tlen yankuik kali.",
+        "source": "Google Open Buildings 2.5D Temporal",
+        "date": "2016 hasta 2023",
+        "legendBefore": "2016 o achtoui",
+        "legendNoSignal": "Ax onka se tlanextili tlen tlachia"
+      },
+      "uso": {
+        "name": "Kenijkatsa tijtekiuis nopa kali o tlali",
+        "text": "Tlatekiuilistli tlen ki ijtoa nopa OpenStreetMap comunidad o tlen ki ijtoa tlen Overture. Miak kalmej ax kipiaj.",
+        "source": "OpenStreetMap uan Overture Maps",
+        "date": "Dic. 2026"
+      },
+      "poblacion": {
+        "name": "Altepeme",
+        "text": "Población por hectárea ipan células tlen kanaj 150 m. Elij se modelo tlen kinxeloa nopa censo ipan nopa kali tlen kiita nopa satélite.",
+        "source": "Meta, High Resolution Settlement Layer",
+        "date": "Ki ijkuilojkej ipan 2021",
+        "legendMax": "260 o más hab/ha"
+      },
+      "relieve": {
+        "name": "Relieve uan tlali tlen tlauaki",
+        "text": "Tlali iuejkaka tlen ueyi atl. Azul: axpano 2 m. Ni ax se mapa tlen tlauel atl: nopa modelo kipia tlajtlakoli tlen miak metros.",
+        "source": "Copernicus DEM GLO-30, tlen mosentlalijtok",
+        "date": "2011 hasta 2015"
+      },
+      "agua": {
+        "name": "Atl 1984 hasta 2021",
+        "text": "¿Kechpa onkayaya atl ipan sejse punto ipan 38 xiuitl tlen tlaixkopinkayomej Landsat? Nopa tlauili tlen más tlauilnemi kiixnextia nopa tlali tlen uala uan yaui.",
+        "source": "JRC Global Surface Water 1.4, Comisión Europea",
+        "date": "1984 hasta 2021",
+        "legendStart": "1% tlen nopa metstli",
+        "legendMid": "Tlajko",
+        "legendEnd": "Nochipa"
+      },
+      "cobertura": {
+        "name": "Tlapacholi tlen tlali",
+        "text": "Tlen kiixtsaktok sejse 10 metros tlen tlali, kej kiijtoua radar uan tlaixkopinkayomej tlen satélites ópticos.",
+        "source": "ESA WorldCover v200",
+        "date": "2021",
+        "legend": [
+          "Kuauitl",
+          "Xiuitl tlen xoxouik",
+          "Tlali tlen xoxouik, ax tlatoka",
+          "Tlapixkayotl",
+          "Ika kalmej",
+          "Tlali tlen amo tleno kipia",
+          "Atl",
+          "Tlali tlen xoxouik o tlen tlauel atl (wetland)",
+          "Tlali tlen manglares"
+        ]
+      },
+      "rutas": {
+        "name": "ojtli tlen kiuika nochi maseualmej",
+        "text": "¿Kechpa ojtli tlen autobuses pano ipan sejse calle? Xijtsonpechili se calle para tikitas tlen. Nopa ojtli tlen tlanauatia elij tlen 2011 uan 2022; se keski tlen nopa tonali mopatlatok.",
+        "source": "Tlanauatili tlen Tamaulipas; ojtli tlen kiixnextia ipan calles OpenStreetMap",
+        "date": "2011, 2022 uan 2026"
+      },
+      "servicios": {
+        "name": "Tlapaleuilistli tlen nochi",
+        "text": "Nopa tlapajtilistli, tlamachtilistli, nemilistli uan tlamamali eltok ipan nopa tlapoualistli tlen tlapojtok. Uelis amo onka se keski tlali.",
+        "source": "OpenStreetMap uan Overture Maps",
+        "date": "Dic. 2026",
+        "legend": [
+          "Chikaulistli",
+          "Temachtiloyan",
+          "Ueuetlajtoli",
+          "Aniuaya"
+        ]
+      },
+      "puerto": {
+        "name": "Puerto uan industria",
+        "text": "Puertos, zonas industriales, almacenes industriales uan tanques, ipan Tampico, Madero uan Altamira.",
+        "source": "OpenStreetMap",
+        "date": "Dic. 2026",
+        "legend": [
+          "Zona industrial",
+          "Akalkixoayan",
+          "Nave",
+          "tanque"
+        ]
+      }
+    }
+  },
+  "light": {
+    "title": "Tlauili uan atl",
+    "time": "Imani",
+    "date": "Tonali tistoke",
+    "wind": "Ajakatl",
+    "quality": "Nivel de calidad",
+    "sunTimes": "Tonati kisa ipan {sunrise} uan temo ipan {sunset}."
+  },
+  "routes": {
+    "title": "ojtli tlen kiuika nochi maseualmej",
+    "searchLabel": "Número, barrio o lugar",
+    "nearbyOnly": "San ojtli tlen pano ipan nopa tlali tlen nikita.",
+    "countOne": "{count} ojtli",
+    "countMany": "{count} ojtli",
+    "emptyNearby": "Ax onka ojtli tlen ika tiaskej nikan. Xij uikaka nopa mapa o xikita tlen uejka.",
+    "emptySearch": "Ax onka ojtli ika nopa itoka.",
+    "summary": "{total} ojtli ika concesión ipan 2026; {mapped} ika ojtli ipan mapa.",
+    "filterSeries": "Nopa ojtli tlen kipia “{query}”",
+    "noGeometry": "Ni ojtli tlen kiuika ax kipia se ojtli tlen kiixnextia ipan mapa",
+    "types": {
+      "b": "Bus o minibus",
+      "a": "Carrito de ruta",
+      "v": "Van o combi"
+    },
+    "redMax": "18 ojtli o más",
+    "levels": {
+      "0": [
+        "Ax onka se linea",
+        "Nopa itinerario tlen kichijchijkej ax ajsitok para tijpantisej ipan calles tlen nama. San nesi itlamian."
+      ],
+      "1": [
+        "Ojtli tlen ijkuilijtok ipan tlali",
+        "Nopa ojtli tlen kiixkopinkej kemaj nejnemiyaya ipan nopa teposnenemi ipan nopa 2022 tlamachtili tlen transporte estatal."
+      ],
+      "2": [
+        "Nopa ojtli tlen tlanauatia tlen kikixtijkej ipan 2011",
+        "Kitlalijtokej calle ika calle kej kiijtoua nopa itinerario tlen nopa Gaceta Oficial tlen 2011. Iuejkaka eltok sanse ika tlen nopa censo tlen 2012."
+      ],
+      "3": [
+        "Tlajtlanili tlen ax senkistok",
+        "Kichijtokej ika nopa 2011 itinerario, pero sekij calles ya kipatlatok inintoka uan se keski secciones mosentlalijtokej."
+      ]
+    },
+    "changes": {
+      "24": "Ipan 25 de abril de 2026, pano ipan avenida Las Torres uan panotok ipan nopa yankuik tepajtiloyan ISSSTE. Nopa linea tlen kiixnextia nopa mapa eltok achtoui tlen nopa tlapatlalistli.",
+      "26": "Se tlapatlalistli ipan iojhui ki ijtokej ipan abril 2026. Nopa ojtli tlen achtoui eliyaya ya uejkajkia.",
+      "38": "Ipan mayo 2026, nopa ojtli ajsito ipan nopa yankuik tepajtiloyan ISSSTE ipan avenida Las Torres. Nopa linea ipan mapa eltok achtoui tlen ni tlapatlalistli."
+    },
+    "changedLabel": "Ya mopatlatok.",
+    "pressNote": "Tlayolmelahuali",
+    "loopLabel": "Ojti tlen kisa uan tlen mokuepa",
+    "pointA": "punto A",
+    "pointB": "punto B",
+    "noTraceSuffix": "Ax onka se linea",
+    "approxSuffix": "ojtli tlen nechka",
+    "service": "Tlatekalistli",
+    "insideMap": "Ipan nopa mapa",
+    "roundTrip": "Para tias uan timokuepas",
+    "terminal": "Terminal",
+    "otherTerminal": "Seyok terminal",
+    "trace": "ojtli",
+    "concessionNote": "Kipiya concesiones tlen ijkuilitok ipan nopa estado tlen mayo 2026. Ax kipia horarios, paradas o tlaxtlauili.",
+    "sourcesLine": "Tlen uala: {src} uan {concesion}.",
+    "study2022": "Tlamachtili tlen 2022",
+    "itineraries2011": "2011 Itinerarios",
+    "list2026": "2026 lista",
+    "card": {
+      "aria": "ojtli tlen kiuika nochi maseualmej",
+      "streetOne": "Se ojtli tlen autobús pano ipan nopa ojtli tlen tijtlapejpenik.",
+      "streetMany": "{count} ojtli pano ipan nopa ojtli tlen tijtlapejpenik.",
+      "expand": "Xijtlali nopa tarjeta",
+      "collapse": "Xikixti nopa tarjeta",
+      "passingRoutes": "{count} ojtli tlen tlamamali pano nikan.",
+      "choosePrompt": "Xijtlapejpeni se ojtli para tikitas nochi iojhui.",
+      "directionAria": "Kanke yaui nopa ojtli",
+      "outbound": "Ida",
+      "inbound": "Tlakuepili",
+      "toward": "kampa {place}",
+      "loopNote": "Circuito: Peua uan mokuepa ipan sanse punto. Nopa flechas kinextia kanke yas.",
+      "noMapNote": "Ax onka ojtli tlen nesi ipan mapa. Nopa terminales eltok ipan nopa sección Detalles.",
+      "routeAria": "Ruta {n}, {name}",
+      "list": "Poaltlakuiloli",
+      "fitAll": "Xikita nochi",
+      "details": "Kenijatsa",
+      "remove": "Xikixti ni"
+    }
+  },
+  "card": {
+    "building": {
+      "fallbackTitle": "Uekapanksli",
+      "height": "Uejkapa",
+      "sourceHow": "¿Kenijkatsa tijmatij?",
+      "use": "Tekiutl",
+      "seenSince": "Kiitakej tlen",
+      "footprint": "Bosquejo tlen kali",
+      "note": "Nopa bosquejo tlen nesi tlen tlakpak eli se tlamantli tlen melauak. Nopa color, ventanas uan puertas elij tlaixkopinkayomej.",
+      "how": {
+        "1": "Tlatamachiualistli ipan OpenStreetMap",
+        "2": "Kiixtoma ika tlaixkopinkayomej tlen Google (2023)",
+        "3": "Iuejkaka tlen moiljuia, ax kiyejyekojtokej"
+      }
+    },
+    "site": {
+      "whatIs": "Tlachke",
+      "address": "Mocha",
+      "zone": "Tlskuikui",
+      "near": "Nechka {place}",
+      "source": "Fuente",
+      "date": "Tonali tistoke",
+      "note": "Uelis ya mopatlak o tsaktok tlen nopa tonali."
+    },
+    "store": {
+      "address": "Mocha",
+      "model": "Modelo",
+      "approximate": "Kanke eltok",
+      "location": "Kampeka",
+      "realFootprint": "Ika nopa tlaixkopinkayotl tlen nopa kali ipan mapa",
+      "source": "Fuente",
+      "note": "Nopa kali, nopa colores uan nopa carros san elij se tlaixkopinkayotl. Nopa atlas ax kipia tleno ika nopa marca.",
+      "altamaNote": "Ki tlapojkej ipan 2016. Ipan 2024 ki tokayotiaj Galerías Altama.",
+      "placed": {
+        "huella": "Tlen nopa tlaixkopinal tlen más nesi tlen nopa kali",
+        "local": "Ixpan se ueyi kali",
+        "suelta": "Ipan inakastla nopa ojtli; nopa datos ax kipiya nopa bosquejo tlen nopa kali"
+      }
+    },
+    "monument": {
+      "year": "Xiutl",
+      "height": "Uejkapa",
+      "centuryRange": "Ipan 1000 uan 1250",
+      "spin360": "Xijpatla 360",
+      "stop": "Xiketsa nopa tlauilankayotl",
+      "closer": "Nechka",
+      "goBoat": "Xiya ipan barco",
+      "goCar": "Xi ya ika carro",
+      "detailsSummary": "Tlamantli, historia uan tlen melauak",
+      "lookCloser": "Xikita kuali",
+      "history": "Inin tlapoualistli",
+      "facts": "Tonaliistoke",
+      "estHeightNote": "Ax onka se iuejkaka tlen ijkuilitok: nopa iuejkaka kiixtlalijkej ika tlaixkopinkayomej. ",
+      "pubHeightNote": "Nopa uejkapankayotl ki ijkuilojkej ipan {link}. ",
+      "quoteSource": "Kanke uala nopa tlajtoli: {link}."
+    }
+  },
+  "tour": {
+    "endAria": "Xitlami nopa paxalojketl",
+    "prev": "Achtopan",
+    "next": "Siguiente",
+    "finish": "Tlamijka",
+    "stepOf": "{current} tlen {total}",
+    "stops": [
+      {
+        "title": "Plaza de Armas",
+        "text": "Nopa teokali, tlen kiixnamiki nopa plaza, pejki kichijchiuaj ipan 1841, kipolok i nave ipan 1917 uan sampa kichijchijkej ika tomij tlen petróleo.",
+        "sourceName": "Milenio"
+      },
+      {
+        "title": "Nopa Aduanas uan nopa muelle",
+        "text": "Nopa Aduanas Marítimas kitlapojkej ipan 16 de octubre de 1902 ipan iteno nopa Pánuco, kichijchijkej ika hierro fundido uan ladrillo inglés.",
+        "sourceName": "México Desconocido"
+      },
+      {
+        "title": "Tonati tlen temoua ipan Pánuco",
+        "text": "Ipan metstli tlaseseya, tonati kalaki ipan seyok nali tlen ueyatl, ipan nopa laguna Pueblo Viejo, se atlajtli tlen kipia kanaj 9,000 hectáreas.",
+        "sourceName": "CONABIO"
+      },
+      {
+        "title": "Puente Tampico",
+        "text": "Ipan 1988, nopa puente kisentilijtok Tamaulipas ika Veracruz. Nopa tlajko tlajko kipia 360 metros, uan nopa ojtli pano 55 metros tlakpak tlen nopa ueyatl pampa kinekij panosej barcos.",
+        "sourceName": "CAPUFE"
+      },
+      {
+        "title": "Laguna del Carpintero",
+        "text": "Se laguna tlen kipia kanaj 73 hectáreas tlen eltok tlatlajko tlen nopa altepetl. Ipan iteno eltok nopa teatro METRO, tlen kichijchijkej ipan 2003, uan nopa rueda Ferris tlen 50 metros tlen motlaloua tlen 2023. Nopa Puente de las Artes kiixnamiki ika iikxi.",
+        "sourceName": "Programa de planificación urbana municipal"
+      },
+      {
+        "title": "Pirámide de Las Flores",
+        "text": "Se tlali tlen uejkapantik tlen nopa cultura huasteca, tlen kichijchijtokej ika tlali, cal uan xali, tlen eltok tlatlajko kalmej. Kichijchijkej tlatlajko xiuitl 1000 uan 1250, uan san ya nopa tlen poliui tlen kipano veinte.",
+        "sourceName": "INAH"
+      },
+      {
+        "title": "Faro de la Barra",
+        "text": "Se torre tlen 40 metros tlen hierro tlen kichijchijkej ipan Pittsburgh, tlaui ipan 1883 pampa kiixnextis kanke kalaki nopa Pánuco.",
+        "sourceName": "The Lighthouse Directory"
+      },
+      {
+        "title": "Playa Miramar uan nopa rompeolas",
+        "text": "Nopa Pánuco kalaki ipan nopa Golfo tlatlajko tlen ome rompeolas tlen kichijchijtokej ika tetl uan cemento. Nopa tlen norte kipia 1,470 metros iuejkaka, uan uelis tinejnemis hasta kampa eltok nopa tlanextili, uan tikitas nopa barcos tlen panoj.",
+        "sourceName": "ASIPONA Tampico, 2026"
+      },
+      {
+        "title": "Puerto de Altamira",
+        "text": "Pejki ipan 1 de junio de 1985, ika se muelle tlen 250 metros. Ipan 2025, kipixki 18.5 millones de toneladas, kipano eyi uelta nopa volumen tlen nopa puerto tlen Tampico.",
+        "sourceName": "Secretaría de la Marina, 2025"
+      }
+    ]
+  },
+  "stats": {
+    "title": "Estadísticas tlen altepetl",
+    "unavailable": "Ax onka estadísticas.",
+    "zone": "Tlskuikui",
+    "allArea": "Nochi nopa mapa",
+    "partialNote": "Nopa mapa ki tsontekontlalia ni municipio: nopa cifras elij tlen nopa parte tlen nesi, san nopa censo.",
+    "footprints": "Tlachijchiuali tlen tlauel ipati",
+    "popCensus": "In maseualmej, 2020 Censo",
+    "popSat": "Populación, estimación de satélite",
+    "streets": "Calles para vehículos",
+    "lowland": "Tlali tlen kipia se iuejkaka tlen axpano 2 m tlen iuejkaka ueyi atl",
+    "intercensalNote": "Nopa 2025 intercensal tlapoualistli kiixtoma {count} tlen itstokej ipan kalmej tlen ininselti; eli se neskayotl uan kipia se tlajko tlajtlakoli. {censo}, {eic}, INEGI.",
+    "census2020": "2020 Censo",
+    "eic2025": "EIC 2025",
+    "heightTitle": "Iuejkaka nopa kali",
+    "heightBins": [
+      "Hasta 4 m",
+      "4 a 7 m",
+      "7 a 10 m",
+      "10 a 20 m",
+      "Más tlen 20 m"
+    ],
+    "heightNote": "{assumed} kali tlen kipiaj inin uejkapan tlen moiljuiaj ax kin tlaliliaj. San {osm} kali kipiaj iuejkaka tlen kiyejyekojtokej ipan OpenStreetMap; {sat} kali kipiaj inin uejkapan tlen kiixtoma ika satélite.",
+    "yearlyTitle": "Nopa kali tlen kiitaj ipan nopa achtoui uelta sejse xiuitl",
+    "yearlyNote": "Nopa kali kiixmatkej ika se satélite. {before} kalmej ya eltoyaj ipan 2016 uan {unclear} kalmej amo kipiaj se tlanextili tlen tlauel kuali.",
+    "knownUseTitle": "Kimatij tlen ika kitekiuiaj nopa kali",
+    "noUseNote": "{pct} % tlen nopa polígonos tlen kichijchiuaj amo kipiaj se tekitl tlen ijkuilijtok.",
+    "landCoverTitle": "Tlapacholi tlen tlali",
+    "landCover": {
+      "agua": "Atl",
+      "pastizal": "Tlali o tlali; tlali tlen temitoc ica sacatl, ax tlatoctli",
+      "arbolado": "Tlali ika kuauitl",
+      "construido": "Ika kalmej",
+      "cultivo": "Tlapixkayotl",
+      "manglar": "Tlali tlen manglares",
+      "humedal_herbaceo": "Tlali tlen xoxouik",
+      "suelo_desnudo": "Tlali tlen amo tleno kipia"
+    },
+    "areaNote": "{area} km2 ipan nopa mapa. ESA WorldCover 2021.",
+    "footerNote": "Nopa tlajtoli tlen kichijchijkej: Overture 2026-12-16. Iuejkaka uan xiuitl tlen kichijchijkej: Google Open Buildings 2.5D, tlen 2016 hasta 2023. Relieve: Copernicus GLO-30, kipia kuauitl uan tepamitl."
+  },
+  "about": {
+    "title": "Tlen tlachke",
+    "intro": "Tampico 3D elij se atlas tlen tlapojtok tlen Tampico, Ciudad Madero, Altamira uan nopa norte tlen Veracruz. Ya nopa eli se parte tlen nopa proyecto {{a1}}México 3D{{/a1}}, kampa sejse altepetl kichijchiua imapa.",
+    "dataTitle": "¿Tlake eli nopa datos?",
+    "dataItems": [
+      "Iixcopinca sesen cali, ihuejcapanca nopa tlali, iteno nopa atl, nopa calles huan inintoca.",
+      "Iuejkaka nopa kali uan kampa kikixtijtokej nopa tlajtoli: kiyejyekojtokej ipan OpenStreetMap, kiyejyekojtokej ika satélite, o kiyejyekojtokej. Xijtsonpechili se kali para tikitas.",
+      "Kanke eltok tonati ipan sejse hora uan tonali.",
+      "Inintoka nopa tlanemakaloyan, escuelas, tepajtiloyan uan oficinas: 1,280 kali. Kanke uala uan tonali eltok ipan sejse tlali tlen kalaki. Nopa tlajtoli kikixtijkej tlen nopa tlajtoli tlen tlapojtok tlen diciembre 2026; 123 tlali tlen moixmatij motemachijkej ika seyok tlajtoli. Sekij altepemej tlen nopa tonali mopatlakej o tsaktokej.",
+      "Nopa tlachialistli tlen tlakpak tlen nopa rompeolas; nopa corona o tlakpak kipia 10 metros iuejkaka; iuejkaka tlen eltok 5.2 uan 4 metros; uan kipia eyi tlauili ika tlauili tlen kipia colores uan ritmico. Tlen kikixtijkej: Tampico Port Authority uan Navy Lighthouse Handbook, 2026.",
+      "Nopa pistas tlen aeropuerto. Nopa tlen más hueyi quipiya 2,550 metros ihuehueyaca."
+    ],
+    "drawingTitle": "¿Tlake tlamantli eltok ipan nopa tlaixkopinkayotl?",
+    "drawingItems": [
+      "Colores, ventanas, puertas, toldos, tanques de agua uan tlauili tlen tlayoua. Ax kiixnextiaj nopa kali tlen melauak. Nopa kalijtik uan tiankistli tlen nesi tlakuitlapan tlen nopa teskatl elij san tlapic.",
+      "Nopa tlamantli tlen kitekiuiyayaj ipan tepamitl, tepamitl, calles uan patio tlen eltoya inakastla nopa kalmej. Nopa xiuitl uan tlali kikixtijtokej tlen se tlaixkopinkayotl tlen satélite ika se resolución tlen 10 metros; tlaixkopinkayomej tlen achi pilsiltsitsij.",
+      "Nopa tlamantli tlen sejse kuauitl. Kanke eltok uan iuejkaka tlen tlali uala tlen se mapa tlen satélite.",
+      "Nopa hueyi atl, elhuicactli huan mixtli. Nopa ojtli tlen ajakatl kiixpejpenaj tlen eyi ojtli tlen uejkapantik.",
+      "{{b}}Nopa barcos, pilbarcos uan avionetas elij simulados.{{/b}} Ax elij tlen melauak tekitl o horarios tlen se akajya. Nopa barcos ki tokiliaj nopa ueyatl uan nopa avionetas kitekiuiaj nopa pista tlen melauak, pero keski panoj, kanke yauij uan inin colores nochi san tlapic. Inijuantij panoj miak uelta uan amo ipan tonemilis.",
+      "Ipan nopa tlapepecholi: kanke eltok sejse tetl uan sejse cubo, nopa maseualmej, nopa puestos uan nopa mapaches. Nopa Miramar Martian elij se modelo tlen amo ouij.",
+      "Nopa carro uan nopa barco elij simulados. Nopa calles uan ueyatl kampa panoj elij melauak tlapoualistli, pero amo onka tlapoualistli tlen kenijkatsa pano nopa ojtli, nopa semáforos o kenijkatsa eltok nopa atl. Amo quinamiqui para tijhuicas se cuacarro catli nelía cuali o para tijnejnemiltis se cuaacali catli nelía cuali.",
+      "Ihuejcapanca, nopa tlaquetzali huan nopa barandillas tlen nopa pilpuentes. Nopa tlali kampa panoj eli se tlamantli tlen melauak.",
+      "Nopa monumentos kichijchijkej ika ininma ika tlaixkopinkayomej uan tlatamachiualistli tlen nochi ueli kiitayayaj. Tlaj kiijtoua \"aprox.\", nopa iuejkaka kiixtomayayaj."
+    ],
+    "storesTitle": "Tiankistli uan plazas",
+    "storesBody": "Nopa modelos tlen tiankistli, farmacias, gasolineras uan plazas elij aproximación. Inin tlali eltok ipan datos tlen tlapojtok: {{a1}}Overture Maps{{/a1}}, versión 2026-12-16, ika registros tlen Meta, Microsoft, Foursquare, AllThePlaces, uan PinMeTo (CDLA Permissive 2.0, CC0, uan Apache 2.0), tlen kiixtomakej ika nopa páginas tlen internet tlen nopa cadenas. Nopa tlaixkopinkayomej tlen Altama uan nopa tiankis Liverpool tlen eltok ipan Hidalgo mosentlalijtokej ipan tlaixkopinkayomej tlen kinextiaj; nopa sekinok elij sanse. Para uejueyi tiankistli, nopa kali iikxi eltok tlen melauak, uan nopa pasillos tlen ika timoketsa elij tlen OpenStreetMap. Para nopa tiankistli tlen achi pilsiltsitsij, nopa tlali tlen más ueliskia eltok inakastla nopa punto, yeka ueliskia elis nopa tlen eltok inakastla. Nopa tlaixkopinkayomej, puertas, colores, iuejkaka nopa letrero, kampa moketsasej uan carros moixkopintokej; se keski tiankistli nojkia poliui. Nopa tokayotl iaxka ininteko uan eltok ika se tlajkuiloli tlen sanse, amo kipiaj logotipos. Nopa atlas ax mosentlalijtok ika nopa marcas.",
+    "iestTitle": "IEST Anáhuac Campus",
+    "iestBody": "Inin tlachijchiuali tlen nopa kali eltok tlen se tlaixkopinkayotl tlen kikixtijkej achtoui tlen 2018 uan tlen iuejkaka tlen 2023, ika se margen de error tlen 2 a 3 metros. Nopa ueyi kali, i plaza, nopa kali tlen Ciencias de la Salud uan nopa auditorio mosentlalijtokej ipan tlaixkopinkayomej tlen universidades tlen 2022 hasta 2025, san motekiuia ika tlachialistli. Nopa tepamitl tlen tlajko tlajko tlen eltok inakastla nopa gimnasio, nopa kali tlen amo uejka tlen kichijchijkej tlen 2017, nopa tlakuitlapan tlen nopa kali uan nopa carros elij sanse. Ni atlas ax mosentlalijtok ika nopa universidad.",
+    "uatTitle": "UAT Sur Campus",
+    "uatBody": "Nopa iikxiuan kikixtijtokej tlen mapas tlen tlapojtokej, uan nopa iuejkaka kikixtijtokej tlen 2023 datos tlen satélites, ika se margen de error tlen 2 a 4 metros. Nopa Biblioteca Central, nopa edificio mural, nopa edificios tlen Derecho, Ingeniería, Negocios, Enfermería, Odontología uan Gimnasio Multidisciplinario, kichijchijtokej ika tlaixkopinkayomej, sekinok amo kipiaj tonali, san kitekiuiaj pampa nesi. Nopa sekinok kalmej, puertas, kampa timoketsasej uan carros elij sanse, uan kanke eltoya nopa yankuik escuela secundaria. Nopa atlas ax mosentlalijtok ika nopa universidad.",
+    "moveTitle": "Kenijkatsa tijpaxaloti nopa mapa",
+    "moveItems": [
+      "Ipan teléfono: se imajpil kiuika nopa mapa; ome imajpil kiixnextia, kiixtlapachoa uan kiixtlapachoa nopa tlachialistli.",
+      "Ika se chichi: xijtsontekontlali nopa mapa para tijpatlas; xijtekiui nopa rueda para tijueyichiuas o tijtlalkauis; xijtsonpechili ika nopa botón tlen inejmatl para tijpatlas uan tijtlapanas. Ipan se touchpad: xijtsontekontlali ika ome momajpil para tijueyichiuas o tijtlalkauis; xijtsonpechili ika Control para tijpatlas.",
+      "Ika nopa teclado, teipa tijtsontekontlalis nopa mapa: flechas para timonejnemiltis, más uan menos para tijueyichiuas, Mayúsculas uan flechas para tijpatlas."
+    ],
+    "notTitle": "Tlen ax ya nopa",
+    "notBody": "Ax ipati para tijpohuas nopa atl tlen huetzi o para tijchijchihuas caltini. Nopa tlali tlen tlapojtok kipia tlajtlakoli tlen miak metros, uan ni altepetl eltok ipan se tlali tlen tlauel tlatsintla tlen ueyi atl.",
+    "sourcesTitle": "Fuentes uan licencias",
+    "sourcesItems": [
+      "Calles, inintoka, kenijkatsa kitekiuiaj uan se keski tlamantli tlen kichijchiuaj: © {{a1}}OpenStreetMap{{/a1}} contributors, ODbL.",
+      "Nopa kali uan tlali: {{a1}}Overture Maps Foundation{{/a1}}, versión 2026-12-16, ODbL uan CDLA Permissive 2.0.",
+      "Tlanemakalistli uan tlapaleuilistli: Overture Maps, ika tlajtoli tlen Meta, Microsoft, Foursquare uan {{a1}}AllThePlaces{{/a1}}, uan OpenStreetMap. Inin kali o inin correo tlen kin tlalilijkej ipan inin páginas tlen sejse cadena, IMSS (Instituto de Seguridad Social Mexicana), Ministerio de Salud, Sistema de Información Cultural, uan nopa guía turística Tampico 2026.",
+      "Iuejkaka uan xiuitl: {{a1}}Google Open Buildings 2.5D Temporal{{/a1}}, CC BY 4.0.",
+      "Relieve: Copernicus DEM GLO-30, © DLR eV 2010-2014 uan © Airbus Defense and Space GmbH 2014-2018, tlen temaka nopa Unión Europea uan ESA.",
+      "Iixkopinkayo tlen satélite uan iixkopinkayo atl: kipia tlajtoli tlen Copernicus Sentinel-2 tlen mopatlak.",
+      "Atl 1984 hasta 2021: JRC Global Surface Water, Comisión Europea.",
+      "Tlali tlen kiixtsaktokej: © ESA WorldCover 2021, CC BY 4.0.",
+      "Tlajtoli tlen maseualmej uan tlapoualistli tlen iuejkaka kuauitl: Meta uan World Resources Institute, CC BY 4.0.",
+      "Ojti tlen kiuika: ojtli tlen kikixtijkej ipan nopa {{a1}}amatl tlen itoka Gaceta Oficial de Tamaulipas, 3 de noviembre de 2011{{/a1}}, ojtli tlen 26 ojtli tlen nopa {{a2}}tlamachtili tlen 2022{{/a2}}, terminales kej kiijtoua {{a3}}nopa datos abiertos tlen 2020{{/a3}} (Libre Uso MX) uan concesiones tlen mayo 2026. Tijchijchijkej nopa líneas ipan calles.",
+      "Datos numéricos: INEGI, SEMAR, CAPUFE uan INAH, tlen ijkuilijtok ipan sejse tarjeta. Rompeolas: ASIPONA Tampico, julio 2026. Faros marítimos: Secretaría de la Marina, agosto 2026. Pista del aeropuerto: OMA."
+    ],
+    "programTitle": "Programa",
+    "programBody": "Código tlapojtok ika nopa MIT licencia, ijkuilijtok tlen achtoui ika MapLibre GL JS, Three.js, uan PMTiles. Nopa modelos tlen monumentos kipiaj licencia ika CC BY 4.0. Tlajkuiloli: Figtree uan Bricolage Grotesque, SIL Open Font License. Nochi kikixtijtokej ipan ni página tlen Internet."
+  },
+  "share": {
+    "copied": "Link copiado",
+    "inAddressBar": "Nopa link mokauayaya ipan nopa barra de direcciones",
+    "copyFailed": "Nopa link ax ueliyaya kiixkopinkej"
+  },
+  "pause": {
+    "aria": "Nopa mapa moketsa",
+    "reopen": "Xijtlapo sempa",
+    "autoMsg": "Nopa mapa moketsayaya para kikixtis RAM. Yajaya sampa tlapojtok kanke tijkajtejki.",
+    "manualMsg": "Nopa mapa moketsato para kikixtis RAM. Xijtsakua sekinok tlapepecholi uan xijtlapoli ni mapa: timokuepas ipan sanse tlachialistli."
+  },
+  "monuments": {
+    "catedral": {
+      "frase": "Nopa tlajko nave tlen nopa catedral uetsiyaya ipan 1917 uan tlapetlanilotl kiixpolok se torre; ika tomin tlen aceite sampa kichijchijkej.",
+      "mira": [
+        "Nopa hora tlen eltok ipan nopa torre tlen kisa tonati: kitlalijkej ipan 1888, kimakak se español tlen itstoya",
+        "Mosaico ipan nopa frontón: Cristo Pantocrator tlen 1968, kichijchijkej ika teskatl uan oro",
+        "Se nicho ika se escultura ipan itzintla sejse torre"
+      ],
+      "historia": "Pejki ipan 1825 kej se kali tlen kuauitl tlen amo ouij. Ipan 1960, nopa arquitecto Gochicoa kikualchijchijqui nopa torres para ma elikaj gemelas uan kitlalik nopa mosaico tlen Cristo ipan nopa frontón.",
+      "datos": [
+        {
+          "t": "Achtoui tekitl",
+          "v": "Lorenzo de la Hidalga, español arquitecto"
+        },
+        {
+          "t": "Tlachijchiuali tlen kali",
+          "v": "Ipan 1922, ika itlayekanalis nopa ingeniero Ezequiel Ordóñez"
+        },
+        {
+          "t": "Tlaiyocatlalili tlen tlaneltokalistli tlen nopa teokali",
+          "v": "noviembre 1931"
+        },
+        {
+          "t": "Cantera rosa",
+          "v": "Kiixtsaktoya nopa teokali ipan xiuitl 1960"
+        },
+        {
+          "t": "Plan arquitectónico",
+          "v": "Cruz latina, ika eyi naves"
+        }
+      ]
+    },
+    "kiosco-plaza-de-armas": {
+      "frase": "Ocho tlapaleuilistli tlen tlajko tlajko kimakakej nopa itoka \"Pulpo Rosado\" pampa kitlapojkej ipan noviembre 1945.",
+      "mira": [
+        "Se cúpula tlen tlajko tlajko ika azulejos azules uan chichiltik, uan se linterna tlakpak",
+        "Sesen ima kisa tlen se pilamochtsi, kichijchiua se volute uan ajsi ipan itzinpehualtil nopa cúpula.",
+        "Rejillas de ventilación ipan nopa koyouakali tlen tlapojtok, kampa onkayaya se planta eléctrica"
+      ],
+      "historia": "Ipan 1955, kema nopa tesiuitl Hilda ki temitoya nopa tlali, eliyaya se kali kampa kinmanauiyayaj uan kin tlakuayayaj tlen kin tlaijiyouiltijtoyaj. Se tlajtoli kiijtoua nopa arcos ax kiixnextiaj se pulpo, pampa kiixnextiaj nopa clave tlen tlatsotsonali.",
+      "datos": [
+        {
+          "t": "Nextiyotl",
+          "v": "Ingeniero Oliverio Sedeño uan Arquitecto Roberto de la Garza Gutiérrez"
+        },
+        {
+          "t": "Nopa tlayekanki tlen nopa tekitl",
+          "v": "Moisés Fares"
+        },
+        {
+          "t": "Tekiuili",
+          "v": "Hormigón armado uan granito artificial rosado; sekinok tlajtoli kiijtouaj eliyaya se tetl"
+        },
+        {
+          "t": "Yajaya ki tlapojki",
+          "v": "Alcalde Fernando San Pedro Salem"
+        }
+      ]
+    },
+    "aduana-maritima": {
+      "frase": "Porfirio Díaz kitlapok nopa kali ipan 16 de octubre de 1902; kichijchijkej ika hierro fundido uan ika ladrillo inglés tlen asito kej lastre tlen barco.",
+      "mira": [
+        "Se galería tlen hierro tlen tlauel tlakpak, tlen kisentilijtokej uan amo kipiaj yon se punto de soldadura",
+        "Nopa arcos tlen nopa pasillo kinyakana eyi tlen naui lados tlen nopa piso tlen tlakpak",
+        "Pedimentos ika se ventana circular, keja se toro ixtololo, tlatlajko"
+      ],
+      "historia": "Se tlapoualistli tlen tekiuajkayotl kiijtoua nopa columnas uan hierro ualayayaj tlen Francia uan nopa ladrillos tlen Inglaterra. Nopa historiador Octavio Herrera Pérez kiijkuilok seyok tlamantli: ladrillos tlen Monterrey uan hierro ornamental tlen Chicago.",
+      "datos": [
+        {
+          "t": "Peua nopa tekitl",
+          "v": "1896, ika itlanauatilis nopa Ferrocarril Central Mexicano"
+        },
+        {
+          "t": "Achtoui tomij",
+          "v": "1,850,000 pesos ika oro"
+        },
+        {
+          "t": "Cantera",
+          "v": "Rosa, tlen kiuikakej tlen El Abra, San Luis Potosí"
+        },
+        {
+          "t": "Tlayektlalilistli",
+          "v": "Ki tlami ipan 20 de septiembre de 2026; ipati eliyaya kanaj 30 millones de pesos."
+        }
+      ]
+    },
+    "puente-tampico": {
+      "frase": "Kiixnamiki nopa Pánuco ika se tlajko tlajko tlen tlapojtok tlatlajko tlen 360 metros uan kinkauilia barcos ma panokaj tlatsintla se calzada 55 metros tlakpak tlen nopa ueyatl.",
+      "mira": [
+        "Sesen torre ki pixtok 22 cables, uan nochi temouaj ipan tlajko, ax ipan itenpa.",
+        "Onka se ojtli kampa panoj maseualmej ipan sejse lado tlen nopa ojtli, inakastla nopa barandilla chichiltik.",
+        "Niyon se tlen nopa kuauitl tlen kipaleuia nopa puente amo eltok tlatlajko tlen nopa ueyatl: kiampa uelis panosej uejueyi barcos uan amo tleno kitsakuilis."
+      ],
+      "historia": "Nopa tlamachtili mochijqui tlatlajko 1976 uan 1978, uan nopa ojtli tlen itoka El 106 kiixpejpenkej pampa ki tsontekontlalik nopa puente uan amo tlauel tlauel atl. Kemaj tlami, kitlanki nopa achtoui edición tlen nopa Premio Internacional del Puente Alcántara, uan kitlanki nopa proyectos tlen España uan Portugal.",
+      "datos": [
+        {
+          "t": "Nopa empresas tlen kichijchiuaj",
+          "v": "Cyemsa, Pycsa uan ICA"
+        },
+        {
+          "t": "Nochi iuejkaka",
+          "v": "1,543 metros, tlen kipiaj nopa viaductos tlen ika kalakij"
+        },
+        {
+          "t": "Sección tlen tepostli tlatlajko",
+          "v": "Nopa tlajko tlajko tlen nopa tepostli kipia 293.5 metros; nopa sekinok tlen nopa puente kichijchijtokej ika cemento."
+        },
+        {
+          "t": "Peualistli",
+          "v": "Caisson elíptico ipan se 75 metros iuejkaka ipan nopa ueyi kuauitl tlen nopa puente"
+        },
+        {
+          "t": "Iuejkaka ajakatl tlen moiljuia ipan nopa tlachijchiuali.",
+          "v": "Hasta 250 kilómetros ipan se hora"
+        }
+      ]
+    },
+    "faro-ciudad-madero": {
+      "frase": "Torre de hierro tlen kichijchijkej ipan Pittsburgh tlen Porfirio Díaz kitlapok ipan 5 de febrero de 1883.",
+      "mira": [
+        "Chicome partes tlen hierro columnas, mosalojtoque ica barras huan cables tlen tensión.",
+        "Nopa cilindro tlen tlatlajko kipixtok nopa escalera tlen tlejko ipan nopa kali kampa tlapaleuiaj uan nopa tlauili",
+        "Se torre tlen kipia chikuasej ieltlapal, tlen tlauel chipauak, ika se linterna uan se balcón"
+      ],
+      "historia": "Ipan 1875, se grupo tlen tlanamakakej kitlajtlanijkej nopa tekiuajkayotl ma kichijchiuakaj se yankuik tlauili tlen La Barra. Nopa torre kichijchijkej ipan 1879 ipan Pittsburgh, ika itlapaleuilis ingeniero J. Ramón de Ibarrola. Pampa nopa tlali eliyaya xali, san nopa cimiento ipati eliyaya 16,500 pesos.",
+      "datos": [
+        {
+          "t": "Kuatlatekoli",
+          "v": "Escalera tlen espiral ika 209 escalones"
+        },
+        {
+          "t": "Nochi etik",
+          "v": "140 toneladas"
+        },
+        {
+          "t": "Neluayotl",
+          "v": "Hexágono tlen kipia 8.2 metros ipan se lado, ki paleuia ipan pilares tlen cimientos"
+        },
+        {
+          "t": "Tlanextili tlen faro",
+          "v": "Eyi chipauak tlauili sejse 6 segundos"
+        },
+        {
+          "t": "Raridad",
+          "v": "San ya nopa tlauili tlen ni modelo o tlachijchiuali tlen nojua eltok."
+        }
+      ]
+    },
+    "espacio-cultural-metropolitano": {
+      "frase": "Eduardo Terrazas ki chijki nopa tlachijchiuali tlen eltoya inakastla nopa Laguna del Carpintero, uan ipan 2003 kikuepilik nopa altepetl se ueyi teatro teipa tlen tlajko siglo amo onkayaya.",
+      "mira": [
+        "Nopa torre tlen kipia se tepamitl tlen tlajko tlajko kipixtok nopa sistema tlen ika kichijchiuaj nopa teatro; nopa cuadrícula técnica eltok 20 m tlakpak tlen nopa escenario.",
+        "Nopa ueyi puerta tlen nopa kalixpamit ika ikisayan tonati: nopaya kalaki nopa tlanextili tlen teatro, tlen kipia 3.50 por 5.20 m.",
+        "Nopa esquina tlen tlajko tlajko, ipan inakastla Laguna del Carpintero"
+      ],
+      "historia": "Nopa tlali, ipan iteno ikisayan tonati tlen nopa laguna, eliyaya se tlasoli uan sokitl tlen temitoya ika xiuitl. Nopa tekitl pejki ipan 2001. Nopa arquitecto ya kichijchijki Cintermex uan Expo Tampico, nopa kali tlen eltoya inakastla.",
+      "datos": [
+        {
+          "t": "Teatro Principal",
+          "v": "1,154 tlali tlen kipiaj números"
+        },
+        {
+          "t": "Tlapoualistli tlen nopa escenario (proscenium)",
+          "v": "Iuejkaka: 14 m; Iuejkaka: 9 m"
+        },
+        {
+          "t": "Tlachichiuali",
+          "v": "Ipan 2001 hasta 2003"
+        },
+        {
+          "t": "Nochi tlali",
+          "v": "28,000 m2"
+        },
+        {
+          "t": "Kalitij",
+          "v": "Ome teatros, galería, museo Huasteca, biblioteca uan talleres"
+        }
+      ]
+    },
+    "puente-de-las-artes": {
+      "frase": "Xipano ipan nopa Laguna del Carpintero ika moikxi, tlen nopa calle Fidel Velázquez hasta nopa plaza tlen kisepanmakaj nopa METRO uan nopa Expo.",
+      "medida": {
+        "t": "Uextik",
+        "v": "Más tlen 280 m, kej kiijtoua nopa municipio",
+        "corto": "280 m iuejkaka"
+      },
+      "mira": [
+        "Nopa puente mokuepa ipan ome ojtli: ika se lado uan ika tlakpak, pampa kineki ma nesi nopa laguna",
+        "Ki paleuia ika tlapaleuilistli tlen V-shaped tepostli ipan piltetsitsij tlen chichiltik.",
+        "Bancos, xochimili uan linternas ipan nopa chichiltik piso tlen kuauitl"
+      ],
+      "historia": "Kipatlatok nopa uejkajkia puente tlen kuauitl, tlen ya kisentiliyaya nopa parque ika nopa Expo uan nopa METRO uan pejki kiixpoloua ipan octubre 2020. Nopa yankuik eli nopa tlajko tlen nopa Parque Laguna del Carpintero.",
+      "datos": [
+        {
+          "t": "Patlantik",
+          "v": "8 metros, para nejnemis uan moseuis uan nojkia para panos"
+        },
+        {
+          "t": "Nextiltekitlchiualistli",
+          "v": "Daniel Jesús Holguera Llerena, tlen nopa Holler oficina"
+        },
+        {
+          "t": "Tlapoualistli",
+          "v": "Marzo 2021, ika nopa achtoui etapa tlen nopa parque"
+        },
+        {
+          "t": "Ajkia pano",
+          "v": "San tlen nejnemij"
+        }
+      ]
+    },
+    "rueda-tampico": {
+      "frase": "Nopa rueda de Ferris motlaloua inakastla nopa laguna; kipia 32 góndolas uan, pampa se tlaneltokalistli tlen amo kuali, yon se tlen inijuantij amo kipia nopa número 13.",
+      "mira": [
+        "Nopa vinilos ipan nopa cabinas: ipan nopa cabinas físicas tlen nopa rueda onka mapaches, cangrejos uan tortas de la barda.",
+        "Nopa disco tlen eltok tlatlajko: se pantalla tlen 8 metros",
+        "Kema nopa rueda mokuepa, uelis tikitas: nopa laguna, nopa puente tlen ika nejnemij uan nopa Espacio Cultural Metropolitano."
+      ],
+      "historia": "Ipan agosto 2022, nopa tekitl ya kichijtoyaj kipano eyi xiuitl, uan nopa municipio kichijki se ultimátum: ma tlami achtoui metstli septiembre o ma kiixpolo nopa rueda de Ferris. Nopa empresa kiixtomayaya nopa atl tlen eltoya tlatsintla, pampa eltoya nechka nopa laguna, kichijki ma amo kichijchiuakaj nopa cimientos.",
+      "datos": [
+        {
+          "t": "Iuejkaka nopa rueda",
+          "v": "46 metros"
+        },
+        {
+          "t": "Peualistli",
+          "v": "Kipano 1,500 toneladas tlen tepostli uan cemento ipan 24 pilas"
+        },
+        {
+          "t": "Uejkatlaya",
+          "v": "Nopa tlapepecholi tlen tlalpacholi ipan se 30 metros iuejkaka"
+        },
+        {
+          "t": "Oktipa",
+          "v": "Nopa rueda ki chiua ome vueltas; nopa tlauilankayotl uejkaua kanaj 20 minutos; sejse góndola ueli kiuika 4 maseualmej."
+        },
+        {
+          "t": "Tlajtlanili tlen ajakatl",
+          "v": "Nopa rueda moketsa kema onka ajakatl tlen 50 km/h"
+        }
+      ]
+    },
+    "piramide-las-flores": {
+      "frase": "Huastec tepetl tlen tlali, calijtic huan xali, ax quipiya tetl: san ya nopa tlen mocahua tlen más tlen veinte.",
+      "mira": [
+        "Nopa escalera tlen mokaua ika oeste: se ueyi rampa ika balastras tlen kisa tlen nopa tepetl",
+        "Nopa banda gris tlen tlatsintla elij cal tlen tlapepecholi ipan nopa tlaltejpochtli",
+        "Se pasillo kinyakana nochi nopa tepetl, tlatsintla tlen nopa tepamitl tlen tlamokuitlauia."
+      ],
+      "historia": "Gordon Ekholm uan Wilfredo Du Solier kichijkej nopa achtoui tlatemolistli tlen científicos nikan ipan 1941 uan 1942. Ipan nopa tonali, yankuik altepemej nechka nochi kiixpolojtoyaj nopa tlali, uan nopa tepetl mokauayaya ipan se tlali tlen kitekiuiyayaj kej se tlali kampa kikixtiyayaj sokitl. INAH Instituto Nacional de Antropología y Historia) kikualchijchijki ipan 1991 uan 1997.",
+      "datos": [
+        {
+          "t": "Tlamapiluiloni",
+          "v": "Martes hasta domingo, tlen 10:00 hasta 18:00; tlami kalaki 17:30"
+        },
+        {
+          "t": "Kalakilistli",
+          "v": "Amotlainaketl"
+        },
+        {
+          "t": "Neluayotl",
+          "v": "Iuejkaka: 36 metros"
+        },
+        {
+          "t": "Kalitij",
+          "v": "26 pisos tlen mortero uan makuili tlen uejkajkia kichijchijkej"
+        },
+        {
+          "t": "Escaleras",
+          "v": "Tlen mokaua tlen majtlaktli uan se escaleras, tlen tlatlamantli tonali"
+        }
+      ]
+    },
+    "estadio-tamaulipas": {
+      "frase": "Nopa tlali tlen eltok tlatlajko Tampico uan Ciudad Madero pano sansejko tlatlajko tlen nopa tlali tlen ika motlalouaj.",
+      "mira": [
+        "Nopa kuauitl tlen eltok ika oeste: achtoui eliyayaj ome pisos uan nopa sekinok teipa kintlalijkej",
+        "Nopa chipauak tepamitl tlen eltok inakastla nopa VIP boxes tlen nopa estadio: nopaya ki ijtokej se terraza ipan 2022"
+      ],
+      "historia": "Nopa estadio kitlapojkej ipan 30 de abril de 1966 ika se tlateuilistli: se tlapejpenili tlen motlalojtiaj tlen nopa altepetl, tlen Tampico uan Ciudad Madero, tlateuiyayaj ika nopa equipo tlen Mónaco tlen Francia.",
+      "datos": [
+        {
+          "t": "Miekaan",
+          "v": "19,668; kemaj kitlapok kipixtoya 30,000, amo onkayaya sillas"
+        },
+        {
+          "t": "Empresa tlen kichijchiua kali",
+          "v": "ARVA"
+        },
+        {
+          "t": "Kemantika nopa tekitl",
+          "v": "15 metstli, tlen enero 1965 hasta abril 1966"
+        },
+        {
+          "t": "Campo de fútbol",
+          "v": "105 ika 68 metros"
+        },
+        {
+          "t": "Axka",
+          "v": "Tlaxelojli 1 tlen nopa sindicato tlen petroleros"
+        }
+      ]
+    },
+    "edificio-la-luz": {
+      "frase": "Sede tlen nopa empresa eléctrica uan tranvía; eliyaya nopa achtoui kali ipan puerto ika se kuauitl tlen hierro",
+      "mira": [
+        "Nopa kali eli semicircular ika itlachialis. I ventanas elij keja nopa Colosseo tlen Roma, ijkon kiijtoua nopa municipio.",
+        "Nopa puertas tlen nopa kali tlen eltoya ipan calle: ipan itlamian xiuitl 1980 eliyayaj kali kampa tlanamakayayaj",
+        "Kipixtoya makuili niveles ipan ipejya; ipan xiuitl noventa seyok kitlalijkej."
+      ],
+      "historia": "Nopa empresa ki tlakouik nopa tranvías tlen kiuikayayaj cahuayos uan nopa planta eléctrica, uan teipa ki chijki tranvías eléctricas. Nopa kali teipa kipixtoya oficinas tlen Instituto Mexicano de Seguridad Social IMSS, tiankistli uan se radio. Ipan xiuitl 1990, kipanoltijkej ipan Ministerio de Hacienda.",
+      "datos": [
+        {
+          "t": "Nopa achtoui empresa tlen iaxka",
+          "v": "Empresa de Luz Eléctrica, Potencia y Tracción, tlen nopa capital británica"
+        },
+        {
+          "t": "Nautlateuili",
+          "v": "Ki tlakoke ipan Inglaterra tlen nopa London Wolver Hampton Company"
+        },
+        {
+          "t": "Tlali",
+          "v": "Tlali tlen temitok uan tlen kikixtijtokej tlen ueyatl Tamesí"
+        },
+        {
+          "t": "Seyok tonali",
+          "v": "Nopa municipio kitlalia ipan ipejya xiuitl 1920"
+        },
+        {
+          "t": "Tlen amantsi motekiuia",
+          "v": "Oficinas del Sistema de Administración de Impuestos"
+        }
+      ]
+    },
+    "palacio-municipal": {
+      "frase": "Ome ajakatl tlen tlauel chikauak ipan septiembre 1933 kiixtlapachojkej nopa inauguración.",
+      "mira": [
+        "Nopa campana tlen eltok ipan balcón tlatlajko: se tlaixkopinkayotl tlen nopa tlen eltok ipan Dolores, tlen temakak ipan 1965",
+        "Nopa escudo tlen Tampico tlen eltok tlakpak tlen tlatlajko puerta",
+        "Nopa hierro puertas tlen nopa pasillo: inijuantij tlen achtoui eltoya ipan nopa kali"
+      ],
+      "historia": "Ipan 1826, nopa Consejo Municipal tekitiyaya tlen nopa Casas Consistoriales (Ayuntamiento). Ipan 1925, kichijchijkej se palacio ipan nopa esquina tlen calles Colón uan Carranza, nama nopa kali DIF (Sistema Nacional para el Desarrollo Integral de la Familia), tlen nimantsi mochijqui tlauel pilsiltsi. Nopa kali tlen nama eltok mosentlalijtoyaj ki temitis nochi nopa kali, tlen ajsis ipan calle 20 de Noviembre, pero amo kema tlami.",
+      "datos": [
+        {
+          "t": "Kalmanani",
+          "v": "Enrique Canseco, nojkia tlajkuilojketl tlen nopa bajorrelieve ipan nopa Sala del Consejo"
+        },
+        {
+          "t": "Fachada",
+          "v": "Eyi pisos tlen tetl tlen chichiltik, ika estilo neoclásico"
+        },
+        {
+          "t": "Escalera",
+          "v": "Se escalera tlen kichijchijtokej ika granito chichiltik, eltok ipan calle Cristóbal Colón"
+        },
+        {
+          "t": "Mural tlen más ueyi",
+          "v": "Nopa tlakatl uan nopa siuatl, tlen Carlos Sens Rendón: 174 m2 ipan ome pisos"
+        },
+        {
+          "t": "Tekiutl",
+          "v": "Oficinas tlen Ayuntamiento uan biblioteca tlen altepetl"
+        }
+      ]
+    },
+    "estacion-ferrocarril": {
+      "frase": "Kipatlatok nopa estación tlen kiixpolok nopa tesiuitl tlen 1933; nopa tlami tren tlen kiuika maseualmej kistejki ipan junio 1993.",
+      "mira": [
+        "Nopa linternas tlen kitlalijtoyaj ipan tepamitl, nopa tepamitl uan nopa hierro, ipan estilo californiano",
+        "Nopa plataforma tlen tlatsaktok ika ikisayan tonati; nopa kali kipixtoya 3 plataformas uan 6 ojtli tlen ferrocarril"
+      ],
+      "historia": "Nopa achtoui estación kitlapojkej ipan 17 de abril de 1890. Milenio kiijtoua tlen kipolojkej eliyaya se tlitl, uan sekinok tlamantli pampa nopa tesiuitl tlen panok ipan 1933. Kemaj kichijchiuayayaj nopa yankuik estación, ajsiyayaj uan kisayayaj trenes tlen se pilchajtsi tlen kichijchijtoyaj ika kuauitl.",
+      "datos": [
+        {
+          "t": "Kalmanani",
+          "v": "Carlos Greenham, 1934 tekitl"
+        },
+        {
+          "t": "Oktipa",
+          "v": "Chicalote, San Luis, Tampico (L linea)"
+        },
+        {
+          "t": "Kanke tias",
+          "v": "Monterrey, San Luis Potosí uan Magozal"
+        },
+        {
+          "t": "Ipati",
+          "v": "Ipan nopa tonali kipano tlajko millón pesos"
+        },
+        {
+          "t": "INAH Registro",
+          "v": "280380010130"
+        }
+      ]
+    },
+    "iest-anahuac": {
+      "frase": "Nopa universidad kichijchijkej ipan 1974 uan tlamachtijtok ipan ni campus tlen septiembre 1984.",
+      "nota": "Nopa kali tlen eltok ipan nopa 3D modelo mosentlalijtok ipan tlaixkopinkayomej tlen 2022 hasta 2025, se tlaixkopinkayotl tlen kikixtijkej ipan iluikaktli achtoui tlen 2018, uan tlen uejkapantik tlen satélite tlen 2023, ika se margen de error tlen 2 a 3 metros. Nopa tepamitl tlen tlajko tlajko tlen eltok inechko nopa gimnasio, tlen eltok tlatlajko, tlen eltok tlakuitlapan, nopa muebles uan nopa carros elij tlaixkopinkayomej tlen nechka. Nopa tlajkuiloli uan tlajkuiloli tlen nopa universidad, uan nopa paneles solares tlen ki ijtokej ipan 2024, ax ijkuilitok pampa ax niueli nij panok kanke eltok. Nopa atlas ax mosentlalijtok ika nopa universidad.",
+      "mira": [
+        "Nopa ueyi kali tlen kichijchijtokej ika cemento, ika i cilindro ipan i esquina, nopa arco tlen ladrillo tlen ika kalaki uan nopa plantadores tlen eltok ipan nopa esplanada, kej ipan agosto 2024",
+        "Nopa tepamitl tlen tlachijchiuali tlen eltok iixko nopa xochimili tlen achtoui eltoya tlatlajko tlen nopa biblioteca; ama nopa lugar itoka Networking Center.",
+        "Ciencias de la Salud, ika i rayas azul-grises ipan ixayak, uan nopa auditorio chipauak tlen eltok inakastla nopa plaza paraguas, kej ipan septiembre 2025"
+      ],
+      "historia": "Nopa universidad kichijchijkej ipan 9 de septiembre de 1974. Nopa tetl tlen ika kichijchijkej nopa universidad kitlalijkej ipan noviembre de 1983.",
+      "datos": [
+        {
+          "t": "Mocha",
+          "v": "Av. Dr. Burton E. Grossman 501 Poniente, Altamira"
+        },
+        {
+          "t": "Ciencias de la Salud",
+          "v": "Nopa achtoui tlamachtili tlami ipan diciembre 2014, ika 18 tlamachtiloyan uan kipano 5,000 m2"
+        },
+        {
+          "t": "Auditorio, sala de conferencias uan eventos",
+          "v": "Maestro David Gómez Auditorio, tlen kitlapojkej ipan abril 2019"
+        },
+        {
+          "t": "Nopa yankuik",
+          "v": "Centro de Redes, peuas ipan 5 de septiembre de 2025"
+        }
+      ]
+    },
+    "uat-centro-sur": {
+      "frase": "Nopa Biblioteca Central, ika i escaleras tlen eltok ipan nopa arco, kitlapojkej ipan octubre 2006 uan eli nopa tlamantli tlen más moixmati ipan nopa campus.",
+      "nota": "Nopa Biblioteca, Derecho, Ingeniería, Negocios, nopa edificio mural, Enfermería, Odontología uan nopa Gimnasio Multidisciplinario kichijchijkej ika tlaixkopinkayomej; se keski tlen ni tlaixkopinkayomej ax kipiaj tonali. Nopa tlapepecholi tlen nopa kali eltok tlen mapas tlen tlapojtokej, uan nopa iuejkaka eltok tlen 2023 tlaixkopinkayomej tlen satélite, ika se margen de error tlen 2 a 4 metros. Nopa sekinok tlamantli san kiixnextiaj nopa estilo tlen inintlamachtil uan elij sanse: nopa fachas tlen tlakuitlapan, Gimnasio Olímpico, Centro de Excelencia, nopa centro de guardería, puertas, lugares de estacionamiento uan carros. Kiixtomayayaj kanke eltoya nopa escuela secundaria; Ax nijpantik se amatl tlen ijkuilijtok. Nopa tlaixkopinkayomej san kiixnextiaj ika colores, amo kiixnextiaj nopa tlaixkopinkayotl, uan nopa cresta amo kiixkopinkej. Nopa atlas ax kipia tleno ika nopa universidad.",
+      "mira": [
+        "Nopa Biblioteca: chichiltik escalones tlen tlejko ipan nopa arco, nopa chichiltik volumen kampa kalaki, uan nopa tabletas tlen eltok ika sur, kej nesi ipan se tlaixkopinkayotl tlen kikixtijkej ipan marzo 2025",
+        "Nopa plaza circular tlen Ingeniería, ika itepa tlen kipia naranja uan toldos tlen tlauili, kej nesi ipan se tlaixkopinkayotl tlen kikixtijkej ipan febrero 2026.",
+        "Comercio uan Administración, ika i marcos chichiltikej ipan columnas uan nopa volumen tlen tlatlajko tlen kichijchijtokej ika vidrio."
+      ],
+      "historia": "Nopa UAT kichijchijkej ipan 30 tlen octubre tlen 1950. Nopa Facultad de Ingeniería kitlapok tlamachtili ipan 22 tlen noviembre tlen 1956.",
+      "datos": [
+        {
+          "t": "Biblioteca Central",
+          "v": "7,925 m2 kichijchijkej, ika 1,000 tlajtolkuepanij sansejko"
+        },
+        {
+          "t": "Tlapaxalolistli ipan biblioteca",
+          "v": "86,576 ipan 2025"
+        },
+        {
+          "t": "Nopa yankuik",
+          "v": "Preparatoria UAT Tampico, ipan tlamachtili tlen 17 de agosto de 2026 kampa eltoya nopa Laboratorio de Ingeniería Experimental"
+        },
+        {
+          "t": "Tlachijchiuali tlen 2026",
+          "v": "Nopa Edificio E tlen Odontología tlami"
+        }
+      ]
+    }
+  }
+}
