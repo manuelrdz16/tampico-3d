@@ -10,10 +10,11 @@ import { Auto, Lancha, Oleaje, giroCorto, desvio } from './fisica.js';
 import { Terreno } from './terreno.js';
 import { auto as modeloAuto, lancha as modeloLancha, sombra, Rocio } from './modelos.js';
 import { Mando } from './mando.js';
+import { t, raw } from '../i18n/index.js';
 const G = Math.PI / 180, lim = (x, a, b) => Math.min(b, Math.max(a, x)), PASO = 1 / 90;
 /** Cámaras: distancia atrás, altura, altura de la mira, adelanto de la mira, rapidez con que sigue el rumbo */
 const CAMARAS = { auto: [[9.6, 3.2, 1.2, 6, 4.2], [25, 11, 1, 8, 3], [-1.15, 1.46, 1.3, 14, 14]], lancha: [[12.5, 3.9, 1.2, 6, 2.6], [32, 13, .8, 9, 2], [-.4, 2.05, 1.5, 16, 9]] };
-const pilas = PILAS.map(([a, b, r]) => ({ ...aLocal(a, b), r })), HORAS = [17.1, 18.6, 20.5, 8, 12.5], VUELTA = ['brisa', 'norte', 'calma'], NV = { brisa: 'Brisa', norte: 'Norte', calma: 'Calma' };
+const pilas = PILAS.map(([a, b, r]) => ({ ...aLocal(a, b), r })), HORAS = [17.1, 18.6, 20.5, 8, 12.5], VUELTA = ['brisa', 'norte', 'calma'];
 
 export class Manejo {
   constructor({ mapa, escena, relieve, mar, monumentos, puentes, tiendas, vida, api, alSalir }) {
@@ -23,7 +24,7 @@ export class Manejo {
   /** desde: [lon, lat, rumbo en grados] o null para empezar donde está la vista */
   async entrar(tipo, desde) {
     const m = this.mapa, c = desde ?? [m.getCenter().lng, m.getCenter().lat, m.getBearing()], p = aLocal(c[0], c[1]), h = (c[2] ?? m.getBearing()) * G; await this.suelo.cargar(p.x, p.z); let q;
-    if (tipo === 'auto') { q = this.enCalle(p.x, p.z, h, desde ? 160 : 700); if (!q) return 'No hay una calle cerca. Acércate a la ciudad e inténtalo de nuevo.'; } else { if (!this.mar.agua) return 'El agua todavía se está cargando.'; const a = this.suelo.aguaCerca(p.x, p.z); if (!a) return 'No hay agua navegable cerca.'; q = { ...a, h }; await this.suelo.cargar(a.x, a.z); }
+    if (tipo === 'auto') { q = this.enCalle(p.x, p.z, h, desde ? 160 : 700); if (!q) return t('drive.errNoStreet'); } else { if (!this.mar.agua) return t('drive.errWaterLoading'); const a = this.suelo.aguaCerca(p.x, p.z); if (!a) return t('drive.errNoWater'); q = { ...a, h }; await this.suelo.cargar(a.x, a.z); }
     const nuevo = !this.activo; this.tipo = tipo; this.v = tipo === 'auto' ? new Auto() : new Lancha(); this.v.poner(q.x, q.z, q.h, tipo === 'auto' ? this.relieve.altura(q.x, q.z) + (q.y ?? .1) : 0); if (q.alto) this.v.y = q.alto; this.suelo.cm = this.suelo.co = null; this.suelo.cercar(q.x, q.z);
     for (const o of [...this.grupo.children]) this.grupo.remove(o); this.modelo = tipo === 'auto' ? (this.mA ??= modeloAuto(this.uNoche)) : (this.mL ??= modeloLancha(this.uNoche)); this.grupo.add(this.modelo, tipo === 'auto' ? this.sombra : this.rocio.o); this.hc = this.v.h; this.dCam = null; this.corte = 0; this.nombre = this.detalle = '';
     if (nuevo) { this.antes = { fov: m.getVerticalFieldOfView(), max: m.getMaxZoom(), pitch: m.getMaxPitch(), min: m.getMinZoom() }; this.activo = true; this.mando = new Mando({ accion: a => this.accion(a), lienzo: m.getCanvasContainer() }); for (const k of ['dragPan', 'dragRotate', 'scrollZoom', 'touchZoomRotate', 'touchPitch', 'doubleClickZoom', 'keyboard', 'boxZoom']) m[k]?.disable(); m.stop(); m.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); m.setMaxPitch(89); m.setMaxZoom(24); m.setCenterClampedToGround?.(false); this.escena.distMin = 600; this.escena.escena.add(this.grupo); this.escena.reflejables.push(this.grupo); document.body.classList.add('manejando'); this.nombres('none'); this.api.nombres.conducir(true); }
@@ -40,8 +41,8 @@ export class Manejo {
   /** Campo de visión: se abre con la velocidad */
   fov(rap = this.abre ?? 0) { const c = this.mapa.getContainer(), v = c.clientHeight > c.clientWidth, f = Math.round((this.cam === 2 ? (v ? 74 : 60) : v ? 64 : 48) + rap * (v ? 14 : 16)); if (f !== this.fv) { this.fv = f; this.mapa.setVerticalFieldOfView(f); } this.vert = v; }
   accion(a) {
-    if (a === 'salir') this.salir(); else if (a === 'camara') { this.cam = (this.cam + 1) % 3; this.fov(); this.mando.ayudar(['Cámara cercana', 'Cámara lejana', 'Cámara a bordo'][this.cam]); }
-    else if (a === 'hora') { this.ih = ((this.ih ?? 0) + 1) % HORAS.length; this.api.hora(HORAS[this.ih]); const h = HORAS[this.ih]; this.mando.ayudar(`Son las ${String(h | 0).padStart(2, '0')}:${String(Math.round(h % 1 * 60)).padStart(2, '0')}`); } else if (a === 'viento') { const v = VUELTA[(VUELTA.indexOf(this.api.estado.viento) + 1) % 3]; this.api.viento(v); this.suelo.ventana = null; this.mando.ayudar('Viento: ' + NV[v]); }
+    if (a === 'salir') this.salir(); else if (a === 'camara') { this.cam = (this.cam + 1) % 3; this.fov(); this.mando.ayudar([t('drive.camClose'), t('drive.camFar'), t('drive.camOnboard')][this.cam]); }
+    else if (a === 'hora') { this.ih = ((this.ih ?? 0) + 1) % HORAS.length; this.api.hora(HORAS[this.ih]); const h = HORAS[this.ih]; this.mando.ayudar(t('drive.timeSay', { time: `${String(h | 0).padStart(2, '0')}:${String(Math.round(h % 1 * 60)).padStart(2, '0')}` })); } else if (a === 'viento') { const v = VUELTA[(VUELTA.indexOf(this.api.estado.viento) + 1) % 3]; this.api.viento(v); this.suelo.ventana = null; this.mando.ayudar(t('drive.windSay', { wind: t(`wind.${v}.name`) })); }
     else if (a === 'otro') { const [lon, lat] = aLonLat(this.v.x, this.v.z); this.entrar(this.tipo === 'auto' ? 'lancha' : 'auto', [lon, lat, this.v.h / G]).then(e => { if (e) this.mando.ayudar(e); }); } else if (a === 'volver') this.volver();
   }
   volver() { const v = this.v; if (this.tipo === 'auto') { const q = this.enCalle(v.x, v.z, v.h, 400); if (q) { v.poner(q.x, q.z, q.h, v.y); v.y = q.alto ?? this.suelo.piso(q.x, q.z, v.y); } } else { const q = this.suelo.aguaCerca(v.x, v.z, 30); if (q) v.poner(q.x, q.z, v.h); } }
@@ -94,9 +95,9 @@ export class Manejo {
   }
   /** Distancia libre de muros desde un punto hacia una dirección */
   libre(x, z, dx, dz, max) { const S = this.suelo.muros; let m = max; for (let i = 0; i < S.length; i += 4) { const ax = S[i] - x, az = S[i + 1] - z, ex = S[i + 2] - S[i], ez = S[i + 3] - S[i + 1], den = dx * ez - dz * ex; if (Math.abs(den) < 1e-6) continue; const t = (ax * ez - az * ex) / den; if (t < .5 || t >= m) continue; const u = (ax * dz - az * dx) / den; if (u >= -.02 && u <= 1.02) m = t; } return m; }
-  letrero(t, mundo) {
-    if (t - (this.tl ?? 0) > 350) { this.tl = t; const v = this.v, [vo, va] = aLonLat(v.x, v.z); this.api.nombres.seguir(vo, va, v.h); if (this.tipo === 'auto') { const a = mundo.puente ? 'Puente Tampico' : mundo.via && mundo.via.d < mundo.via.w + 3 ? mundo.via.n : ''; this.nombre = a || (mundo.via && mundo.via.d < mundo.via.w + 3 ? 'Calle sin nombre' : 'Fuera de la calle'); const col = this.api.nombres.colonia(vo, va); this.detalle = 'Hacia el ' + ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste'][Math.round((v.h / G + 360) % 360 / 45) % 8] + (col ? ', cerca de ' + col : ''); }
-      else if (!this.pn && t - (this.tn ?? -9e9) > 1800) { this.pn = true; this.tn = t; this.suelo.cuerpo(v.x, v.z).then(r => { this.nombre = r.nombre || ({ mar: 'Golfo de México', rio: 'Río Pánuco', laguna: 'Laguna', canal: 'Canal' }[r.tipo] ?? 'Mar abierto'); }).catch(() => { }).finally(() => { this.pn = false; }); this.detalle = 'Viento: ' + NV[this.api.estado.viento].toLowerCase(); } }
+  letrero(tMs, mundo) {
+    if (tMs - (this.tl ?? 0) > 350) { this.tl = tMs; const v = this.v, [vo, va] = aLonLat(v.x, v.z); this.api.nombres.seguir(vo, va, v.h); if (this.tipo === 'auto') { const a = mundo.puente ? 'Puente Tampico' : mundo.via && mundo.via.d < mundo.via.w + 3 ? mundo.via.n : ''; this.nombre = a || (mundo.via && mundo.via.d < mundo.via.w + 3 ? t('drive.unnamedStreet') : t('drive.offStreet')); const col = this.api.nombres.colonia(vo, va); const dirs = raw('drive.dirs') ?? ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste']; this.detalle = t('drive.heading', { dir: dirs[Math.round((v.h / G + 360) % 360 / 45) % 8] }) + (col ? t('drive.near', { place: col }) : ''); }
+      else if (!this.pn && tMs - (this.tn ?? -9e9) > 1800) { this.pn = true; this.tn = tMs; this.suelo.cuerpo(v.x, v.z).then(r => { const w = raw('drive.water') ?? {}; this.nombre = r.nombre || (w[r.tipo] ?? w.open ?? 'Mar abierto'); }).catch(() => { }).finally(() => { this.pn = false; }); this.detalle = t('drive.windSay', { wind: t(`wind.${this.api.estado.viento}.name`).toLowerCase() }); } }
     this.mando.tablero({ kmh: Math.abs(this.v.v) * 3.6, lugar: this.nombre ?? '', detalle: this.detalle ?? '' });
   }
 }

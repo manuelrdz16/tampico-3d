@@ -27,6 +27,7 @@ import { Giro } from './giro.js';
 import { Rutas } from './rutas.js';
 import { Cinta } from './cinta.js';
 import { Nombres } from './nombres.js';
+import { getLang, t } from './i18n/index.js';
 
 const q = new URLSearchParams(location.search), numero = (k, a, b, d) => { const v = parseFloat(q.get(k)); return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d; };
 export const INICIO = innerWidth < innerHeight ? [-97.8583, 22.2119, 16, 73, 241] : [-97.8575, 22.2122, 16.3, 74, 232];
@@ -104,7 +105,7 @@ async function arrancar() {
     holgura(si) { if (si === !!api.holgado) return; api.holgado = si; const x = si ? .3 : 0; mapa.setMinZoom(si ? 9 : 9.6); mapa.setMaxBounds([[LIMITES[0] - M - x, LIMITES[1] - M - x], [LIMITES[2] + M * 1.6 + x, LIMITES[3] + M + x]]); },
     pinchar(l) { mapa.getSource('lugares').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { n: l.n }, geometry: { type: 'Point', coordinates: [l.lon, l.lat] } }] }); },
     elegir(id) { monumentos.elegido = id; repintar(); },
-    enlace() { const u = new URL(location.href.split(/[?#]/)[0]), c = mapa.getCenter(), p = u.searchParams; p.set('vista', [c.lng.toFixed(5), c.lat.toFixed(5), mapa.getZoom().toFixed(2), mapa.getPitch().toFixed(0), mapa.getBearing().toFixed(0)].join(',')); p.set('hora', estado.hora.toFixed(1)); if (estado.capa !== 'ciudad') p.set('capa', estado.capa); if (estado.capa === 'rutas' && ui.tarjeta.r) p.set('ruta', ui.tarjeta.r.n); if (estado.viento !== 'brisa') p.set('viento', estado.viento); if (estado.satelite) p.set('satelite', '1'); return u.href.replaceAll('%2C', ','); },
+    enlace() { const u = new URL(location.href.split(/[?#]/)[0]), c = mapa.getCenter(), p = u.searchParams; p.set('vista', [c.lng.toFixed(5), c.lat.toFixed(5), mapa.getZoom().toFixed(2), mapa.getPitch().toFixed(0), mapa.getBearing().toFixed(0)].join(',')); p.set('hora', estado.hora.toFixed(1)); if (estado.capa !== 'ciudad') p.set('capa', estado.capa); if (estado.capa === 'rutas' && ui.tarjeta.r) p.set('ruta', ui.tarjeta.r.n); if (estado.viento !== 'brisa') p.set('viento', estado.viento); if (estado.satelite) p.set('satelite', '1'); if (getLang() !== 'es') p.set('lang', getLang()); return u.href.replaceAll('%2C', ','); },
   };
   // Calidad al vuelo: solo cuenta cuadros con la página a la vista, sin teselas a medio cargar y pasados los primeros segundos
   function ajustar(e) { const otro = e.nivel !== estado.calidad; estado.calidad = e.nivel; escena.ahorro = edificios.ahorro = e.ahorro; if (mar.agua) mar.agua.ahorro = e.ahorro; mapa.setPixelRatio(densidadPx()); if (otro) { mar.fijarCalidad(e.nivel); mar.fijar(estadoAgua()); arboles.armar(); escena.sombraSucia = true; } sucio = true; repintar(); }
@@ -116,4 +117,4 @@ async function arrancar() {
   const t0 = performance.now(), mira = setInterval(() => { const ok = edificios.lista && monumentos.listos && mar.listo && mapa.areTilesLoaded() && escena.cuadros > 3; if (ok || performance.now() - t0 > 30000) { if (ok && !mar.fallo && mapa.getLayer('agua')) mapa.setPaintProperty('agua', 'fill-color', ['match', ['get', 'tipo'], 'mar', '#e0cb9f', 'laguna', '#6f9896', 'canal', '#62807f', '#66878a']); /* bajo el mar 3D va arena: la orilla no deja ver una franja azul */ ui.cargado(); if (ok) { window.listo = true; clearInterval(mira); repintar(); setTimeout(() => animar().catch(e => console.warn('vida', e)), 60); setTimeout(() => calles3d.precompilar(escena, edificios).catch(e => console.warn('sombreadores', e)), 400); if (['auto', 'lancha'].includes(q.get('modo'))) ui.manejar(q.get('modo'), null); } } else repintar(); }, 250);
 }
 function alfiler() { const c = document.createElement('canvas'); c.width = 56; c.height = 72; const g = c.getContext('2d'); g.fillStyle = '#e4572e'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(28, 68); g.bezierCurveTo(6, 42, 4, 34, 4, 27); g.arc(28, 27, 24, Math.PI, 0); g.bezierCurveTo(52, 34, 50, 42, 28, 68); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(28, 27, 9, 0, 7); g.fill(); return g.getImageData(0, 0, 56, 72); }
-arrancar().catch(e => { console.error('arranque', e); const a = document.querySelector('.carga'); if (a) a.innerHTML = '<span>No se pudo abrir el mapa. Revisa que tu navegador tenga WebGL 2.</span>'; });
+arrancar().catch(e => { console.error('arranque', e); const a = document.querySelector('.carga'); if (a) a.innerHTML = `<span>${t('meta.webglError')}</span>`; });

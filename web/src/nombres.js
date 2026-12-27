@@ -1,7 +1,9 @@
 // Nombres para ubicarse: comercios, servicios y lugares públicos como letreros del mapa, su búsqueda, su ficha y los pocos que se ven al manejar.
 import { json } from './datos.js';
+import { t, raw } from './i18n/index.js';
 const vacio = { type: 'FeatureCollection', features: [] }, KX = 103000, KY = 110750;
 export const GRUPOS = { comer: ['Comer', '#c25a1f'], compras: ['Compras', '#1f6f94'], salud: ['Salud', '#c0394b'], escuelas: ['Escuelas', '#6a56a3'], gasolina: ['Gasolina', '#46555e'], bancos: ['Bancos y trámites', '#2c7655'], hoteles: ['Hoteles', '#8d4a80'], mas: ['Parques, cultura y más', '#4c7a35'] };
+export const grupoNombre = k => t(`groups.${k}`);
 const COLOR = { cultura: '#a8721a', cine: '#a8721a', terminal: '#34508c', aero: '#34508c', panteon: '#6d7466', industria: '#6b6472', templo: '#8a6a3f', deporte: '#3d7d4a' };
 // Dibujos propios en caja de 24: M mueve, L línea, Z cierra, O círculo (x y radio), F rellena lo que sigue
 const DIBUJO = {
@@ -15,8 +17,7 @@ function icono(t, color, noche) {
   for (const [, op, r] of DIBUJO[t].matchAll(/([MLZOF])([^MLZOF]*)/g)) { const v = r.trim().split(/ +/); if (op === 'M') { cierra(); relleno = false; g.moveTo(X(v[0]), X(v[1])); } else if (op === 'L') g.lineTo(X(v[0]), X(v[1])); else if (op === 'Z') g.closePath(); else if (op === 'F') { cierra(); relleno = true; } else { if (!relleno) cierra(); g.moveTo(X(v[0]) + v[2] * q, X(v[1])); g.arc(X(v[0]), X(v[1]), v[2] * q, 0, 7); } } cierra();
   return g.getImageData(0, 0, S, S);
 }
-const MESES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
-export const mesDe = m => `${MESES[m % 100 - 1]} ${m / 100 | 0}`;
+export const mesDe = m => { const ms = raw('monthsDot') ?? ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.']; return t('common.monthYearFmt', { month: ms[m % 100 - 1] ?? '', year: m / 100 | 0 }); };
 const CAPAS = ['sitio-chico', 'sitio-grande'], BASE = ['nombre-lugar', 'nombre-parque'], T = ['Atlas Texto'], TB = ['Atlas Negrita'];
 
 export class Nombres {

@@ -1,0 +1,1168 @@
+{
+  "meta": {
+    "title": "Tampico 3D. The city between the river, the lagoons, and the Gulf",
+    "description": "An open 3D atlas of Tampico, Ciudad Madero, and Altamira: buildings, terrain, water, and monuments with open data.",
+    "mapAria": "3D map of Tampico",
+    "subtitle": "The city between the river, the lagoons, and the Gulf",
+    "toolsAria": "Tools",
+    "controlsAria": "Map controls",
+    "creditsButton": "Data: OpenStreetMap, Overture Maps, Google, Copernicus, and more",
+    "loading": "Preparing the city",
+    "webglError": "Could not open the map. Make sure your browser supports WebGL 2.",
+    "langSwitcherAria": "Language"
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "monthsDot": [
+    "Jan.",
+    "Feb.",
+    "Mar.",
+    "Apr.",
+    "May",
+    "Jun.",
+    "Jul.",
+    "Aug.",
+    "Sep.",
+    "Oct.",
+    "Nov.",
+    "Dec."
+  ],
+  "tools": {
+    "buscar": "Search",
+    "lugares": "Places",
+    "capas": "Layers",
+    "manejar": "Drive",
+    "recorrido": "Tour",
+    "luz": "Light and water",
+    "cifras": "By the numbers",
+    "acerca": "About"
+  },
+  "controls": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "north": "Face north",
+    "satellite": "Satellite imagery",
+    "share": "Share this view",
+    "time": "Change time"
+  },
+  "common": {
+    "close": "Close",
+    "source": "Source",
+    "approx": "approx.",
+    "noData": "No data",
+    "before2016": "2016 or earlier",
+    "dateFmt": "{month} {day}",
+    "monthYearFmt": "{month} {year}"
+  },
+  "wind": {
+    "brisa": {
+      "name": "Breeze",
+      "desc": "From the east and southeast, typical most of the year."
+    },
+    "norte": {
+      "name": "Norte",
+      "desc": "Cold front: strong winds and waves in the Gulf."
+    },
+    "calma": {
+      "name": "Calm",
+      "desc": "No wind. The water reflects the city."
+    }
+  },
+  "quality": {
+    "auto": "Auto",
+    "alta": "High",
+    "media": "Medium",
+    "ligera": "Light",
+    "note": "In Auto, the map adjusts to your device. Choose Light if it feels slow or your phone gets hot."
+  },
+  "groups": {
+    "comer": "Eat",
+    "compras": "Shopping",
+    "salud": "Health",
+    "escuelas": "Schools",
+    "gasolina": "Gas",
+    "bancos": "Banks and services",
+    "hoteles": "Hotels",
+    "mas": "Parks, culture and more"
+  },
+  "uses": [
+    "No data",
+    "Housing",
+    "Retail",
+    "Industry",
+    "Education",
+    "Health",
+    "Worship",
+    "Government and culture",
+    "Hotel",
+    "Tank",
+    "Office"
+  ],
+  "siteTypes": {
+    "plaza": "Shopping mall",
+    "super": "Supermarket",
+    "depto": "Department store",
+    "mercado": "Market",
+    "casa": "Home improvement and hardware",
+    "tienda": "Convenience store",
+    "comercio": "Retail",
+    "farmacia": "Pharmacy",
+    "hospital": "Hospital",
+    "clinica": "Clinic or health center",
+    "uni": "University",
+    "escuela": "School",
+    "gasolina": "Gas station",
+    "banco": "Bank",
+    "gobierno": "Public office",
+    "hotel": "Hotel",
+    "comida": "Restaurant",
+    "cafe": "Café",
+    "parque": "Park, plaza, or beach",
+    "cultura": "Culture and events",
+    "cine": "Movie theater",
+    "deporte": "Sports",
+    "templo": "Temple",
+    "terminal": "Bus terminal",
+    "aero": "Airport",
+    "panteon": "Cemetery",
+    "industria": "Port and industry"
+  },
+  "placeTypes": {
+    "monumento": "Monument",
+    "municipio": "Municipality",
+    "agua": "Water",
+    "laguna": "Lagoon",
+    "colonia": "Neighborhood",
+    "localidad": "Locality",
+    "parque": "Park",
+    "plaza": "Plaza",
+    "lugar": "Place",
+    "industria": "Industry",
+    "deporte": "Sports",
+    "escuela": "School",
+    "hospital": "Hospital",
+    "puerto": "Port",
+    "comercio": "Retail",
+    "playa": "Beach",
+    "aeropuerto": "Airport",
+    "calle": "Street",
+    "cultura": "Culture"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Store, hospital, school, neighborhood, street, or monument",
+    "routeTitle": "Route {n}",
+    "distance": "{dist} away",
+    "empty": "Nothing by that name. Try another word."
+  },
+  "places": {
+    "title": "Places",
+    "centuryXI": "11th c."
+  },
+  "drive": {
+    "title": "Drive",
+    "vehicleAria": "Vehicle",
+    "auto": "By car",
+    "lancha": "By boat",
+    "noteAuto": "Explore the streets. Choose where to start.",
+    "noteBoat": "Navigate rivers, lagoons, and the sea. Waves, wind, and current move the boat.",
+    "fromHere": "From here",
+    "fromHereAuto": "The nearest street to what you see",
+    "fromHereBoat": "The nearest water to what you see",
+    "starts": {
+      "auto": [
+        {
+          "name": "Plaza de Armas",
+          "note": "Historic center, next to the Cathedral"
+        },
+        {
+          "name": "Puente Tampico",
+          "note": "Climb up and cross the Pánuco toward Veracruz"
+        },
+        {
+          "name": "Avenida Hidalgo",
+          "note": "The main avenue, heading north"
+        },
+        {
+          "name": "Playa Miramar",
+          "note": "Costero Boulevard, with the Gulf alongside"
+        }
+      ],
+      "lancha": [
+        {
+          "name": "Río Pánuco, downtown",
+          "note": "Facing the Aduana Marítima"
+        },
+        {
+          "name": "Laguna del Carpintero",
+          "note": "Calm water; to the north you pass under Puente de las Artes"
+        },
+        {
+          "name": "Playa Miramar",
+          "note": "Open sea and breaking waves"
+        },
+        {
+          "name": "Escolleras",
+          "note": "The river mouth, between the Pánuco and the Gulf"
+        },
+        {
+          "name": "Laguna de Pueblo Viejo",
+          "note": "The widest one, south of the river"
+        },
+        {
+          "name": "Laguna del Chairel",
+          "note": "West of the city"
+        }
+      ]
+    },
+    "preparingAuto": "Getting the car ready",
+    "preparingBoat": "Getting the boat ready",
+    "startError": "Couldn’t start. Try again.",
+    "errNoStreet": "No street nearby. Move closer to the city and try again.",
+    "errWaterLoading": "The water is still loading.",
+    "errNoWater": "No navigable water nearby.",
+    "camClose": "Close camera",
+    "camFar": "Far camera",
+    "camOnboard": "Onboard camera",
+    "timeSay": "It’s {time}",
+    "windSay": "Wind: {wind}",
+    "unnamedStreet": "Unnamed street",
+    "offStreet": "Off street",
+    "heading": "Heading {dir}",
+    "near": ", near {place}",
+    "dirs": [
+      "north",
+      "northeast",
+      "east",
+      "southeast",
+      "south",
+      "southwest",
+      "west",
+      "northwest"
+    ],
+    "water": {
+      "mar": "Gulf of Mexico",
+      "rio": "Río Pánuco",
+      "laguna": "Lagoon",
+      "canal": "Canal",
+      "open": "Open sea"
+    },
+    "hud": {
+      "aria": "Vehicle controls",
+      "exit": "Exit",
+      "exitTitle": "Exit (Esc)",
+      "cameraAria": "Change camera",
+      "cameraTitle": "Camera (C)",
+      "timeAria": "Change time",
+      "timeTitle": "Time (L)",
+      "windAria": "Change wind",
+      "windTitle": "Wind (V)",
+      "switchVehicleAria": "Switch vehicle",
+      "switchVehicleTitle": "Switch vehicle (X)",
+      "switchToBoat": "Switch to boat",
+      "switchToCar": "Switch to car",
+      "returnAria": "Return to the street or open water",
+      "returnTitle": "Return to street or water (R)",
+      "keysAria": "Keys",
+      "steeringAria": "Steering wheel",
+      "brake": "Brake",
+      "gas": "Accelerate",
+      "keySpace": "Space",
+      "keysMove": "or arrows: drive",
+      "keysHandbrake": "handbrake",
+      "keysCam": "camera,",
+      "keysReturn": "return",
+      "keysTime": "time,",
+      "keysWind": "wind,",
+      "keysVehicle": "vehicle",
+      "keysLookZoom": "Drag to look, wheel to zoom out",
+      "keysHide": "hide this,",
+      "keysExit": "exit",
+      "helpTouch": "The joystick steers and also accelerates. Drag the view to look around.",
+      "helpAuto": "Arrow keys or WASD to drive. H shows or hides the keys.",
+      "helpBoat": "Arrow keys or WASD to navigate. H shows or hides the keys."
+    }
+  },
+  "layers": {
+    "title": "Layers",
+    "namesToggle": "Names and businesses",
+    "namesNote": "For orientation: shops, hospitals, schools, and more",
+    "namesGroupAria": "Which names are shown",
+    "layerGroupAria": "Map layer",
+    "chooseRoute": "Choose a route",
+    "items": {
+      "ciudad": {
+        "name": "City",
+        "text": "The city in natural light. Facades, colors, windows, sidewalks, and street markings are drawn; footprints and heights are data.",
+        "source": "Footprints from OpenStreetMap, Google Open Buildings, and Overture Maps",
+        "date": "Dec. 2026"
+      },
+      "altura": {
+        "name": "Height",
+        "text": "Meters from sidewalk to rooftop. Only some is measured in OpenStreetMap; the rest is satellite-based estimation.",
+        "source": "OpenStreetMap and Google Open Buildings 2.5D",
+        "date": "2023 estimate",
+        "legend": [
+          "Up to 3 m",
+          "6 m",
+          "10 m",
+          "16 m",
+          "28 m",
+          "50 m or more"
+        ]
+      },
+      "crecimiento": {
+        "name": "Growth 2016 to 2023",
+        "text": "The first year the satellite recognizes each building. The series begins in 2016: that color includes everything earlier. From afar, each square is colored by the share of its buildings that is new.",
+        "source": "Google Open Buildings 2.5D Temporal",
+        "date": "2016 to 2023",
+        "legendBefore": "2016 or earlier",
+        "legendNoSignal": "No clear signal"
+      },
+      "uso": {
+        "name": "Use",
+        "text": "Use recorded by the OpenStreetMap community or inferred from Overture places. Most houses do not have it.",
+        "source": "OpenStreetMap and Overture Maps",
+        "date": "Dec. 2026"
+      },
+      "poblacion": {
+        "name": "Population",
+        "text": "Residents per hectare in cells of about 150 m. This is a model that distributes the census over the buildings the satellite sees.",
+        "source": "Meta, High Resolution Settlement Layer",
+        "date": "Published in 2021",
+        "legendMax": "260 or more people/ha"
+      },
+      "relieve": {
+        "name": "Relief and lowlands",
+        "text": "Ground height above sea level. Blue: under 2 m. This is not a flood map: the model has errors of several meters.",
+        "source": "Copernicus DEM GLO-30, conditioned",
+        "date": "2011 to 2015"
+      },
+      "agua": {
+        "name": "Water 1984 to 2021",
+        "text": "How often water appeared at each point in 38 years of Landsat imagery. Light tones mark shorelines that come and go.",
+        "source": "JRC Global Surface Water 1.4, European Commission",
+        "date": "1984 to 2021",
+        "legendStart": "1% of months",
+        "legendMid": "Half",
+        "legendEnd": "Always"
+      },
+      "cobertura": {
+        "name": "Land cover",
+        "text": "What covers each 10 meters of terrain, based on radar and optical satellite imagery.",
+        "source": "ESA WorldCover v200",
+        "date": "2021",
+        "legend": [
+          "Tree cover",
+          "Shrubland",
+          "Grassland",
+          "Cropland",
+          "Built-up",
+          "Bare ground",
+          "Water",
+          "Wetland",
+          "Mangrove"
+        ]
+      },
+      "rutas": {
+        "name": "Transit routes",
+        "text": "How many routes run along each street. Tap a street to see which ones. Official alignments are from 2011 and 2022; some have since changed.",
+        "source": "Gobierno de Tamaulipas, traced over OpenStreetMap streets",
+        "date": "2011, 2022, and 2026"
+      },
+      "servicios": {
+        "name": "Services",
+        "text": "Health, education, culture, and transportation services in open data. Some places may be missing.",
+        "source": "OpenStreetMap and Overture Maps",
+        "date": "Dec. 2026",
+        "legend": [
+          "Health",
+          "Education",
+          "Culture",
+          "Transportation"
+        ]
+      },
+      "puerto": {
+        "name": "Port and industry",
+        "text": "Port precincts, industrial areas, warehouses, and tanks in Tampico, Madero, and Altamira.",
+        "source": "OpenStreetMap",
+        "date": "Dec. 2026",
+        "legend": [
+          "Industrial area",
+          "Port",
+          "Warehouse",
+          "Tank"
+        ]
+      }
+    }
+  },
+  "light": {
+    "title": "Light and water",
+    "time": "Time",
+    "date": "Date",
+    "wind": "Wind",
+    "quality": "Quality",
+    "sunTimes": "The sun rises at {sunrise} and sets at {sunset}."
+  },
+  "routes": {
+    "title": "Transit routes",
+    "searchLabel": "Number, neighborhood, or place",
+    "nearbyOnly": "Only routes where I’m looking",
+    "countOne": "{count} route",
+    "countMany": "{count} routes",
+    "emptyNearby": "None around here. Move or zoom out on the map.",
+    "emptySearch": "No routes with that name.",
+    "summary": "{total} routes with a 2026 concession; {mapped} with an alignment on the map.",
+    "filterSeries": "Routes with “{query}”",
+    "noGeometry": "This route has no alignment on the map",
+    "types": {
+      "b": "Bus or minibus",
+      "a": "Route car",
+      "v": "Van or combi"
+    },
+    "redMax": "18 or more",
+    "levels": {
+      "0": [
+        "No alignment",
+        "The published itinerary is not enough to place it on today’s streets. Only its terminals are shown."
+      ],
+      "1": [
+        "Field-surveyed",
+        "Route surveyed on board by the 2022 state transportation study."
+      ],
+      "2": [
+        "Official 2011 itinerary",
+        "Mapped street by street using the 2011 Periódico Oficial itinerary. Its length matches the 2012 registry."
+      ],
+      "3": [
+        "Approximate alignment",
+        "Drawn from the official 2011 itinerary, but some streets have changed names and some segments are inferred."
+      ]
+    },
+    "changes": {
+      "24": "Since April 25, 2026, it runs along avenida Las Torres and to the new ISSSTE hospital. The alignment shown is older.",
+      "26": "In April 2026, a change to its route was announced. The alignment shown is older.",
+      "38": "Since May 2026, it reaches the new ISSSTE hospital via avenida Las Torres. The alignment shown is older."
+    },
+    "changedLabel": "Changed.",
+    "pressNote": "Press note",
+    "loopLabel": "Departure and return",
+    "pointA": "point A",
+    "pointB": "point B",
+    "noTraceSuffix": ". No mapped route",
+    "approxSuffix": ". Approximate",
+    "service": "Service",
+    "insideMap": "Within the map",
+    "roundTrip": "Round trip",
+    "terminal": "Terminal",
+    "otherTerminal": "Other terminal",
+    "trace": "Alignment",
+    "concessionNote": "It has concessions in the May 2026 state list. It does not include schedules, stops, or fares.",
+    "sourcesLine": "Sources: {src} and {concesion}.",
+    "study2022": "2022 study",
+    "itineraries2011": "2011 itineraries",
+    "list2026": "2026 list",
+    "card": {
+      "aria": "Transit route",
+      "streetOne": "The street you tapped is served by",
+      "streetMany": "The street you tapped is served by {count}",
+      "expand": "Raise card",
+      "collapse": "Lower card",
+      "passingRoutes": "{count} routes pass here",
+      "choosePrompt": "Choose one to see its full route.",
+      "directionAria": "Direction shown",
+      "outbound": "Outbound",
+      "inbound": "Inbound",
+      "toward": "toward {place}",
+      "loopNote": "Loop: it leaves and returns to the same point. Arrows show the direction.",
+      "noMapNote": "No route on the map. Its terminals are listed under Details.",
+      "routeAria": "Route {n}, {name}",
+      "list": "List",
+      "fitAll": "Show all",
+      "details": "Details",
+      "remove": "Remove"
+    }
+  },
+  "card": {
+    "building": {
+      "fallbackTitle": "Building",
+      "height": "Height",
+      "sourceHow": "How we know",
+      "use": "Use",
+      "seenSince": "Seen since",
+      "footprint": "Footprint",
+      "note": "The footprint is data. The color, windows, and doors are illustrative.",
+      "how": {
+        "1": "Measured in OpenStreetMap",
+        "2": "Google satellite estimate (2023)",
+        "3": "Assumed, not measured"
+      }
+    },
+    "site": {
+      "whatIs": "What it is",
+      "address": "Address",
+      "zone": "Zone",
+      "near": "Near {place}",
+      "source": "Source",
+      "date": "Date",
+      "note": "May have moved or closed since then."
+    },
+    "store": {
+      "address": "Address",
+      "model": "Model",
+      "approximate": "Approximate",
+      "location": "Location",
+      "realFootprint": "Using the building’s real footprint",
+      "source": "Source",
+      "note": "The facade, colors, and cars are illustrative. The atlas is not affiliated with the brand.",
+      "altamaNote": "Opened in 2016. Since 2024 it has been called Galerías Altama.",
+      "placed": {
+        "huella": "On the most likely building footprint",
+        "local": "At the front of a larger building",
+        "suelta": "Next to the street, with no footprint in the data"
+      }
+    },
+    "monument": {
+      "year": "Year",
+      "height": "Height",
+      "centuryRange": "Between 1000 and 1250",
+      "spin360": "Spin 360",
+      "stop": "Stop",
+      "closer": "Up close",
+      "goBoat": "Go by boat",
+      "goCar": "Go by car",
+      "detailsSummary": "Details, history, and facts",
+      "lookCloser": "Look closer",
+      "history": "Its history",
+      "facts": "Facts",
+      "estHeightNote": "No published height is available: estimated from photographs. ",
+      "pubHeightNote": "Height published in {link}. ",
+      "quoteSource": "Quote source: {link}."
+    }
+  },
+  "tour": {
+    "endAria": "End the tour",
+    "prev": "Previous",
+    "next": "Next",
+    "finish": "Finish",
+    "stepOf": "{current} of {total}",
+    "stops": [
+      {
+        "title": "Plaza de Armas",
+        "text": "The cathedral facing the plaza began to rise in 1841, lost its nave in 1917, and was rebuilt with oil money.",
+        "sourceName": "Milenio"
+      },
+      {
+        "title": "The Customs House and the dock",
+        "text": "The Maritime Customs House opened on October 16, 1902, on the bank of the Pánuco, built with cast iron and English brick.",
+        "sourceName": "México Desconocido"
+      },
+      {
+        "title": "Sunset on the Pánuco",
+        "text": "In winter the sun sets on the other side of the river, over the Pueblo Viejo lagoon, a body of water of about 9,000 hectares.",
+        "sourceName": "CONABIO"
+      },
+      {
+        "title": "Puente Tampico",
+        "text": "Since 1988 it has linked Tamaulipas with Veracruz. The central span is 360 meters long, and the roadway sits 55 meters above the river to let ships pass through.",
+        "sourceName": "CAPUFE"
+      },
+      {
+        "title": "Laguna del Carpintero",
+        "text": "A lagoon of about 73 hectares in the middle of the city. On its shore are the METRO theater, from 2003, and the 50-meter Ferris wheel that has been turning since 2023. Puente de las Artes crosses it on foot.",
+        "sourceName": "Municipal planning program"
+      },
+      {
+        "title": "Pirámide de Las Flores",
+        "text": "A Huastec mound of earth, lime, and sand among houses. It was built between the years 1000 and 1250, and is the only one left of more than twenty.",
+        "sourceName": "INAH"
+      },
+      {
+        "title": "Barra Lighthouse",
+        "text": "A 40-meter iron tower made in Pittsburgh, lit in 1883 to mark the entrance to the Pánuco.",
+        "sourceName": "The Lighthouse Directory"
+      },
+      {
+        "title": "Playa Miramar and the jetties",
+        "text": "The Pánuco flows into the Gulf between two stone jetties and concrete cubes. The northern one is 1,470 meters long and can be walked to the beacon at the tip, watching ships pass by.",
+        "sourceName": "ASIPONA Tampico, 2026"
+      },
+      {
+        "title": "Port of Altamira",
+        "text": "It began on June 1, 1985 with a 250-meter dock. In 2025 it moved 18.5 million tons, more than triple the port of Tampico.",
+        "sourceName": "Secretaría de Marina, 2025"
+      }
+    ]
+  },
+  "stats": {
+    "title": "The city in numbers",
+    "unavailable": "Figures are not available.",
+    "zone": "Zone",
+    "allArea": "Entire map area",
+    "partialNote": "The map cuts off this municipality: figures cover the visible area, except for the census.",
+    "footprints": "Building footprints",
+    "popCensus": "Residents, 2020 Census",
+    "popSat": "Residents, satellite estimate",
+    "streets": "Vehicle streets",
+    "lowland": "Land below 2 m",
+    "intercensalNote": "The 2025 Intercensal Survey estimates {count} residents in private homes; it is a sample and has a margin of error. {censo}, {eic}, INEGI.",
+    "census2020": "2020 Census",
+    "eic2025": "EIC 2025",
+    "heightTitle": "Building height",
+    "heightBins": [
+      "Up to 4 m",
+      "4 to 7 m",
+      "7 to 10 m",
+      "10 to 20 m",
+      "Over 20 m"
+    ],
+    "heightNote": "Excluding {assumed} assumed heights. Only {osm} are measured in OpenStreetMap; {sat} are satellite estimates.",
+    "yearlyTitle": "Buildings appearing each year",
+    "yearlyNote": "Detected by satellite. {before} were already there in 2016 and {unclear} have no clear signal.",
+    "knownUseTitle": "Known use",
+    "noUseNote": "{pct} % of footprints have no recorded use.",
+    "landCoverTitle": "What covers the ground",
+    "landCover": {
+      "agua": "Water",
+      "pastizal": "Grassland",
+      "arbolado": "Tree cover",
+      "construido": "Built-up",
+      "cultivo": "Cropland",
+      "manglar": "Mangrove",
+      "humedal_herbaceo": "Wetland",
+      "suelo_desnudo": "Bare ground"
+    },
+    "areaNote": "{area} km² within the map. ESA WorldCover 2021.",
+    "footerNote": "Buildings: Overture 2026-12-16. Heights and years: Google Open Buildings 2.5D, 2016 to 2023. Terrain: Copernicus GLO-30, which includes trees and roofs."
+  },
+  "about": {
+    "title": "About",
+    "intro": "Tampico 3D is an open atlas of Tampico, Ciudad Madero, Altamira, and the northern shore of Veracruz. It is part of the {{a1}}México 3D{{/a1}} idea, where each city publishes its own map.",
+    "dataTitle": "What is data",
+    "dataItems": [
+      "Each building footprint, the terrain, the waterline, streets, and names.",
+      "Height, with its source: measured in OpenStreetMap, estimated by satellite, or assumed. Tap a building to see it.",
+      "The sun’s position at every hour and date.",
+      "The names of shops, schools, hospitals, and offices: 1,280 places with their source and date in the info card. They were selected from open data from December 2026, and 123 of the best-known were checked against another source. Some have already moved or closed, and many are missing: for example, more than half of the OXXO stores. Neighborhoods are approximate points, not boundaries.",
+      "The layout of the jetties, their 10-meter crest, their heights of 5.2 and 4 meters, and their three beacons, with the color and rhythm of each light: Tampico port authority and the Secretaría de Marina's Cuaderno de Faros, 2026.",
+      "The airport runways. The main one is 2,550 meters long."
+    ],
+    "drawingTitle": "What is drawn",
+    "drawingItems": [
+      "Colors, windows, doors, awnings, water tanks, and night lights. They do not describe the real building. The rooms and shops visible behind the glass are invented.",
+      "Wall, roof, and street materials, and the yards next to houses. Grass or bare ground comes from satellite imagery at 10-meter detail; finer details are drawn.",
+      "Tree species. Their location and height come from a satellite map.",
+      "The waves, sky, and clouds. Wind direction is one of three typical situations.",
+      "{{b}}Ships, boats, and airplanes are simulated.{{/b}} They are not anyone’s real positions or schedules. Ships follow the river channel and airplanes use the real runway, but how many pass, where they go, and their colors are made up. They pass more often than in real life.",
+      "On the jetties, the location of every stone and cube, the people, stalls, and raccoons. The Miramar Martian is a simplified version.",
+      "The car and the boat. The streets and shorelines they travel along are data, but traffic directions, traffic lights, traffic, and depth are not included. It is not for real driving or navigation.",
+      "The height, piers, and railings of the small bridges. Where they cross is data.",
+      "The monuments were modeled by hand using photos and public measurements. If it says \"approx.\", the height is estimated."
+    ],
+    "storesTitle": "Stores and malls",
+    "storesBody": "Store, pharmacy, gas station, and mall models are approximate. Their locations come from open data: {{a1}}Overture Maps{{/a1}}, version 2026-12-16, with records from Meta, Microsoft, Foursquare, AllThePlaces, and PinMeTo (CDLA Permissive 2.0, CC0, and Apache 2.0), checked against chain websites. The Galerías Altama frontage and the Liverpool on Hidalgo follow reference photos; the rest are generic. For large stores, the footprint is real and the parking-lot aisles are from OpenStreetMap. For smaller stores, the most likely footprint next to the point was chosen, so it may be the one next door. Facades, entrances, colors, sign heights, parking spaces, and cars are drawn, and some stores are missing. The names belong to their owners and appear in plain type, without logos. The atlas has no relationship with the brands.",
+    "iestTitle": "IEST Anáhuac campus",
+    "iestBody": "The building shapes come from a pre-2018 aerial photo and 2023 satellite heights, with a 2- to 3-meter margin. The main building, its esplanade, Health Sciences, and the auditorium follow university photos from 2022 to 2025, used only as visual reference. The curved roof next to the gym, low buildings built since 2017, rear areas, and cars are approximate. The atlas has no relationship with the university.",
+    "uatTitle": "UAT South Campus",
+    "uatBody": "Footprints come from open maps and heights from 2023 satellite data, with a 2- to 4-meter margin. The Central Library, mural building, Law, Engineering, Business, Nursing, Dentistry, and the Multidisciplinary Gymnasium follow photos, several undated, used only as visual reference. The other buildings, entrances, parking spaces, and cars are approximate, and the location of the new high school was inferred. The atlas has no relationship with the university.",
+    "moveTitle": "How to move around",
+    "moveItems": [
+      "On a phone: one finger moves, two fingers zoom, rotate, and tilt.",
+      "With a mouse: drag to move, use the wheel to zoom, and right-drag to rotate and tilt. On a trackpad, swipe with two fingers to zoom and drag with Control to rotate.",
+      "With a keyboard, after touching the map: arrows to move, plus and minus to zoom, Shift and arrows to rotate."
+    ],
+    "notTitle": "What it is not",
+    "notBody": "It is not for calculating floods or for construction. The open elevation data has errors of several meters, and this city is very low-lying.",
+    "sourcesTitle": "Sources and licenses",
+    "sourcesItems": [
+      "Streets, names, land use, and part of the buildings: © {{a1}}OpenStreetMap{{/a1}} contributors, ODbL.",
+      "Buildings and places: {{a1}}Overture Maps Foundation{{/a1}}, version 2026-12-16, ODbL and CDLA Permissive 2.0.",
+      "Businesses and services: Overture Maps, with data from Meta, Microsoft, Foursquare, and {{a1}}AllThePlaces{{/a1}}, and OpenStreetMap. Addresses checked against each chain’s websites, IMSS, Secretaría de Salud, Sistema de Información Cultural, and the Tampico 2026 tourism guide. The names belong to their owners; here they are only for wayfinding.",
+      "Building height and year: {{a1}}Google Open Buildings 2.5D Temporal{{/a1}}, CC BY 4.0.",
+      "Terrain: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided by the European Union and ESA.",
+      "Satellite imagery and water color: contains modified Copernicus Sentinel-2 data.",
+      "Water from 1984 to 2021: JRC Global Surface Water, European Commission.",
+      "Land cover: © ESA WorldCover 2021, CC BY 4.0.",
+      "Population and tree height: Meta and World Resources Institute, CC BY 4.0.",
+      "Transit routes: itineraries from the {{a1}}Periódico Oficial de Tamaulipas, November 3, 2011{{/a1}}, routes for 26 lines from the {{a2}}2022 state study{{/a2}}, terminals from {{a3}}2020 open data{{/a3}} (Libre Uso MX), and concessions from May 2026. We traced the street alignment ourselves.",
+      "Figures: INEGI, SEMAR, CAPUFE, and INAH, cited on each card. Jetties: ASIPONA Tampico, July 2026. Beacons: Secretaría de Marina, August 2026. Runway: OMA."
+    ],
+    "programTitle": "Program",
+    "programBody": "Open-source code under the MIT license, written from scratch with MapLibre GL JS, Three.js, and PMTiles. Monument models use CC BY 4.0. Figtree and Bricolage Grotesque typefaces, SIL Open Font License. Everything is served from this same site."
+  },
+  "share": {
+    "copied": "Link copied",
+    "inAddressBar": "The link is in the address bar",
+    "copyFailed": "Couldn’t copy the link"
+  },
+  "pause": {
+    "aria": "The map is paused",
+    "reopen": "Open again",
+    "autoMsg": "The map was paused to free up memory. It is reopening where you were.",
+    "manualMsg": "The map was paused to free up memory. Close other tabs and open it again: you’ll return to the same view."
+  },
+  "monuments": {
+    "catedral": {
+      "frase": "Its nave collapsed in 1917 and lightning brought down a tower; oil money raised it back up.",
+      "mira": [
+        "The clock on the east tower: installed in 1888, donated by a Spanish resident",
+        "Pediment mosaic: Christ Pantocrator from 1968, made with glass and gold leaf",
+        "A niche with a sculpture at the base of each tower"
+      ],
+      "historia": "It began in 1825 as a simple wooden structure. In the 1960s, architect Gochicoa redesigned the towers to make them twin towers and added the mosaic of Christ on the pediment.",
+      "datos": [
+        {
+          "t": "First design",
+          "v": "Lorenzo de la Hidalga, Spanish architect"
+        },
+        {
+          "t": "Reconstruction",
+          "v": "From 1922, led by engineer Ezequiel Ordóñez"
+        },
+        {
+          "t": "Consecration",
+          "v": "November 12, 1931"
+        },
+        {
+          "t": "Pink cantera stone",
+          "v": "Covered the facade around the 1960s"
+        },
+        {
+          "t": "Floor plan",
+          "v": "Latin-cross plan, with three naves"
+        }
+      ]
+    },
+    "kiosco-plaza-de-armas": {
+      "frase": "Eight undulating buttresses gave it the nickname Pink Octopus when it opened in November 1945.",
+      "mira": [
+        "Segmented dome with blue and yellow tiles, and a small lantern on top",
+        "Each arm emerges from a pillar, forms a volute, and reaches the base of the dome",
+        "Vents in the hollow base, which once housed an electric plant"
+      ],
+      "historia": "In 1955, when Hurricane Hilda flooded the area, it served as a shelter and dining hall for victims. One version says the arches do not imitate an octopus, but the bass clef in sheet music.",
+      "datos": [
+        {
+          "t": "Design",
+          "v": "Eng. Oliverio Sedeño and Arch. Roberto de la Garza Gutiérrez"
+        },
+        {
+          "t": "Master builder",
+          "v": "Moisés Pérez"
+        },
+        {
+          "t": "Material",
+          "v": "Reinforced concrete and pink artificial granite; other sources say quarry stone"
+        },
+        {
+          "t": "Opened by",
+          "v": "Mayor Fernando San Pedro Salem"
+        }
+      ]
+    },
+    "aduana-maritima": {
+      "frase": "Porfirio Díaz inaugurated it on October 16, 1902; it was assembled with cast iron and English brick brought as ship ballast.",
+      "mira": [
+        "Elevated iron corridor, assembled without a single weld",
+        "The corridor arches wrap around three of the four sides of the upper floor",
+        "Pediments with a porthole at the center"
+      ],
+      "historia": "An official account says the columns and ironwork came from France and the brick from England. Historian Octavio Herrera Pérez documents another version: brick from Monterrey and ornamental iron from Chicago.",
+      "datos": [
+        {
+          "t": "Construction began",
+          "v": "1896, under the Mexican Central Railway"
+        },
+        {
+          "t": "Initial budget",
+          "v": "1,850,000 pesos in gold"
+        },
+        {
+          "t": "Quarry stone",
+          "v": "Pink, brought from El Abra, San Luis Potosí"
+        },
+        {
+          "t": "Restoration",
+          "v": "Completed on September 20, 2026; cost about 30 million pesos"
+        }
+      ]
+    },
+    "puente-tampico": {
+      "frase": "It crosses the Pánuco with a 360-meter span and lets ships pass beneath a roadway 55 meters above the river.",
+      "mira": [
+        "Each tower supports 22 stays, all anchored to the median, not the edges",
+        "There is a pedestrian walkway on each side of the roadway, beside the yellow railing",
+        "No pier stands in the middle of the river, so large ships can pass unobstructed"
+      ],
+      "historia": "The studies were carried out between 1976 and 1978, and the crossing known as El 106 was chosen because it shortened the bridge and flooded less. When completed, it won the first edition of the International Alcántara Bridge Award, competing against works from Spain and Portugal.",
+      "datos": [
+        {
+          "t": "Builders",
+          "v": "Cyemsa, Pycsa, and ICA"
+        },
+        {
+          "t": "Total length",
+          "v": "1,543 meters, including the access viaducts"
+        },
+        {
+          "t": "Steel section",
+          "v": "293.5 meters at the center; the rest of the deck is concrete"
+        },
+        {
+          "t": "Foundation",
+          "v": "75-meter-deep elliptical caisson at the main pier"
+        },
+        {
+          "t": "Design wind",
+          "v": "Up to 250 kilometers per hour"
+        }
+      ]
+    },
+    "faro-ciudad-madero": {
+      "frase": "Iron tower made in Pittsburgh and inaugurated by Porfirio Díaz on February 5, 1883.",
+      "mira": [
+        "Seven sections of iron columns, tied together with crossbeams and stays",
+        "The central cylinder holds the stairway leading up to the service room and the light",
+        "A six-sided openwork tower, painted entirely white, with a lantern and balcony"
+      ],
+      "historia": "In 1875, a group of merchants asked the government for a new lighthouse for La Barra. The tower was built in 1879 in Pittsburgh, under the supervision of engineer J. Ramón de Ibarrola. Because the ground was sandy, the foundations alone cost 16,500 pesos.",
+      "datos": [
+        {
+          "t": "Stairway",
+          "v": "Spiral, with 209 steps"
+        },
+        {
+          "t": "Weight",
+          "v": "140 tons"
+        },
+        {
+          "t": "Base",
+          "v": "Hexagon 8.2 meters per side, on piles"
+        },
+        {
+          "t": "Signal",
+          "v": "Three white flashes every 6 seconds"
+        },
+        {
+          "t": "Rarity",
+          "v": "The only remaining example of its design"
+        }
+      ]
+    },
+    "espacio-cultural-metropolitano": {
+      "frase": "Eduardo Terrazas designed it beside Laguna del Carpintero, and in 2003 it gave the city a major theater again after half a century without one.",
+      "mira": [
+        "The curved-roof tower: it houses the fly loft, with the grid 20 m above the stage",
+        "The tall gate on the east courtyard: sets enter there, 3.50 by 5.20 m",
+        "The curved corner, on the Laguna del Carpintero side"
+      ],
+      "historia": "The site, on the lagoon’s eastern edge, was an overgrown dump for rubble and trash. The project began in 2001. The architect had already designed Cintermex and Expo Tampico, the neighboring building.",
+      "datos": [
+        {
+          "t": "Main theater",
+          "v": "1,154 numbered seats"
+        },
+        {
+          "t": "Stage opening",
+          "v": "14 m wide by 9 m high"
+        },
+        {
+          "t": "Construction",
+          "v": "From 2001 to 2003"
+        },
+        {
+          "t": "Area",
+          "v": "28,000 m²"
+        },
+        {
+          "t": "Inside",
+          "v": "Two theaters, a gallery, the Huasteca museum, a library, and workshops"
+        }
+      ]
+    },
+    "puente-de-las-artes": {
+      "frase": "Walk across Laguna del Carpintero, from Fidel Velázquez Boulevard to the plaza shared by the METRO and the Expo.",
+      "medida": {
+        "t": "Length",
+        "v": "More than 280 m, according to the municipality",
+        "corto": "280 m long"
+      },
+      "mira": [
+        "The bridge curves in two directions: sideways and upward, opening the view to the lagoon",
+        "It is supported by V-shaped steel legs on light-colored concrete piles",
+        "Benches, planters, and lamps line the reddish decking"
+      ],
+      "historia": "It replaced the old wooden bridge, which already linked the park with the Expo and the METRO and began to be dismantled in October 2020. The new bridge is the centerpiece of Parque Laguna del Carpintero.",
+      "datos": [
+        {
+          "t": "Width",
+          "v": "8 meters, for strolling and sitting as well as crossing"
+        },
+        {
+          "t": "Project",
+          "v": "Daniel Jesús Holguera Llerena, of the Holler firm"
+        },
+        {
+          "t": "Opening",
+          "v": "March 2021, with the park’s first stage"
+        },
+        {
+          "t": "Who crosses",
+          "v": "Pedestrians only"
+        }
+      ]
+    },
+    "rueda-tampico": {
+      "frase": "It turns beside the lagoon with 32 gondolas, and out of superstition none is numbered 13.",
+      "mira": [
+        "The cabin decals: on the real ones there are raccoons, blue crabs, and tortas de la barda",
+        "The center disk: an 8-meter screen",
+        "As it turns: the lagoon, the pedestrian bridge, and the Espacio Cultural Metropolitano"
+      ],
+      "historia": "By August 2022, construction had taken more than three years and the municipality issued an ultimatum: finish it before September or take it down. The company explained that groundwater, because of the lagoon’s proximity, had complicated the foundations.",
+      "datos": [
+        {
+          "t": "Diameter",
+          "v": "46 meters"
+        },
+        {
+          "t": "Foundation",
+          "v": "More than 1,500 tons of steel and concrete on 24 piles"
+        },
+        {
+          "t": "Depth",
+          "v": "Piles at 30 meters"
+        },
+        {
+          "t": "Ride",
+          "v": "Two rotations, about 20 minutes; 4 people fit in each gondola"
+        },
+        {
+          "t": "Wind limit",
+          "v": "It stops in winds of 50 km/h"
+        }
+      ]
+    },
+    "piramide-las-flores": {
+      "frase": "A Huastec mound of earth, lime, and sand, with no stone: it is the only one left of more than twenty.",
+      "mira": [
+        "The west stairway: a broad ramp with side walls that emerges from the mound",
+        "The gray band below is lime plaster over the earth core",
+        "A walkway circles the mound under the metal roof"
+      ],
+      "historia": "Gordon Ekholm and Wilfredo Du Solier carried out the first scientific excavations here in 1941 and 1942. By then, new neighborhoods had destroyed almost the entire site, and the mound was left on a lot used as a dump. INAH restored it in 1991 and 1997.",
+      "datos": [
+        {
+          "t": "Hours",
+          "v": "Tuesday to Sunday, 10:00 to 18:00; last entry 17:30"
+        },
+        {
+          "t": "Admission",
+          "v": "Free"
+        },
+        {
+          "t": "Base",
+          "v": "36 meters in diameter"
+        },
+        {
+          "t": "Inside",
+          "v": "26 layers of mortar and five older structures"
+        },
+        {
+          "t": "Stairways",
+          "v": "Remains of eleven, from different periods"
+        }
+      ]
+    },
+    "estadio-tamaulipas": {
+      "frase": "The border between Tampico and Ciudad Madero runs right through midfield.",
+      "mira": [
+        "The boxes on the west side: they began with two levels, and the rest were added later",
+        "The small white roof by the north end of the boxes: a terrace was announced there in 2022"
+      ],
+      "historia": "It opened on April 30, 1966, with a combined squad of local teams, including Tampico and Ciudad Madero, playing against Monaco from France.",
+      "datos": [
+        {
+          "t": "Seats",
+          "v": "19,668; when it opened, 30,000, with no individual seats"
+        },
+        {
+          "t": "Builder",
+          "v": "ARVA"
+        },
+        {
+          "t": "Construction",
+          "v": "15 months, from January 1965 to April 1966"
+        },
+        {
+          "t": "Pitch",
+          "v": "105 by 68 meters"
+        },
+        {
+          "t": "Owner",
+          "v": "Section 1 of the oil workers' union"
+        }
+      ]
+    },
+    "edificio-la-luz": {
+      "frase": "Home of the power and streetcar company; it was the port's first building with an iron frame.",
+      "mira": [
+        "Semicircular shape and windows the municipality compares to the Colosseum in Rome",
+        "The ground-floor arcades: in the late 1980s they were commercial spaces",
+        "It originally had five levels; one more was added in the 1990s"
+      ],
+      "historia": "The company bought the mule-drawn streetcars and the power plant, and later operated electric streetcars. The building later housed IMSS offices, shops, and a radio station. In the 1990s it passed to the Secretaría de Hacienda.",
+      "datos": [
+        {
+          "t": "First owner",
+          "v": "Compañía Eléctrica de Luz, Fuerza y Tracción, with British capital"
+        },
+        {
+          "t": "Frame",
+          "v": "Purchased in England from the London Wolver Hampton Company"
+        },
+        {
+          "t": "Site",
+          "v": "Reclaimed from the Tamesí River"
+        },
+        {
+          "t": "Another date",
+          "v": "The municipality dates it to the start of the 1920s"
+        },
+        {
+          "t": "Current use",
+          "v": "Sistema de Administración Tributaria offices"
+        }
+      ]
+    },
+    "palacio-municipal": {
+      "frase": "Two cyclones in September 1933 postponed its inauguration.",
+      "mira": [
+        "The bell on the central balcony: a replica of the Dolores bell, donated in 1965",
+        "The Tampico coat of arms above the middle door",
+        "The iron doors of the portico: they are original to the building"
+      ],
+      "historia": "From 1826, the Ayuntamiento operated out of the Casas Consistoriales. In 1925 a city hall was built at Colón and Carranza, now the DIF building, but it soon became too small. The current one was planned to fill the entire block, up to 20 de Noviembre, but it was never completed.",
+      "datos": [
+        {
+          "t": "Architect",
+          "v": "Enrique Canseco, also the creator of the bas-relief in the Sala de Cabildos"
+        },
+        {
+          "t": "Facade",
+          "v": "Three levels of gray cantera stone, in Neoclassical style"
+        },
+        {
+          "t": "Staircase",
+          "v": "Red granite, on Cristóbal Colón Street"
+        },
+        {
+          "t": "Largest mural",
+          "v": "El hombre y la mujer, by Carlos Sens Rendón: 174 m² across two levels"
+        },
+        {
+          "t": "Use",
+          "v": "Ayuntamiento offices and the city library"
+        }
+      ]
+    },
+    "estacion-ferrocarril": {
+      "frase": "It replaced the station destroyed by the 1933 hurricane; its last passenger train departed in June 1993.",
+      "mira": [
+        "The wall lanterns, roof tiles, and ironwork, all California-style",
+        "The covered platform to the east; the complex had 3 platforms and 6 tracks"
+      ],
+      "historia": "The first station opened on April 17, 1890. Milenio attributes its loss to a fire, while other sources point to the 1933 hurricane. While the new one was being built, trains arrived at and departed from a small wooden house.",
+      "datos": [
+        {
+          "t": "Architect",
+          "v": "Carlos Greenham, 1934 project"
+        },
+        {
+          "t": "Route",
+          "v": "Chicalote, San Luis, Tampico (Line L)"
+        },
+        {
+          "t": "Destinations",
+          "v": "Monterrey, San Luis Potosí, and Magozal"
+        },
+        {
+          "t": "Cost",
+          "v": "More than half a million pesos at the time"
+        },
+        {
+          "t": "INAH record",
+          "v": "280380010130"
+        }
+      ]
+    },
+    "iest-anahuac": {
+      "frase": "The university was founded in 1974 and has held classes on this campus since September 1984.",
+      "nota": "The buildings follow photos from 2022 to 2025, an aerial photo from before 2018, and 2023 satellite heights, with a 2- to 3-meter margin. The curved roof next to the gym, interiors, rear sections, furnishings, and cars are approximate. The university crest and lettering are not drawn, nor are the solar panels announced in 2024, because I could not find where they ended up. The atlas is not affiliated with the university.",
+      "mira": [
+        "The main concrete building, with its corner cylinder, the brick arch at the entrance, and the planters on the esplanade, as in August 2024",
+        "The glass roof over what used to be the library’s interior garden, now the Networking Center",
+        "Health Sciences, with its blue-gray bands, and the white auditorium beside the umbrella plaza, as in September 2025"
+      ],
+      "historia": "The university was founded on September 9, 1974. The first stone of this campus was laid in November 1983.",
+      "datos": [
+        {
+          "t": "Address",
+          "v": "Av. Dr. Burton E. Grossman 501 Poniente, Altamira"
+        },
+        {
+          "t": "Health Sciences",
+          "v": "First phase in December 2014, with 18 classrooms and more than 5,000 m²"
+        },
+        {
+          "t": "Auditorium",
+          "v": "Mtro. David Gómez, inaugurated in April 2019"
+        },
+        {
+          "t": "Newest",
+          "v": "Networking Center, opened on September 5, 2025"
+        }
+      ]
+    },
+    "uat-centro-sur": {
+      "frase": "The Central Library, with its stairway over the arch, opened in October 2006 and is the campus’s most recognizable piece.",
+      "nota": "The Library, Law, Engineering, Business, the mural building, Nursing, Dentistry, and the Multidisciplinary Gymnasium follow photos, several of them undated. Footprints come from open maps and heights from 2023 satellite data, with a 2- to 4-meter margin. The rest repeats the style of each faculty and is approximate: rear façades, Olympic Gymnasium, Center of Excellence, daycare, entrances, parking spaces, and cars. The site of the preparatory school was inferred; I did not find it written down. The murals are suggested with colors, without copying the artwork, and the crest is not drawn. The atlas is not affiliated with the university.",
+      "mira": [
+        "The Library: red steps climbing over the arch, the red entrance volume, and the panels on the south face, as in a photo published in March 2025",
+        "The round Engineering plaza, with its orange low wall and shade sails, as in a photo uploaded in February 2026",
+        "Business and Administration, with its red frames over columns and the glass volume"
+      ],
+      "historia": "UAT was founded on October 30, 1950. The Faculty of Engineering began classes on November 22, 1956.",
+      "datos": [
+        {
+          "t": "Central Library",
+          "v": "7,925 m² built, for 1,000 readers at a time"
+        },
+        {
+          "t": "Library visits",
+          "v": "86,576 in 2025"
+        },
+        {
+          "t": "Newest",
+          "v": "Preparatoria UAT Tampico, holding classes since August 17, 2026 where the Experimental Engineering Laboratory used to be"
+        },
+        {
+          "t": "2026 works",
+          "v": "Dentistry Building E completed"
+        }
+      ]
+    }
+  }
+}
